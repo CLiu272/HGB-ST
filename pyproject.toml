@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hgb-st"
+version = "0.2.0"
+description = "Hierarchical granular-ball inference for spatial domain identification"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {file = "LICENSE"}
+authors = [{name = "HGB-ST authors"}]
+dependencies = [
+  "numpy>=1.26,<3", "scipy>=1.11,<2", "pandas>=2.0,<3",
+  "scikit-learn>=1.5,<2", "h5py>=3.8,<4", "torch>=2.6,<3",
+  "PyYAML>=6,<7", "matplotlib>=3.7,<4", "threadpoolctl>=3.1,<4"
+]
+
+[project.optional-dependencies]
+data = ["anndata>=0.10,<0.13"]
+umap = ["umap-learn>=0.5,<0.6"]
+
+[project.scripts]
+hgb-st = "HGB_ST.train:main"
+
+[tool.setuptools.packages.find]
+include = ["HGB_ST*"]
+
+[tool.setuptools.package-data]
+HGB_ST = ["config.yaml"]

@@ -1,0 +1,16 @@
+{
+  "python": "3.11.15",
+  "platform": "Windows",
+  "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+  "threads": 1,
+  "elapsed_seconds": 6.7886807000031695,
+  "packages": {
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "scikit-learn": "1.9.0",
+    "torch": "2.6.0+cu124",
+    "h5py": "3.16.0",
+    "pandas": "2.3.3",
+    "matplotlib": "3.11.1"
+  }
+}

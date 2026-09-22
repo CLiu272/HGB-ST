@@ -1,0 +1,60 @@
+seed: 42
+device: cpu
+torch_num_threads: 1
+output_dir: results/external/seed_stability/HPR/MERFISH_0.04/seed_3
+pipeline:
+  mode: hierarchical_expression
+ball_representation:
+  mode: mean
+  input: features
+  message_weight: 0.1
+  neighbor_weight: 0.25
+hierarchical_consensus:
+  enabled: true
+  hierarchy_weight: 0.025
+data:
+  path: data/external/HPR/MERFISH_0.04.h5ad
+  label_key: domain
+  max_spots: null
+preprocessing:
+  n_components: 50
+  max_input_genes: 155
+  spatial_neighbors: 6
+  diffusion_steps: 0
+  normalize_counts: auto
+  pca_whiten_power: 1.0
+hierarchy:
+  target_counts:
+  - 450
+  - 225
+  - 110
+  spatial_neighbors: 8
+  expression_weight: 0.03
+  merge_thresholds:
+  - 0.85
+  - 0.9
+  - 0.95
+graph:
+  n_neighbors: 8
+  alpha: 0.7
+clustering:
+  n_clusters: 8
+  seed: 3
+  dec_iterations: 0
+  dec_learning_rate: 0.01
+  dec_spatial_weight: 0.05
+  potts_iterations: 0
+  use_ball_size_weights: false
+  spatial_feature_weight: 0.0
+propagation:
+  n_candidates: 5
+  temperature: 0.25
+  diffusion_iterations: 6
+  restart_probability: 0.25
+  diffusion_mode: isotropic
+boundary:
+  mode: entropy
+visualization:
+  enabled: false
+  dpi: 160
+  use_umap: false

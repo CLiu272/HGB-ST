@@ -1,0 +1,110 @@
+{
+  "date": "2026-09-22",
+  "files": [
+    {
+      "file": "HGB_ST/preprocessing/preprocess.py",
+      "sha256": "882c3389b4f3dacd08030220649838442d755e04407b461b8962981678c00437",
+      "release_sha256": "882c3389b4f3dacd08030220649838442d755e04407b461b8962981678c00437"
+    },
+    {
+      "file": "HGB_ST/preprocessing/__init__.py",
+      "sha256": "6ffc97c6725ec9dc2cdc8fe4fbd17bc300590cec33367fec0318f6579be9c1e7",
+      "release_sha256": "6ffc97c6725ec9dc2cdc8fe4fbd17bc300590cec33367fec0318f6579be9c1e7"
+    },
+    {
+      "file": "HGB_ST/granular_ball/ball.py",
+      "sha256": "db10ba4690d52f0b8e3a02ad5b55b80a5da569410d8b5d0ae19f438a0d16f068",
+      "release_sha256": "db10ba4690d52f0b8e3a02ad5b55b80a5da569410d8b5d0ae19f438a0d16f068"
+    },
+    {
+      "file": "HGB_ST/granular_ball/graph_builder.py",
+      "sha256": "d721f59ea09288383ae1cd2d27ff0eccfd7c62ae080cf748f0b701d331cddfa2",
+      "release_sha256": "d721f59ea09288383ae1cd2d27ff0eccfd7c62ae080cf748f0b701d331cddfa2"
+    },
+    {
+      "file": "HGB_ST/granular_ball/graph_weighted_pooling.py",
+      "sha256": "77551c57f8b217bca2108ca2ec2a57d7cee6c665794625a22b1c78eff8a41070",
+      "release_sha256": "77551c57f8b217bca2108ca2ec2a57d7cee6c665794625a22b1c78eff8a41070"
+    },
+    {
+      "file": "HGB_ST/granular_ball/hierarchy.py",
+      "sha256": "2508ef4b30317cc9a44fac4579cabb631d545aeca1ed67e3bfbf2df8bc1b5e68",
+      "release_sha256": "2508ef4b30317cc9a44fac4579cabb631d545aeca1ed67e3bfbf2df8bc1b5e68"
+    },
+    {
+      "file": "HGB_ST/granular_ball/__init__.py",
+      "sha256": "0eecaaa59669d8c8c1574fd30b00c41409a5eb2231de0a5c37bb4b692d093628",
+      "release_sha256": "0eecaaa59669d8c8c1574fd30b00c41409a5eb2231de0a5c37bb4b692d093628"
+    },
+    {
+      "file": "HGB_ST/models/clustering.py",
+      "sha256": "7a690b042ebf04aa6ec9c835df80753738c66170b87caed8d77e5e0471c7968c",
+      "release_sha256": "7a690b042ebf04aa6ec9c835df80753738c66170b87caed8d77e5e0471c7968c"
+    },
+    {
+      "file": "HGB_ST/models/hierarchical_consensus.py",
+      "sha256": "0cadc3d07b7acc8dae752e44f30bbea4bd8f0c3572424dd7e6d61eda74030795",
+      "release_sha256": "0cadc3d07b7acc8dae752e44f30bbea4bd8f0c3572424dd7e6d61eda74030795"
+    },
+    {
+      "file": "HGB_ST/models/__init__.py",
+      "sha256": "d20098769c14635177c74d2af753f82e32a07281dce4e262c036d65437a239df",
+      "release_sha256": "d20098769c14635177c74d2af753f82e32a07281dce4e262c036d65437a239df"
+    },
+    {
+      "file": "HGB_ST/propagation/label_propagation.py",
+      "sha256": "c18c3e18bc5fcf44a1cc46c689370af947f82cf0ff545428a12ec76c3bd1c1b8",
+      "release_sha256": "c18c3e18bc5fcf44a1cc46c689370af947f82cf0ff545428a12ec76c3bd1c1b8"
+    },
+    {
+      "file": "HGB_ST/propagation/__init__.py",
+      "sha256": "76b3640bddbe2e56997ea582a4c3b9891bd83d3207abcb7cfcd0b280dcbbf81c",
+      "release_sha256": "76b3640bddbe2e56997ea582a4c3b9891bd83d3207abcb7cfcd0b280dcbbf81c"
+    },
+    {
+      "file": "HGB_ST/visualization/visualization.py",
+      "sha256": "3c7101a3d761ada1bdccafd25358785d94f235d87266683577e411cc1d70ce92",
+      "release_sha256": "3c7101a3d761ada1bdccafd25358785d94f235d87266683577e411cc1d70ce92"
+    },
+    {
+      "file": "HGB_ST/visualization/__init__.py",
+      "sha256": "c73ed6554c84b6df5510ccff107d5919bb5effec83f579cb03732eb536266ae1",
+      "release_sha256": "c73ed6554c84b6df5510ccff107d5919bb5effec83f579cb03732eb536266ae1"
+    },
+    {
+      "file": "HGB_ST/datasets/codex_spleen.py",
+      "sha256": "9dae70f34b1285bc8c39eb5007b18b44e6cd57cebed78eb2bc02610c24fb186a",
+      "release_sha256": "9dae70f34b1285bc8c39eb5007b18b44e6cd57cebed78eb2bc02610c24fb186a"
+    },
+    {
+      "file": "HGB_ST/datasets/crc_codex.py",
+      "sha256": "98fdc01d6dcf80a40b111d7f67651dd6c2bdff23f9c93cbb8388bf7a8fce6b36",
+      "release_sha256": "98fdc01d6dcf80a40b111d7f67651dd6c2bdff23f9c93cbb8388bf7a8fce6b36"
+    },
+    {
+      "file": "HGB_ST/datasets/__init__.py",
+      "sha256": "a57607c91b80bd4e78e92b234be3dde06fdca2817f218a90f2f7d0232663dda1",
+      "release_sha256": "a57607c91b80bd4e78e92b234be3dde06fdca2817f218a90f2f7d0232663dda1"
+    },
+    {
+      "file": "HGB_ST/__init__.py",
+      "sha256": "62d23ec25327b52234a9b552a6dade8ae7e1b483244508e197b28a6e0af22971",
+      "release_sha256": "62d23ec25327b52234a9b552a6dade8ae7e1b483244508e197b28a6e0af22971"
+    },
+    {
+      "file": "HGB_ST/train.py",
+      "sha256": "0a493abeb9d647dc0b88f37f1c61e607aa4e8de0f2862f7932aa9465e0c8a30d",
+      "release_sha256": "01ff538c21a04488be9265958c9802e79df4b674b31b99f8f7e460b98af122f0"
+    }
+  ],
+  "release_edits": [
+    {
+      "file": "HGB_ST/train.py",
+      "change": "Updated argparse help title only; inference code unchanged."
+    },
+    {
+      "files": "text files",
+      "change": "Normalized line endings to LF for stable Git checkouts."
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+# Tested direct numerical dependencies, Python 3.11.15 / Windows.
+# Original torch build: 2.6.0+cu124; all inference used CPU.
+numpy==2.4.6
+scipy==1.17.1
+pandas==2.3.3
+scikit-learn==1.9.0
+h5py==3.16.0
+torch==2.6.0
+PyYAML==6.0.3
+matplotlib==3.11.1
+threadpoolctl==3.6.0

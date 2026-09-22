@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use HGB-ST, please cite this software and the associated manuscript when its bibliographic record is available."
+type: software
+title: "HGB-ST: Hierarchical Granular-Ball Inference for Spatial Domain Identification"
+version: 0.2.0
+license: MIT
+authors:
+  - family-names: Liu
+    given-names: Cheng
+    orcid: https://orcid.org/0000-0002-7204-7030
+  - family-names: Wei
+    given-names: Xindian
+  - family-names: Gao
+    given-names: Hang
+  - family-names: Shen
+    given-names: Wenjun
+  - family-names: Leung
+    given-names: Man-Fai
+    orcid: https://orcid.org/0000-0002-7753-0136
+  - family-names: Che
+    given-names: Hangjun
+    orcid: https://orcid.org/0000-0002-8930-0039
+  - family-names: Wu
+    given-names: Si
+    orcid: https://orcid.org/0000-0003-4022-0852
+  - family-names: Wong
+    given-names: Hau-San
+    orcid: https://orcid.org/0000-0002-1530-7529

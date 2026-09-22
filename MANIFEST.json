@@ -1,0 +1,1077 @@
+[
+  {
+    "path": ".gitattributes",
+    "bytes": 199,
+    "sha256": "23bef8ea1aac6fb2cba2fc1b78f82efc051408e7f8be8dc3299b3ef8434c7dec"
+  },
+  {
+    "path": ".github/workflows/tests.yml",
+    "bytes": 623,
+    "sha256": "5db95f731e756b5b794848cc6b881640eb18314151ffb83c731d9974b755d15c"
+  },
+  {
+    "path": ".gitignore",
+    "bytes": 148,
+    "sha256": "b4cb6a2d7b04f3151a7f90a5c2e0b1944fa8a531b6f6955fbb9cf433491957d4"
+  },
+  {
+    "path": "CITATION.cff",
+    "bytes": 902,
+    "sha256": "692cdccbebac013800113bbfc69c7c3c04dad9bbc5a5f768bf4b85201b1b3545"
+  },
+  {
+    "path": "configs/benchmarks/DLPFC/151507.yaml",
+    "bytes": 1079,
+    "sha256": "d8621530b5856bf066fa8becc48c73baf34b8fe9771b4df11b2f671e3d41d677"
+  },
+  {
+    "path": "configs/benchmarks/DLPFC/151508.yaml",
+    "bytes": 1079,
+    "sha256": "e999bb77e086b737e5584c654c39dfd86f668f86b4e5fa57c2fdbc71eede30ec"
+  },
+  {
+    "path": "configs/benchmarks/DLPFC/151509.yaml",
+    "bytes": 1079,
+    "sha256": "eb7227c45f3e6dda9a9ef340f276c418157004bcaa1a20510f7b32b310a82987"
+  },
+  {
+    "path": "configs/benchmarks/DLPFC/151510.yaml",
+    "bytes": 1079,
+    "sha256": "2d938ac0f3629a104df117131d0efb3d82aeebfb396b4e561198da21f00e7000"
+  },
+  {
+    "path": "configs/benchmarks/DLPFC/151669.yaml",
+    "bytes": 1079,
+    "sha256": "a852379bb1792d18bd53f1dfd35720d83b5e2994d8e00ee681399ce94de2f116"
+  },
+  {
+    "path": "configs/benchmarks/DLPFC/151670.yaml",
+    "bytes": 1079,
+    "sha256": "bca5a3d0901a9c2c85ca183c2ddf00e52d892e101f748127cbec2369fc129973"
+  },
+  {
+    "path": "configs/benchmarks/DLPFC/151671.yaml",
+    "bytes": 1079,
+    "sha256": "d99c6dc75d692e557583f5fda5f5fa91ea383d8e3909713ee5b132eabf6965a2"
+  },
+  {
+    "path": "configs/benchmarks/DLPFC/151672.yaml",
+    "bytes": 1079,
+    "sha256": "6669bbe39344e6352522a2ea9a0e793aeee553ef5a6384ab459edbe3b24f175d"
+  },
+  {
+    "path": "configs/benchmarks/DLPFC/151673.yaml",
+    "bytes": 1070,
+    "sha256": "e0b8a42b2988ffe4c49acc0cc6aa2ab87aa899e6ecd31e4f59e0216b9d6cc3c6"
+  },
+  {
+    "path": "configs/benchmarks/DLPFC/151674.yaml",
+    "bytes": 1079,
+    "sha256": "30d2a5b9c314e8ef7144e143891d5e888c621b0d7f72c5ffce6610f2197a1eea"
+  },
+  {
+    "path": "configs/benchmarks/DLPFC/151675.yaml",
+    "bytes": 1079,
+    "sha256": "06026a82be0c7d5ba8cafbb9cfc552af8cc8defd5a56382baf9557ff6a987cfc"
+  },
+  {
+    "path": "configs/benchmarks/DLPFC/151676.yaml",
+    "bytes": 1079,
+    "sha256": "58e37a69bbef7211b6026589534e859d3b6a25e498d0a71bce1ad4dd36135243"
+  },
+  {
+    "path": "configs/benchmarks/external/seed0/HBC/Human_Breast_Cancer.yaml",
+    "bytes": 1220,
+    "sha256": "3569ba8b8543d3a701fe72bd3304784479919c4cc42bed8897954e150f12dbc6"
+  },
+  {
+    "path": "configs/benchmarks/external/seed0/HPR/MERFISH_0.04.yaml",
+    "bytes": 1136,
+    "sha256": "e8fee223d345476c1dc1d2da40ba63e52b5160a758db963e0949c1fa18e82ae3"
+  },
+  {
+    "path": "configs/benchmarks/external/seed0/HPR/MERFISH_0.09.yaml",
+    "bytes": 1136,
+    "sha256": "46812076bd6a7ef33fe5d9deee2a9b02b268c4539c215df0f46131b86bb95784"
+  },
+  {
+    "path": "configs/benchmarks/external/seed0/HPR/MERFISH_0.14.yaml",
+    "bytes": 1136,
+    "sha256": "c066bdc8e0706c96befad2a9c0dab86d3621e3a7e2b39d27477abce8205dace3"
+  },
+  {
+    "path": "configs/benchmarks/external/seed0/HPR/MERFISH_0.19.yaml",
+    "bytes": 1136,
+    "sha256": "bc982c34099bb949c991c5b65d73d7d8225b89b68fb257aeff63908c59a49ca5"
+  },
+  {
+    "path": "configs/benchmarks/external/seed0/HPR/MERFISH_0.24.yaml",
+    "bytes": 1136,
+    "sha256": "6a72abc7fbb2533ca37a6f14cf50db9525748d515fb663bb05721b956b210719"
+  },
+  {
+    "path": "configs/benchmarks/external/seed0/MBA/Mouse_Brain_Anterior_K52.yaml",
+    "bytes": 1225,
+    "sha256": "15eba0dcf2c0774910b47d2d33d6110c30b9b8831167388649c4c113b5eb2685"
+  },
+  {
+    "path": "configs/benchmarks/external/seed0/MOSTA/MOSTA_E9.5_E1S1.yaml",
+    "bytes": 1219,
+    "sha256": "ecbb5da6084b46a5c3f74db7b82e33dc891aaad347f0c17f676cf9d9c8098e3e"
+  },
+  {
+    "path": "configs/benchmarks/external/seed0/mPFC/BZ14.yaml",
+    "bytes": 1137,
+    "sha256": "75bdb707c818287898387bf81480c17689dd4a673301eda6d5d6d4aed3106d97"
+  },
+  {
+    "path": "configs/benchmarks/external/seed0/mPFC/BZ5.yaml",
+    "bytes": 1135,
+    "sha256": "38b6d974ae97796cbe376b80f7e752aca3573b5d1d43d04a88bc23f82072ccd1"
+  },
+  {
+    "path": "configs/benchmarks/external/seed0/mPFC/BZ9.yaml",
+    "bytes": 1135,
+    "sha256": "8da6148b4a02ae94c597ec3c8248183941516be56d22f3be0e45fdd3f2f31459"
+  },
+  {
+    "path": "configs/benchmarks/external/seed0/STARmap/STARmap_visual_cortex.yaml",
+    "bytes": 1229,
+    "sha256": "c6a700aa80f51dc729848d6e76c0a1ad71731fa2f1af1dd81d065d8c2f861a17"
+  },
+  {
+    "path": "configs/benchmarks/external/seed_stability/HPR/MERFISH_0.04/seed_1.yaml",
+    "bytes": 1152,
+    "sha256": "eeba967355e550dd4b46cbaf724ec0da6ec1f46ee2cfe6ecd622f357101442bd"
+  },
+  {
+    "path": "configs/benchmarks/external/seed_stability/HPR/MERFISH_0.04/seed_2.yaml",
+    "bytes": 1152,
+    "sha256": "9fceaca135068f54813baaafb59bc429802e039c8b763101bf91c097f923ba7e"
+  },
+  {
+    "path": "configs/benchmarks/external/seed_stability/HPR/MERFISH_0.04/seed_3.yaml",
+    "bytes": 1152,
+    "sha256": "b2008cc4fd35baa78fe781541a0d6b56055cb4c3c21857a34bd70e5177adc93f"
+  },
+  {
+    "path": "configs/benchmarks/external/seed_stability/HPR/MERFISH_0.04/seed_4.yaml",
+    "bytes": 1152,
+    "sha256": "9895c63d2b6bd46cd52bf534d02f8719c4670819706598e2641cc8a6c389171a"
+  },
+  {
+    "path": "configs/benchmarks/external/seed_stability/HPR/MERFISH_0.09/seed_1.yaml",
+    "bytes": 1152,
+    "sha256": "742313c36a91a3af51fd36df7dd3974d2fefbf3209049ecccfde34d58c339f78"
+  },
+  {
+    "path": "configs/benchmarks/external/seed_stability/HPR/MERFISH_0.09/seed_2.yaml",
+    "bytes": 1152,
+    "sha256": "8e061b79b2ba7dbdf02b0a6de30f83f187865e1ba138d3965daafc5eeff3f617"
+  },
+  {
+    "path": "configs/benchmarks/external/seed_stability/HPR/MERFISH_0.09/seed_3.yaml",
+    "bytes": 1152,
+    "sha256": "4463384783f35fab6d82fa14aa7b56dd0f7bf3e89833497beef6f43120cfac89"
+  },
+  {
+    "path": "configs/benchmarks/external/seed_stability/HPR/MERFISH_0.09/seed_4.yaml",
+    "bytes": 1152,
+    "sha256": "ca9e2a83e8d5bbab206fcc1671da32899a7827ec61908195f5c4bf62a526c7e9"
+  },
+  {
+    "path": "configs/benchmarks/external/seed_stability/HPR/MERFISH_0.14/seed_1.yaml",
+    "bytes": 1152,
+    "sha256": "7d6e7ae54c877c633dd51798d5b7822365263a7db655294eae227405b92c34d9"
+  },
+  {
+    "path": "configs/benchmarks/external/seed_stability/HPR/MERFISH_0.14/seed_2.yaml",
+    "bytes": 1152,
+    "sha256": "f31da17da4347586a28436b8efd66282aa72e93348f1faf445b087309d6067e2"
+  },
+  {
+    "path": "configs/benchmarks/external/seed_stability/HPR/MERFISH_0.14/seed_3.yaml",
+    "bytes": 1152,
+    "sha256": "f1b56575770a0872f2bc9be35470b3160ce1dc8502e6b21901d388197a0ef6f2"
+  },
+  {
+    "path": "configs/benchmarks/external/seed_stability/HPR/MERFISH_0.14/seed_4.yaml",
+    "bytes": 1152,
+    "sha256": "8397c8b037322b0f75f393e1589411fb62b9e74b33c07fabc15b77eca8c4ccca"
+  },
+  {
+    "path": "configs/benchmarks/external/seed_stability/HPR/MERFISH_0.19/seed_1.yaml",
+    "bytes": 1152,
+    "sha256": "d75f928f94f8ea3656355b7ec378513845f69c28171f226c696b65d3cd147e3c"
+  },
+  {
+    "path": "configs/benchmarks/external/seed_stability/HPR/MERFISH_0.19/seed_2.yaml",
+    "bytes": 1152,
+    "sha256": "29f46bf4b66c66e486317aa9200be43fba9d2a1d4f77ae4f5b7e8d3024e677bd"
+  },
+  {
+    "path": "configs/benchmarks/external/seed_stability/HPR/MERFISH_0.19/seed_3.yaml",
+    "bytes": 1152,
+    "sha256": "2e2ad2ad2fda57954a92f616d87db6cc12c278e4dd9a2febd5f18a1af3abfecb"
+  },
+  {
+    "path": "configs/benchmarks/external/seed_stability/HPR/MERFISH_0.19/seed_4.yaml",
+    "bytes": 1152,
+    "sha256": "abcbb94731fb7a19e363ec86d29633dfba3a4150ed494f09eb2aea7cf370f0c5"
+  },
+  {
+    "path": "configs/benchmarks/external/seed_stability/HPR/MERFISH_0.24/seed_1.yaml",
+    "bytes": 1152,
+    "sha256": "58227d60776c9694dc1a8f869bbd1835a8242eff630438df6b370318597a9e30"
+  },
+  {
+    "path": "configs/benchmarks/external/seed_stability/HPR/MERFISH_0.24/seed_2.yaml",
+    "bytes": 1152,
+    "sha256": "e57da2ff14b8586aae7dca1522d228a1bd09b8af0abefe3b9262f72e70791ce5"
+  },
+  {
+    "path": "configs/benchmarks/external/seed_stability/HPR/MERFISH_0.24/seed_3.yaml",
+    "bytes": 1152,
+    "sha256": "0909e04863f8a686922d892172c4aaea5340571d3c0368e9153dd1b16b7919b4"
+  },
+  {
+    "path": "configs/benchmarks/external/seed_stability/HPR/MERFISH_0.24/seed_4.yaml",
+    "bytes": 1152,
+    "sha256": "1ea6c137cf363d86e09569b74d727c57a301c999935c114be28559fd9684e704"
+  },
+  {
+    "path": "configs/benchmarks/external/seed_stability/mPFC/BZ14/seed_1.yaml",
+    "bytes": 1153,
+    "sha256": "534b27f595dd1e8f46a67a41a547eca043b39316a0260fcd6f4597fb3ae959af"
+  },
+  {
+    "path": "configs/benchmarks/external/seed_stability/mPFC/BZ14/seed_2.yaml",
+    "bytes": 1153,
+    "sha256": "385b41b5e67454b7ce7714ad5d93a9dca0cbc178a8136a1c01f19b67f34f5b0f"
+  },
+  {
+    "path": "configs/benchmarks/external/seed_stability/mPFC/BZ14/seed_3.yaml",
+    "bytes": 1153,
+    "sha256": "75e6e89297f49655275aa624cc01a6019681687e8c16cc155c01ff8b29887444"
+  },
+  {
+    "path": "configs/benchmarks/external/seed_stability/mPFC/BZ14/seed_4.yaml",
+    "bytes": 1153,
+    "sha256": "b62137d1a7ca30fe1b10252721f8121764e31d4ae8620804b4901a6d4635f9f5"
+  },
+  {
+    "path": "configs/benchmarks/external/seed_stability/mPFC/BZ5/seed_1.yaml",
+    "bytes": 1151,
+    "sha256": "7845050b5e0f6192958070720fb17f4c82a3e85ea7f295cbba19544be43153c2"
+  },
+  {
+    "path": "configs/benchmarks/external/seed_stability/mPFC/BZ5/seed_2.yaml",
+    "bytes": 1151,
+    "sha256": "8ddec8266e7118358fa34bcf5347149a906875d19a238553c25bfe340e0e95a8"
+  },
+  {
+    "path": "configs/benchmarks/external/seed_stability/mPFC/BZ5/seed_3.yaml",
+    "bytes": 1151,
+    "sha256": "54a9af9d5a099a71e3c21ec85dc2400534f87f946e28e326fb4b6643c0028ae1"
+  },
+  {
+    "path": "configs/benchmarks/external/seed_stability/mPFC/BZ5/seed_4.yaml",
+    "bytes": 1151,
+    "sha256": "657174969a2d6b6d24076a40df4f0cc0ef674b250ecf4e6e546d2adc6de6b498"
+  },
+  {
+    "path": "configs/benchmarks/external/seed_stability/mPFC/BZ9/seed_1.yaml",
+    "bytes": 1151,
+    "sha256": "d6c5e174c06b1b4c8e9b738391f7ea510ab6156d67a37125cb38bed99916cb91"
+  },
+  {
+    "path": "configs/benchmarks/external/seed_stability/mPFC/BZ9/seed_2.yaml",
+    "bytes": 1151,
+    "sha256": "0a03fefe6a9eeb08f6d7f84f39523f60f53175b7010a7434dee55b092d9751c7"
+  },
+  {
+    "path": "configs/benchmarks/external/seed_stability/mPFC/BZ9/seed_3.yaml",
+    "bytes": 1151,
+    "sha256": "2a8ab74b2387a2daf2af8513e005e58b19ed6bf498172c76dd1b9ded916df4a8"
+  },
+  {
+    "path": "configs/benchmarks/external/seed_stability/mPFC/BZ9/seed_4.yaml",
+    "bytes": 1151,
+    "sha256": "df8b930ecd9aa5adce3880d85703d2b64897641228aca22c8b8c4bae5abcb28a"
+  },
+  {
+    "path": "configs/dlpfc_151673.yaml",
+    "bytes": 1068,
+    "sha256": "9f437d75fa288c2fd237358d8aef4b60e63d739908c3306ab7df5311f7306558"
+  },
+  {
+    "path": "configs/synthetic.yaml",
+    "bytes": 1063,
+    "sha256": "0ce997d85da21508ace47b4b669adf92cf2075949596386d9ce959326f8584cd"
+  },
+  {
+    "path": "data/dlpfc_151673/dlpfc_151673.h5ad",
+    "bytes": 11475701,
+    "sha256": "b902281516536d92fd3386bbbda21eb73f694d0b474e26f56be654a275244a79"
+  },
+  {
+    "path": "data/dlpfc_151673/genes.csv",
+    "bytes": 67466,
+    "sha256": "28ef86ec978ddf0bb6cb5bdb4527afe5df9593c7b0c5aab16b7b7d310774b5ec"
+  },
+  {
+    "path": "data/dlpfc_151673/provenance.json",
+    "bytes": 1316,
+    "sha256": "bc61a31470f9fa319b14b68ed517034e3aec3c0e8e53ef16a72c364eabdd89f1"
+  },
+  {
+    "path": "data/dlpfc_151673/README.md",
+    "bytes": 1707,
+    "sha256": "d7b936bb6903bd9556cfccbad97a8bc7d36afda56d4c252318d715e3076e65ab"
+  },
+  {
+    "path": "data/dlpfc_151673/spots.csv",
+    "bytes": 112572,
+    "sha256": "a8f2bbdabef8f6fb952598902e181b3920c93da6c8cdb54c85ca4d3a6cb25ec3"
+  },
+  {
+    "path": "data/README.md",
+    "bytes": 3032,
+    "sha256": "ed2c1e1751ba07191b26a38110e2696b0595ce2ef1349ca281f27590aaebce66"
+  },
+  {
+    "path": "data/synthetic/README.md",
+    "bytes": 543,
+    "sha256": "da14265c8c4becaeaa389540c7a1e64cf15cfe037a3e8b590c0476df465e0d1b"
+  },
+  {
+    "path": "data/synthetic/spots.csv",
+    "bytes": 22283,
+    "sha256": "1fd5a6cd2564a0b4cb9ea275e2a1f019a087c2ce2693a0537415a2f8c2e79798"
+  },
+  {
+    "path": "data/synthetic/synthetic.h5ad",
+    "bytes": 110456,
+    "sha256": "c8edb2818901eb4ad2c0c4184f818ffe6c50b1e2a515131bb380083957fa41bf"
+  },
+  {
+    "path": "demos/run_demo.py",
+    "bytes": 4045,
+    "sha256": "dfd624331cebb7493b106625f4d4c7bf336bd3f9305b6f12b9df466d173b95fd"
+  },
+  {
+    "path": "docs/environment.md",
+    "bytes": 1581,
+    "sha256": "267cb35dbc4f401c9d085b7c783e34a15c5b5cb05bd328ba6bee8609e6fcdf96"
+  },
+  {
+    "path": "docs/input-format.md",
+    "bytes": 2192,
+    "sha256": "b2b167b0441348fb51e14c293c45c77d0a5af6bdfdff000d10c36a0d07adbe58"
+  },
+  {
+    "path": "docs/parameters.md",
+    "bytes": 7604,
+    "sha256": "6559fd055b156d3a919e7cf3b888fb83cb8145cf436466ea82804410c1bb8cf4"
+  },
+  {
+    "path": "docs/release-validation.md",
+    "bytes": 1652,
+    "sha256": "63c901a9ef58522d8c846525e9d14814b1f432c0fecbe538ab540ef82748f527"
+  },
+  {
+    "path": "docs/reproducibility.md",
+    "bytes": 5692,
+    "sha256": "1a296c32d1662c0c13fb7a58864d70f92f23d62cd86cc6650803d344df2b49ec"
+  },
+  {
+    "path": "HGB_ST/__init__.py",
+    "bytes": 93,
+    "sha256": "62d23ec25327b52234a9b552a6dade8ae7e1b483244508e197b28a6e0af22971"
+  },
+  {
+    "path": "HGB_ST/config.yaml",
+    "bytes": 1063,
+    "sha256": "0ce997d85da21508ace47b4b669adf92cf2075949596386d9ce959326f8584cd"
+  },
+  {
+    "path": "HGB_ST/datasets/__init__.py",
+    "bytes": 553,
+    "sha256": "a57607c91b80bd4e78e92b234be3dde06fdca2817f218a90f2f7d0232663dda1"
+  },
+  {
+    "path": "HGB_ST/datasets/codex_spleen.py",
+    "bytes": 6787,
+    "sha256": "9dae70f34b1285bc8c39eb5007b18b44e6cd57cebed78eb2bc02610c24fb186a"
+  },
+  {
+    "path": "HGB_ST/datasets/crc_codex.py",
+    "bytes": 11094,
+    "sha256": "98fdc01d6dcf80a40b111d7f67651dd6c2bdff23f9c93cbb8388bf7a8fce6b36"
+  },
+  {
+    "path": "HGB_ST/granular_ball/__init__.py",
+    "bytes": 493,
+    "sha256": "0eecaaa59669d8c8c1574fd30b00c41409a5eb2231de0a5c37bb4b692d093628"
+  },
+  {
+    "path": "HGB_ST/granular_ball/ball.py",
+    "bytes": 1100,
+    "sha256": "db10ba4690d52f0b8e3a02ad5b55b80a5da569410d8b5d0ae19f438a0d16f068"
+  },
+  {
+    "path": "HGB_ST/granular_ball/graph_builder.py",
+    "bytes": 3240,
+    "sha256": "d721f59ea09288383ae1cd2d27ff0eccfd7c62ae080cf748f0b701d331cddfa2"
+  },
+  {
+    "path": "HGB_ST/granular_ball/graph_weighted_pooling.py",
+    "bytes": 10670,
+    "sha256": "77551c57f8b217bca2108ca2ec2a57d7cee6c665794625a22b1c78eff8a41070"
+  },
+  {
+    "path": "HGB_ST/granular_ball/hierarchy.py",
+    "bytes": 6347,
+    "sha256": "2508ef4b30317cc9a44fac4579cabb631d545aeca1ed67e3bfbf2df8bc1b5e68"
+  },
+  {
+    "path": "HGB_ST/models/__init__.py",
+    "bytes": 425,
+    "sha256": "d20098769c14635177c74d2af753f82e32a07281dce4e262c036d65437a239df"
+  },
+  {
+    "path": "HGB_ST/models/clustering.py",
+    "bytes": 7704,
+    "sha256": "7a690b042ebf04aa6ec9c835df80753738c66170b87caed8d77e5e0471c7968c"
+  },
+  {
+    "path": "HGB_ST/models/hierarchical_consensus.py",
+    "bytes": 8306,
+    "sha256": "0cadc3d07b7acc8dae752e44f30bbea4bd8f0c3572424dd7e6d61eda74030795"
+  },
+  {
+    "path": "HGB_ST/preprocessing/__init__.py",
+    "bytes": 178,
+    "sha256": "6ffc97c6725ec9dc2cdc8fe4fbd17bc300590cec33367fec0318f6579be9c1e7"
+  },
+  {
+    "path": "HGB_ST/preprocessing/preprocess.py",
+    "bytes": 20403,
+    "sha256": "882c3389b4f3dacd08030220649838442d755e04407b461b8962981678c00437"
+  },
+  {
+    "path": "HGB_ST/propagation/__init__.py",
+    "bytes": 748,
+    "sha256": "76b3640bddbe2e56997ea582a4c3b9891bd83d3207abcb7cfcd0b280dcbbf81c"
+  },
+  {
+    "path": "HGB_ST/propagation/label_propagation.py",
+    "bytes": 18393,
+    "sha256": "c18c3e18bc5fcf44a1cc46c689370af947f82cf0ff545428a12ec76c3bd1c1b8"
+  },
+  {
+    "path": "HGB_ST/train.py",
+    "bytes": 41538,
+    "sha256": "01ff538c21a04488be9265958c9802e79df4b674b31b99f8f7e460b98af122f0"
+  },
+  {
+    "path": "HGB_ST/visualization/__init__.py",
+    "bytes": 87,
+    "sha256": "c73ed6554c84b6df5510ccff107d5919bb5effec83f579cb03732eb536266ae1"
+  },
+  {
+    "path": "HGB_ST/visualization/visualization.py",
+    "bytes": 11624,
+    "sha256": "3c7101a3d761ada1bdccafd25358785d94f235d87266683577e411cc1d70ce92"
+  },
+  {
+    "path": "LICENSE",
+    "bytes": 1071,
+    "sha256": "a638811d72a3fee3722ee108ba5463a3743d6b7d5f54866e8c12d2c4627545b9"
+  },
+  {
+    "path": "pyproject.toml",
+    "bytes": 795,
+    "sha256": "ef23ba6f8eaee2586699eed4b26e3b2df268a70b989c3deac7aaf7e76d9d3f3e"
+  },
+  {
+    "path": "README.md",
+    "bytes": 5514,
+    "sha256": "dc3404037611d7c9631ba607cbf2bb6f23a2e23f7dda175ab3926c2eb478067b"
+  },
+  {
+    "path": "reference/benchmarks/DLPFC/151507/metrics.json",
+    "bytes": 2309,
+    "sha256": "7ce40ea7727dbfd666bc16807c83abc5602368c833967f7d9c5e1df37bf0195d"
+  },
+  {
+    "path": "reference/benchmarks/DLPFC/151507/spot_clusters.csv",
+    "bytes": 175983,
+    "sha256": "976dffdc3602dc9f2ac6299e41d3faf481b1a932098bad0c3f3d963ac4f91a42"
+  },
+  {
+    "path": "reference/benchmarks/DLPFC/151508/metrics.json",
+    "bytes": 2321,
+    "sha256": "17649548c15fc4cf01601f716c5d6d99669bf5b3f03c667a1e7d9fadba6d2585"
+  },
+  {
+    "path": "reference/benchmarks/DLPFC/151508/spot_clusters.csv",
+    "bytes": 182671,
+    "sha256": "0e2bb072778bae406d877dcb90d115a030f3da2c46c3b9e4bd3fd979fa6e0683"
+  },
+  {
+    "path": "reference/benchmarks/DLPFC/151509/metrics.json",
+    "bytes": 2312,
+    "sha256": "5e8fe3ef95ffd5d70e20cdb318abd9960607be77b2c617a0db3c745aa7961c21"
+  },
+  {
+    "path": "reference/benchmarks/DLPFC/151509/spot_clusters.csv",
+    "bytes": 199648,
+    "sha256": "6698374d120c3dcd98231315de4daff94ac848e75e2750255415f4b187e91798"
+  },
+  {
+    "path": "reference/benchmarks/DLPFC/151510/metrics.json",
+    "bytes": 2344,
+    "sha256": "e9e24dbb738ce252efcf643335803a20730e486a3694005de5bfd7c51ebe51f0"
+  },
+  {
+    "path": "reference/benchmarks/DLPFC/151510/spot_clusters.csv",
+    "bytes": 191661,
+    "sha256": "78c68144fae7b68069ca45220bca5ab55d2fdd3aab2506775273e5784afa46d4"
+  },
+  {
+    "path": "reference/benchmarks/DLPFC/151669/metrics.json",
+    "bytes": 2312,
+    "sha256": "f202ab4115d4784a6a402100451a313b722145aa41ce28af435e86c1d903bae1"
+  },
+  {
+    "path": "reference/benchmarks/DLPFC/151669/spot_clusters.csv",
+    "bytes": 151488,
+    "sha256": "b429ea5bfed6feb762db9093f5e4fc87f278451f88cd7136cab6a0f5916c21db"
+  },
+  {
+    "path": "reference/benchmarks/DLPFC/151670/metrics.json",
+    "bytes": 2326,
+    "sha256": "297722609bff1c9ce150362c39cb0fd8975bf5fdcbd73bbb9e2a3e5a1a23dc34"
+  },
+  {
+    "path": "reference/benchmarks/DLPFC/151670/spot_clusters.csv",
+    "bytes": 145316,
+    "sha256": "d9a91bc6d949d94ad1033a4b638c26c86cdab9ccc33bd1bf694faaf62ee95148"
+  },
+  {
+    "path": "reference/benchmarks/DLPFC/151671/metrics.json",
+    "bytes": 2322,
+    "sha256": "580eaa0356d110f1d8ad97a4201714ef21c392b3b9d662702eb50f89a687e3d8"
+  },
+  {
+    "path": "reference/benchmarks/DLPFC/151671/spot_clusters.csv",
+    "bytes": 170593,
+    "sha256": "d91333c9bdb9f60054f9b48c72f3de5c949364ba1e844a54f9659fb027c5f7d7"
+  },
+  {
+    "path": "reference/benchmarks/DLPFC/151672/metrics.json",
+    "bytes": 2310,
+    "sha256": "b72f2f7ba0d3dd7d0af98f6be3243210fc99ad1f8a53176fa0d182e197a9cf86"
+  },
+  {
+    "path": "reference/benchmarks/DLPFC/151672/spot_clusters.csv",
+    "bytes": 162038,
+    "sha256": "1cee6ef4597cb57822afaf5fe7cda453090c3d91909b39cd4bd094738dab7cd6"
+  },
+  {
+    "path": "reference/benchmarks/DLPFC/151673/metrics.json",
+    "bytes": 2318,
+    "sha256": "e7a6fb30617d0606cb753ad7f309cfe2afdb99ea7775c3ab42f395d083a273d1"
+  },
+  {
+    "path": "reference/benchmarks/DLPFC/151673/spot_clusters.csv",
+    "bytes": 150525,
+    "sha256": "b2752258ce5172ffe3825157b1b01d77e2c345456e4fb57d96da73d7868857fe"
+  },
+  {
+    "path": "reference/benchmarks/DLPFC/151674/metrics.json",
+    "bytes": 2323,
+    "sha256": "bcfc15db1f4ff14d4d943b5a475010aa70cec74aa99e53e90f7a54dabe7542e6"
+  },
+  {
+    "path": "reference/benchmarks/DLPFC/151674/spot_clusters.csv",
+    "bytes": 151583,
+    "sha256": "b20925e27b29573bd001e40fe92b59aa6caea3a1432ccf35eb8ab24b5546f5b1"
+  },
+  {
+    "path": "reference/benchmarks/DLPFC/151675/metrics.json",
+    "bytes": 2321,
+    "sha256": "eee5345e45ad61cee3282a00621e22e96911eda4fdc960dab6de4ba21840cb36"
+  },
+  {
+    "path": "reference/benchmarks/DLPFC/151675/spot_clusters.csv",
+    "bytes": 148714,
+    "sha256": "bf3523e0ca4db276d88e9241b24cfb5572be8b92451f781e5009345602cfd460"
+  },
+  {
+    "path": "reference/benchmarks/DLPFC/151676/metrics.json",
+    "bytes": 2320,
+    "sha256": "016007e5421a225d15140f4e63a340ff1711cd116409d08acb4c33e3f62250b3"
+  },
+  {
+    "path": "reference/benchmarks/DLPFC/151676/spot_clusters.csv",
+    "bytes": 143097,
+    "sha256": "41b2418bdc110be714613263c769af2754b194e60f9c8ad4c1684b06f837d743"
+  },
+  {
+    "path": "reference/benchmarks/external/seed0/HBC/Human_Breast_Cancer/metrics.json",
+    "bytes": 2339,
+    "sha256": "a285525d73c3299b3cbd9a39b81e78e20f1f5e264b9c5abf8db9c8bc4f64334d"
+  },
+  {
+    "path": "reference/benchmarks/external/seed0/HBC/Human_Breast_Cancer/spot_clusters.csv",
+    "bytes": 159777,
+    "sha256": "4c2e4a949937177c18ab66e93691d9d19672fb0961103735f81527555472e842"
+  },
+  {
+    "path": "reference/benchmarks/external/seed0/HPR/MERFISH_0.04/metrics.json",
+    "bytes": 2341,
+    "sha256": "62d98d0fe1c40d88f9438a4d18648d9609045ee52d66d2ab8bb8d5b92d4535f6"
+  },
+  {
+    "path": "reference/benchmarks/external/seed0/HPR/MERFISH_0.04/spot_clusters.csv",
+    "bytes": 185046,
+    "sha256": "1fdd2dc43c2a0d2dc80188f0f33c2972cdb1dc94430266c598f77ef29f56f48f"
+  },
+  {
+    "path": "reference/benchmarks/external/seed0/HPR/MERFISH_0.09/metrics.json",
+    "bytes": 2340,
+    "sha256": "f7b52e6b8e12228f4cf3f191f16dc7566346b1fffe91c2820a950a958d742e58"
+  },
+  {
+    "path": "reference/benchmarks/external/seed0/HPR/MERFISH_0.09/spot_clusters.csv",
+    "bytes": 181620,
+    "sha256": "c353a8693762c6277302908f2f8ab30f37bd4ce81e484be0deace9eb9d86b005"
+  },
+  {
+    "path": "reference/benchmarks/external/seed0/HPR/MERFISH_0.14/metrics.json",
+    "bytes": 2343,
+    "sha256": "f2557eaa6402f38cd8a8f8e0010b779839bafbe9810660cbc940f84b66a4f77d"
+  },
+  {
+    "path": "reference/benchmarks/external/seed0/HPR/MERFISH_0.14/spot_clusters.csv",
+    "bytes": 195530,
+    "sha256": "31d85f9a2e14cf5e99c8c014923e9662081aa506d6fdb233e62069c0d69ef4a1"
+  },
+  {
+    "path": "reference/benchmarks/external/seed0/HPR/MERFISH_0.19/metrics.json",
+    "bytes": 2340,
+    "sha256": "79c34d5d7acb3dcc87333757812a0aa33e6135502ed6bd4abc10c7644d36bdd4"
+  },
+  {
+    "path": "reference/benchmarks/external/seed0/HPR/MERFISH_0.19/spot_clusters.csv",
+    "bytes": 186199,
+    "sha256": "75d305755952107b54c605e39369e454ac3c5c09fa42271bb45c642649cc4f68"
+  },
+  {
+    "path": "reference/benchmarks/external/seed0/HPR/MERFISH_0.24/metrics.json",
+    "bytes": 2320,
+    "sha256": "5c787defa99f9f23a333817cedbebb87d69eda4787068e5433f37e5ecc4f3f2f"
+  },
+  {
+    "path": "reference/benchmarks/external/seed0/HPR/MERFISH_0.24/spot_clusters.csv",
+    "bytes": 192194,
+    "sha256": "92d753cfdab6608c5e1fe8ab50d119330a1eeb8a46436cf6ab99b8c680dab2cc"
+  },
+  {
+    "path": "reference/benchmarks/external/seed0/MBA/Mouse_Brain_Anterior_K52/metrics.json",
+    "bytes": 2315,
+    "sha256": "f3d207f5c5ffcc70bd0fc7201f642fa5b016c94f141f980ecc9501b7463fe051"
+  },
+  {
+    "path": "reference/benchmarks/external/seed0/MBA/Mouse_Brain_Anterior_K52/spot_clusters.csv",
+    "bytes": 114135,
+    "sha256": "13fd2d012c3e3a2f276b84675c7f9a8f9de37c1a82dbd0489f1cc53d214fe726"
+  },
+  {
+    "path": "reference/benchmarks/external/seed0/MOSTA/MOSTA_E9.5_E1S1/metrics.json",
+    "bytes": 2327,
+    "sha256": "d5ac78f879c433b65ad5f632a30068b4105bdef5dae10018a1251420aebb82b1"
+  },
+  {
+    "path": "reference/benchmarks/external/seed0/MOSTA/MOSTA_E9.5_E1S1/spot_clusters.csv",
+    "bytes": 181204,
+    "sha256": "d360757b026fbb5b67d3ab27ac823ec757c1039c0abbf03c68f48a0cef2749bc"
+  },
+  {
+    "path": "reference/benchmarks/external/seed0/mPFC/BZ14/metrics.json",
+    "bytes": 2310,
+    "sha256": "c743c6104e10456fa67eaf866b6e382b26a88b74d762deb265edeb12cf466206"
+  },
+  {
+    "path": "reference/benchmarks/external/seed0/mPFC/BZ14/spot_clusters.csv",
+    "bytes": 35525,
+    "sha256": "522b677ff7fe37134424fd99ef4141b298825b0863f4e1c46f41cb073ae64727"
+  },
+  {
+    "path": "reference/benchmarks/external/seed0/mPFC/BZ5/metrics.json",
+    "bytes": 2330,
+    "sha256": "3b9c9b5e89111b85bb72bd1b5f22fe1590e55e1a46449f9007648a8f486bd7e2"
+  },
+  {
+    "path": "reference/benchmarks/external/seed0/mPFC/BZ5/spot_clusters.csv",
+    "bytes": 34309,
+    "sha256": "6a43d23c24eee6721c7082a85cf6731ff89887df1519cba535148ada8dac7fcb"
+  },
+  {
+    "path": "reference/benchmarks/external/seed0/mPFC/BZ9/metrics.json",
+    "bytes": 2329,
+    "sha256": "edcd910a6bd25c593ee6b78628ca83431bc225042c740f7ada37a78eb260984d"
+  },
+  {
+    "path": "reference/benchmarks/external/seed0/mPFC/BZ9/spot_clusters.csv",
+    "bytes": 34436,
+    "sha256": "b64dc216fac86e922e0ca90790028bf78850395f2a802c0d193ce2d88807f302"
+  },
+  {
+    "path": "reference/benchmarks/external/seed0/STARmap/STARmap_visual_cortex/metrics.json",
+    "bytes": 2324,
+    "sha256": "fa072748da87f4996cdba18f9d1ee831b1a03bcbd5661e50677906744d56c944"
+  },
+  {
+    "path": "reference/benchmarks/external/seed0/STARmap/STARmap_visual_cortex/spot_clusters.csv",
+    "bytes": 38592,
+    "sha256": "8d2448500a9ee1c0d4ecd80e2303a6195e0b43bab4b402f016f81c3892afc9e3"
+  },
+  {
+    "path": "reference/benchmarks/external/seed_stability/HPR/MERFISH_0.04/seed_1/metrics.json",
+    "bytes": 2340,
+    "sha256": "8186717411a978579ee1d61c79178f23ee8a926294fad76484e958573d39f36d"
+  },
+  {
+    "path": "reference/benchmarks/external/seed_stability/HPR/MERFISH_0.04/seed_2/metrics.json",
+    "bytes": 2328,
+    "sha256": "47313e1a2989fdd53762163cec4b7605d4af213207c06662fd1bf6403f74d106"
+  },
+  {
+    "path": "reference/benchmarks/external/seed_stability/HPR/MERFISH_0.04/seed_3/metrics.json",
+    "bytes": 2339,
+    "sha256": "993633f0548d3ac15477af9dcd416e9a306623b9c9f50b23c4252365c1d9b2ad"
+  },
+  {
+    "path": "reference/benchmarks/external/seed_stability/HPR/MERFISH_0.04/seed_4/metrics.json",
+    "bytes": 2327,
+    "sha256": "74213c7d3c8360f84b5647c6debd6478e9e91bc2c476c9de8fb6e1a266667ec0"
+  },
+  {
+    "path": "reference/benchmarks/external/seed_stability/HPR/MERFISH_0.09/seed_1/metrics.json",
+    "bytes": 2341,
+    "sha256": "314cbc53625d6d098bc596c2c532b29d1d1c4b05f24503622c0c725f91b0115d"
+  },
+  {
+    "path": "reference/benchmarks/external/seed_stability/HPR/MERFISH_0.09/seed_2/metrics.json",
+    "bytes": 2326,
+    "sha256": "25a32aba4ffb41094fc0e4eeb8f93d8ba3650cba19dcf333b834cfba2621d329"
+  },
+  {
+    "path": "reference/benchmarks/external/seed_stability/HPR/MERFISH_0.09/seed_3/metrics.json",
+    "bytes": 2339,
+    "sha256": "fdcc47dbe17ae42f3d4228c57e4f3cfc8522b24a8dda57833ae0d5df5fd185d3"
+  },
+  {
+    "path": "reference/benchmarks/external/seed_stability/HPR/MERFISH_0.09/seed_4/metrics.json",
+    "bytes": 2344,
+    "sha256": "a5174840a39b679b66d7ffff1105bb091345bb5c605ffcd1a7f825f456c4e935"
+  },
+  {
+    "path": "reference/benchmarks/external/seed_stability/HPR/MERFISH_0.14/seed_1/metrics.json",
+    "bytes": 2326,
+    "sha256": "9b5c5d8c891da11d6ef0ba4fe8619c8a71eae28c8d290b0bca63cbb445e11d39"
+  },
+  {
+    "path": "reference/benchmarks/external/seed_stability/HPR/MERFISH_0.14/seed_2/metrics.json",
+    "bytes": 2341,
+    "sha256": "096927f34bd0bc260054213cf99ac335fd004543d17afe6c5490e0e239ae76a7"
+  },
+  {
+    "path": "reference/benchmarks/external/seed_stability/HPR/MERFISH_0.14/seed_3/metrics.json",
+    "bytes": 2320,
+    "sha256": "840df4010db198d22a9f158453ddabbdf2109ee5b06e75c938c9a5843765fc32"
+  },
+  {
+    "path": "reference/benchmarks/external/seed_stability/HPR/MERFISH_0.14/seed_4/metrics.json",
+    "bytes": 2344,
+    "sha256": "e53c1e5c0f3e4aca6e0b73c949b62c0429af816d2650053b13c333569f1f2b73"
+  },
+  {
+    "path": "reference/benchmarks/external/seed_stability/HPR/MERFISH_0.19/seed_1/metrics.json",
+    "bytes": 2322,
+    "sha256": "7275a82ae3b0d569a18e2f51dc76b0b76ce3aaf5bd0f3951040ec42321fa72ec"
+  },
+  {
+    "path": "reference/benchmarks/external/seed_stability/HPR/MERFISH_0.19/seed_2/metrics.json",
+    "bytes": 2346,
+    "sha256": "51ac0648092252886c486336d10bb6a764bb36990b069f023f786a2a6da82771"
+  },
+  {
+    "path": "reference/benchmarks/external/seed_stability/HPR/MERFISH_0.19/seed_3/metrics.json",
+    "bytes": 2342,
+    "sha256": "518f5aa5b5f14c5ee875ee2a1ed6094b9e73f02a71225bf6b51a9a72ec407a9a"
+  },
+  {
+    "path": "reference/benchmarks/external/seed_stability/HPR/MERFISH_0.19/seed_4/metrics.json",
+    "bytes": 2339,
+    "sha256": "cb970f515ad751e599106abf3f255cdabce47f4f416ab77c44f05ceecef017d9"
+  },
+  {
+    "path": "reference/benchmarks/external/seed_stability/HPR/MERFISH_0.24/seed_1/metrics.json",
+    "bytes": 2323,
+    "sha256": "bb997bc45a29d4172be17d3f58773b169fd03155f89b90be4c6e347f9fc7ef54"
+  },
+  {
+    "path": "reference/benchmarks/external/seed_stability/HPR/MERFISH_0.24/seed_2/metrics.json",
+    "bytes": 2326,
+    "sha256": "9f5089687208b1fbe6c58ed3cd3f7066b1c52db948809af7f2525eaa02c564cc"
+  },
+  {
+    "path": "reference/benchmarks/external/seed_stability/HPR/MERFISH_0.24/seed_3/metrics.json",
+    "bytes": 2325,
+    "sha256": "18687a47836f793ccb6eff0b7cfe50e8c400917c4871e810139b3b59fb758c09"
+  },
+  {
+    "path": "reference/benchmarks/external/seed_stability/HPR/MERFISH_0.24/seed_4/metrics.json",
+    "bytes": 2323,
+    "sha256": "f3ea1886b38be539843a90b9ad304aa0f14f4f7c2262bf0a7bb2d10e040a672a"
+  },
+  {
+    "path": "reference/benchmarks/external/seed_stability/mPFC/BZ14/seed_1/metrics.json",
+    "bytes": 2311,
+    "sha256": "a305c29c378d13c4b65b0bd4748cf12f84d3ccd1dc726849c08f594b47c63aa8"
+  },
+  {
+    "path": "reference/benchmarks/external/seed_stability/mPFC/BZ14/seed_2/metrics.json",
+    "bytes": 2309,
+    "sha256": "4306873e04323df2ab7fcf086450dd474b1403e3d3829a59ae38cf35c09faee8"
+  },
+  {
+    "path": "reference/benchmarks/external/seed_stability/mPFC/BZ14/seed_3/metrics.json",
+    "bytes": 2307,
+    "sha256": "d8b7770e8713f28947d01d6b24bc3f6736757dc09b80e0e9d557230e9e1f8313"
+  },
+  {
+    "path": "reference/benchmarks/external/seed_stability/mPFC/BZ14/seed_4/metrics.json",
+    "bytes": 2321,
+    "sha256": "85306b0aa86f2e2441d77d20b20d0f84a99c8c4306ff0edce93023f80e47a337"
+  },
+  {
+    "path": "reference/benchmarks/external/seed_stability/mPFC/BZ5/seed_1/metrics.json",
+    "bytes": 2310,
+    "sha256": "28ad7d81ae2204279255ca979e1c3e2493f1f6e23a4353460e45977d94b973ab"
+  },
+  {
+    "path": "reference/benchmarks/external/seed_stability/mPFC/BZ5/seed_2/metrics.json",
+    "bytes": 2314,
+    "sha256": "c8987774ddee379e42d3cd10667bf3a6ed6e327fbc94f2a8b26f31cdde0126e1"
+  },
+  {
+    "path": "reference/benchmarks/external/seed_stability/mPFC/BZ5/seed_3/metrics.json",
+    "bytes": 2329,
+    "sha256": "fa5ebef5bf1afc1d87073ce729d32bfa62b04085ad19ccb2e297681776c584c6"
+  },
+  {
+    "path": "reference/benchmarks/external/seed_stability/mPFC/BZ5/seed_4/metrics.json",
+    "bytes": 2314,
+    "sha256": "125af9772d99d58b9f55a96320b75f4ca46aec9eef158534ff6353f50bf36584"
+  },
+  {
+    "path": "reference/benchmarks/external/seed_stability/mPFC/BZ9/seed_1/metrics.json",
+    "bytes": 2330,
+    "sha256": "3f3a9be05a058ac7af1275c1938ae16767ccc2cffca2b8be1001028d0989ee22"
+  },
+  {
+    "path": "reference/benchmarks/external/seed_stability/mPFC/BZ9/seed_2/metrics.json",
+    "bytes": 2331,
+    "sha256": "9751f54c02ebeda090d3392c91d2a9f1a6fcae46ef093f033835ea363741d286"
+  },
+  {
+    "path": "reference/benchmarks/external/seed_stability/mPFC/BZ9/seed_3/metrics.json",
+    "bytes": 2331,
+    "sha256": "6c4e689b03ff8d11f64e7db4acabac1df108750729fdbfc8dd799087ef32f44c"
+  },
+  {
+    "path": "reference/benchmarks/external/seed_stability/mPFC/BZ9/seed_4/metrics.json",
+    "bytes": 2311,
+    "sha256": "da01cd0dad3819a55454180aef1b61c03f994cdf804c0ba77ae7fd1e044f869e"
+  },
+  {
+    "path": "reference/demos/dlpfc/ball_clusters.csv",
+    "bytes": 2525,
+    "sha256": "986138baf561984378014afda53b63e5be630316077a4504ab5d3764fa2c15ea"
+  },
+  {
+    "path": "reference/demos/dlpfc/environment.json",
+    "bytes": 373,
+    "sha256": "24c475fac24e78fda6c4f28c898a83dab3e40a6c8e3d9a55d5ccc9336dbfcf3c"
+  },
+  {
+    "path": "reference/demos/dlpfc/metrics.json",
+    "bytes": 2318,
+    "sha256": "ed1c405877ede04fc0e38590f8bc2596cbc7a1448d61a1d4dfdbb5c3df5ee089"
+  },
+  {
+    "path": "reference/demos/dlpfc/spatial_domains.png",
+    "bytes": 1131432,
+    "sha256": "467b3529ae0b71c9e1818077b97b8509f3c93380df32d0a8dd7e54cc28a075b1"
+  },
+  {
+    "path": "reference/demos/dlpfc/spot_clusters.csv",
+    "bytes": 150555,
+    "sha256": "13764635bcb29deb15d2e6f82883efb541215a587e808969458d7a71caeb9b27"
+  },
+  {
+    "path": "reference/demos/dlpfc/spot_probabilities.npy",
+    "bytes": 101236,
+    "sha256": "adb5889d45bce4ee274d420ac905883b5fc89afeb0c750ac1cfc9d1241e9b626"
+  },
+  {
+    "path": "reference/demos/README.md",
+    "bytes": 347,
+    "sha256": "b323a62ce4ef9b4602786c938347168cfb6101b5eefa6787a4d925ccdcbaa44f"
+  },
+  {
+    "path": "reference/demos/synthetic/ball_clusters.csv",
+    "bytes": 647,
+    "sha256": "7b00a7c5f4ce1f4eaf388f24c900f82d29246ebffd25ad64fb98b5f9b52eb089"
+  },
+  {
+    "path": "reference/demos/synthetic/environment.json",
+    "bytes": 372,
+    "sha256": "6673f58f7abc6977fadfb4e9928e32dedb4843e27e330e53aa4c35ff7fc18e1d"
+  },
+  {
+    "path": "reference/demos/synthetic/metrics.json",
+    "bytes": 2317,
+    "sha256": "5767d922bdd98532f4b65ee682af9022f25a9c263f89ca99c1d85a2554b88692"
+  },
+  {
+    "path": "reference/demos/synthetic/spatial_domains.png",
+    "bytes": 318417,
+    "sha256": "74890797000e9f126c52bd4d08c62c1e0b68668070414a4ab628c617e2f5273c"
+  },
+  {
+    "path": "reference/demos/synthetic/spot_clusters.csv",
+    "bytes": 21918,
+    "sha256": "e430d7c36388dcd61755f14c10abee2990df5cf2c8db8d16cb1921bbee14ac3f"
+  },
+  {
+    "path": "reference/demos/synthetic/spot_probabilities.npy",
+    "bytes": 14528,
+    "sha256": "3e7e92ddfed5c6232fc29935fe1d270a6c07a87fa2c6fc9f10fbaad7b20639b8"
+  },
+  {
+    "path": "reference/tables/ablation/per_run.csv",
+    "bytes": 43395,
+    "sha256": "9b726ecbf30793f4963d84cc1cb59582ef6b2e05a1ae6345c04e0cbdc379b6a4"
+  },
+  {
+    "path": "reference/tables/ablation/variant_summary.csv",
+    "bytes": 3191,
+    "sha256": "04d1a920ebd1f8d93fb597ebae4cb3a8d6008477653fd6a380d942c325ce4c39"
+  },
+  {
+    "path": "reference/tables/dlpfc_boxplot_values.csv",
+    "bytes": 6872,
+    "sha256": "3a9219a70541440cc642d83da48dde5c955963f8b9ce75789e461036737f5cd7"
+  },
+  {
+    "path": "reference/tables/external_baseline_summary.csv",
+    "bytes": 1096,
+    "sha256": "2f89a2e6176c449a93da9126d7f9f50513f8e93dd626e788e5e88b4daf955170"
+  },
+  {
+    "path": "reference/tables/lowplex_boxplot_values.csv",
+    "bytes": 4725,
+    "sha256": "9ad16cfb9a76b8e624a4e3b8f6a085d620d4938c1ff53e41083f0e920b24f0b9"
+  },
+  {
+    "path": "reference/tables/markers/all_sections_top20_marker_svg.csv",
+    "bytes": 859941,
+    "sha256": "76b52ac9c33c97173dda5f51196cf0d4bb2ff67ec4d5028f3df35eb918baac1a"
+  },
+  {
+    "path": "reference/tables/markers/cross_section_marker_recurrence.csv",
+    "bytes": 51563,
+    "sha256": "d4a2a68fea5c203ba0654b5efcd42f71522eb21c8880ce8fec3a76fd8caf4599"
+  },
+  {
+    "path": "reference/tables/markers/domain_marker_coverage.csv",
+    "bytes": 14756,
+    "sha256": "e47414c9ab0e3217b9eb93945232f40533837a8e728abbe752d8976e4a429751"
+  },
+  {
+    "path": "reference/tables/primary_summary.csv",
+    "bytes": 487,
+    "sha256": "e8f13412349528cd72d965ac35b4d766723ca7d1903ecd92833a0a29976e98f8"
+  },
+  {
+    "path": "reproducibility/dlpfc_selection.json",
+    "bytes": 705,
+    "sha256": "066280fb15e26073ac5e38d4fe1bbc552ac94372c2806c6ec33f64bca6fa73a3"
+  },
+  {
+    "path": "reproducibility/runs.csv",
+    "bytes": 21325,
+    "sha256": "18e10e0bb25acd1870f4dda43ad88c5e8c42616a8cfc7fa68891808f29cca476"
+  },
+  {
+    "path": "reproducibility/runs.json",
+    "bytes": 35534,
+    "sha256": "34e3909ad70bcff8133792a23f13ba32ecee9845fb36a09cca27e12989530307"
+  },
+  {
+    "path": "reproducibility/source_snapshot.json",
+    "bytes": 4813,
+    "sha256": "1834bc7afc1288db3401cede44f444749a8e952908528b80e9636adf795f94d7"
+  },
+  {
+    "path": "reproducibility/table_sources.json",
+    "bytes": 895,
+    "sha256": "9cd8d6ebe95719aabd0340b60a266cf44d40ef8c37dd55951ba0d234937e62f0"
+  },
+  {
+    "path": "requirements-tested.txt",
+    "bytes": 268,
+    "sha256": "2f04658664f792be018d18e6306c9c3d42c8026ab92d5c35a65fdf1519686725"
+  },
+  {
+    "path": "requirements.txt",
+    "bytes": 147,
+    "sha256": "22084ed849f8e377843221b6ad97c61bd3e046ebd1c81fb8e26594880eda1af6"
+  },
+  {
+    "path": "scripts/prepare_demo_data.py",
+    "bytes": 1833,
+    "sha256": "8beb6a4e3c8dd99491679e7287b7c44e64685c6d402b0b229126830cf691b15e"
+  },
+  {
+    "path": "scripts/reproduce.py",
+    "bytes": 1884,
+    "sha256": "93c8c24645a17e1b8f585c0f62cb1a20187b15a225c898cd96cf0e4a6c6958e8"
+  },
+  {
+    "path": "scripts/summarize_results.py",
+    "bytes": 1074,
+    "sha256": "771ed2715c2e9ba406c4e0aed67f1ff97f1aa87d9be4ff5ec75ac2d6ee745bd4"
+  },
+  {
+    "path": "scripts/verify_package.py",
+    "bytes": 860,
+    "sha256": "d19c853eb4773c4896a622f388101ed6e53369285ccec691f8b54a24cd50d131"
+  },
+  {
+    "path": "tests/test_core.py",
+    "bytes": 16061,
+    "sha256": "d5354d1e6d4b85ae20d3e1fe0fd7bb8168b126db6d5b0c6f9ed559a9063e8b1b"
+  },
+  {
+    "path": "tests/test_release.py",
+    "bytes": 1342,
+    "sha256": "690c3a222f0f564b5071098bd156bb7549e2f97c95936c220091dfa434ddd2ae"
+  }
+]

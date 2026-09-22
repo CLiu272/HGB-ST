@@ -1,0 +1,19 @@
+{
+  "dataset": "Human DLPFC, section 151673",
+  "original_study": "https://doi.org/10.1038/s41593-020-00787-0",
+  "original_data": "https://research.libd.org/spatialLIBD/",
+  "processed_data_archive": "https://doi.org/10.5281/zenodo.10279295",
+  "archive_filename": "DLPFC.rar",
+  "archive_md5": "cfde11e099d5f8f294102b71a5923531",
+  "processed_data_license": "CC-BY-4.0",
+  "license_verified_from": "https://zenodo.org/api/records/10279295",
+  "source_implementation": "https://github.com/cs-wangbo/Spatial-MGCN",
+  "local_source_basename": "Spatial_MGCN.h5ad",
+  "local_source_sha256": "51a02ea578c8a34e225ca3110a3cf6e6f78f57578d45d7f4024165f3a2cb298a",
+  "transformation": "Copied X, spatial coordinates, ground, observation identifiers, gene names and gene IDs from the local processed file. Omitted cached graphs, embeddings and unused metadata. No spots or genes were subsampled; expression values and coordinates are unchanged.",
+  "n_spots": 3611,
+  "n_genes": 3000,
+  "input_scale": "Processed expression as supplied by Spatial-MGCN, not raw counts.",
+  "archive_verification": "The upstream archive MD5 is recorded from Zenodo. The local source was not re-extracted from a newly downloaded archive during packaging.",
+  "packed_sha256": "b902281516536d92fd3386bbbda21eb73f694d0b474e26f56be654a275244a79"
+}

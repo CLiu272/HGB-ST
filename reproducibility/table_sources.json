@@ -1,0 +1,10 @@
+{
+  "dlpfc_boxplot_values.csv": "results/dlpfc_shared_parameter_tuning_20260823/final_shared_config/dlpfc_boxplot_source_values.csv",
+  "lowplex_boxplot_values.csv": "results/simple_hierarchical_fusion_full_benchmark_20260822/lowplex_boxplot_source_values.csv",
+  "external_baseline_summary.csv": "results/external_official_benchmark_20260811/combined_summary.csv",
+  "markers/all_sections_top20_marker_svg.csv": "results/marker_extension_20260905/all_sections_top20_marker_svg.csv",
+  "markers/domain_marker_coverage.csv": "results/marker_extension_20260905/domain_marker_coverage.csv",
+  "markers/cross_section_marker_recurrence.csv": "results/marker_extension_20260905/cross_section_marker_recurrence.csv",
+  "ablation/per_run.csv": "results/ablation_validation_20260831_py314/per_run.csv",
+  "ablation/variant_summary.csv": "results/ablation_validation_20260831_py314/variant_summary.csv"
+}
