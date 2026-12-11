@@ -1,0 +1,17 @@
+{
+  "method": "Leiden",
+  "dataset": "Mouse_Brain_Anterior",
+  "platform": "Visium",
+  "seed": 0,
+  "n_spots": 2695,
+  "target_k": 52,
+  "predicted_k": 51,
+  "ARI": 0.3408493908481482,
+  "NMI": 0.6535199022938035,
+  "AMI": 0.6171164820155829,
+  "spatial_coherence": 0.6115646258503401,
+  "runtime_seconds": 2.0968281000000015,
+  "input": "frozen_preprocessing_PCA50_expression_15NN",
+  "resolution": 4.209146580742852,
+  "resolution_selection": "target_K_only"
+}

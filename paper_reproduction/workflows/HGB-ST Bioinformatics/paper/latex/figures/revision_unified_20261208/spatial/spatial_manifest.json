@@ -1,0 +1,719 @@
+{
+  "protocol": "frozen dataset/cohort profiles; direct means; expression-only clustering; closed-form fusion lambda=0.025; seed0 representative maps",
+  "dlpfc_override": "later final_shared_config with 40 PCs and two preprocessing diffusion steps",
+  "source_inventory": "results/revision_unified_20261208/canonical_runs.json",
+  "source_inventory_validation": {
+    "path": "results/revision_unified_20261208/canonical_runs.json",
+    "sha256": "fb7bcad82a7f41a92eaa92250bbd12f4bb6fcb59b9dbf1af55fc8788a0d6d0cb",
+    "matched_runs": 24,
+    "all_prediction_hashes_and_scores_match": true
+  },
+  "scores_recomputed_by_unique_spot_id": {
+    "DLPFC/151507": {
+      "prediction": "results/dlpfc_shared_parameter_tuning_20260823/final_shared_config/151507/spot_clusters.csv",
+      "prediction_sha256": "6912d26e98189e485506fdf3b4959e63a043dad5ebd185c414746ed806345e69",
+      "reference": "results/dlpfc_official_benchmark_20260810/predictions/Leiden/151507.csv",
+      "reference_sha256": "577de615c37e42bc3c8cb9f022bc482d1db39792248e0c535d85990e68e0c410",
+      "n_spots": 4221,
+      "predicted_k": 7,
+      "clustering_seed": 0,
+      "ARI": 0.394054196946216,
+      "NMI": 0.6179442331576837
+    },
+    "DLPFC/151508": {
+      "prediction": "results/dlpfc_shared_parameter_tuning_20260823/final_shared_config/151508/spot_clusters.csv",
+      "prediction_sha256": "79a0d9c2885745738ae7c3bfc1e410cc315978dab034d2dbd7f4093f297fd66d",
+      "reference": "results/dlpfc_official_benchmark_20260810/predictions/Leiden/151508.csv",
+      "reference_sha256": "6296a5af4baa22a518847084cf28b2842e41a629e7eb07c4db8ec03108f05489",
+      "n_spots": 4381,
+      "predicted_k": 7,
+      "clustering_seed": 0,
+      "ARI": 0.4528741259468643,
+      "NMI": 0.6460447249833126
+    },
+    "DLPFC/151509": {
+      "prediction": "results/dlpfc_shared_parameter_tuning_20260823/final_shared_config/151509/spot_clusters.csv",
+      "prediction_sha256": "d144e348a77317be0dc8acbffe07ef1e63a25de02fe6613e5d75423e1aab2bf0",
+      "reference": "results/dlpfc_official_benchmark_20260810/predictions/Leiden/151509.csv",
+      "reference_sha256": "e640e5c71bd1a167c5eb92e8c92b58f5dcc6c84c7eea0f409ec7c227253949e4",
+      "n_spots": 4788,
+      "predicted_k": 7,
+      "clustering_seed": 0,
+      "ARI": 0.39834235663043494,
+      "NMI": 0.6312254480806846
+    },
+    "DLPFC/151510": {
+      "prediction": "results/dlpfc_shared_parameter_tuning_20260823/final_shared_config/151510/spot_clusters.csv",
+      "prediction_sha256": "6bb3a21fc19caa4ab9c84b3ec845e61bd43cb052e1344cfbe7fef80e4ff54327",
+      "reference": "results/dlpfc_official_benchmark_20260810/predictions/Leiden/151510.csv",
+      "reference_sha256": "fe5bd2e65c2732a6000351563eb2c2e1825fbde8556bd59384fa4719170ee54b",
+      "n_spots": 4595,
+      "predicted_k": 7,
+      "clustering_seed": 0,
+      "ARI": 0.43682908885625554,
+      "NMI": 0.6229538571849141
+    },
+    "DLPFC/151669": {
+      "prediction": "results/dlpfc_shared_parameter_tuning_20260823/final_shared_config/151669/spot_clusters.csv",
+      "prediction_sha256": "0412fd0619b490ddd61c3d214e832dcb0c1b318f0447f314f0468dacc61154e3",
+      "reference": "results/dlpfc_official_benchmark_20260810/predictions/Leiden/151669.csv",
+      "reference_sha256": "8d9be2cc81dc0167c9b6780a32b2a3381f3f785c3cdf105569b10b2d04b2bfb6",
+      "n_spots": 3636,
+      "predicted_k": 5,
+      "clustering_seed": 0,
+      "ARI": 0.41293040886215165,
+      "NMI": 0.5971840223796728
+    },
+    "DLPFC/151670": {
+      "prediction": "results/dlpfc_shared_parameter_tuning_20260823/final_shared_config/151670/spot_clusters.csv",
+      "prediction_sha256": "33f3c0ffc8fa80d6224aa2772699f81b8d883ffd6978ec873551ab22bf809204",
+      "reference": "results/dlpfc_official_benchmark_20260810/predictions/Leiden/151670.csv",
+      "reference_sha256": "b395947c193949987dde37bb9da6358de35c0fe0a3ae5955cd4bf5da47ebde84",
+      "n_spots": 3484,
+      "predicted_k": 5,
+      "clustering_seed": 0,
+      "ARI": 0.32281916429008145,
+      "NMI": 0.5012403077001777
+    },
+    "DLPFC/151671": {
+      "prediction": "results/dlpfc_shared_parameter_tuning_20260823/final_shared_config/151671/spot_clusters.csv",
+      "prediction_sha256": "e8266b7c17dc9d9d797583e8c5a0e1da4854f372434e738aebe50e83c193f443",
+      "reference": "results/dlpfc_official_benchmark_20260810/predictions/Leiden/151671.csv",
+      "reference_sha256": "d187ff5f24510595162f1e35d2506c895fb27ac1ec5db962be6cff0a102fcc72",
+      "n_spots": 4093,
+      "predicted_k": 5,
+      "clustering_seed": 0,
+      "ARI": 0.5792252327766083,
+      "NMI": 0.680402331776534
+    },
+    "DLPFC/151672": {
+      "prediction": "results/dlpfc_shared_parameter_tuning_20260823/final_shared_config/151672/spot_clusters.csv",
+      "prediction_sha256": "a1b538670a6611ee3f5185e9bf617d6933029b71112f2db6da28260ce99d0c99",
+      "reference": "results/dlpfc_official_benchmark_20260810/predictions/Leiden/151672.csv",
+      "reference_sha256": "f4da1759db9aa2c722e6bf779b1c36e700bb592594f5b307bf3ddf992c0e7da8",
+      "n_spots": 3888,
+      "predicted_k": 5,
+      "clustering_seed": 0,
+      "ARI": 0.568375872255836,
+      "NMI": 0.6799943210566479
+    },
+    "DLPFC/151673": {
+      "prediction": "results/dlpfc_shared_parameter_tuning_20260823/final_shared_config/151673/spot_clusters.csv",
+      "prediction_sha256": "f8ade830962e881b5127d305207d1761161c9837fd162ad0e64bd769a5c08ead",
+      "reference": "results/dlpfc_official_benchmark_20260810/predictions/Leiden/151673.csv",
+      "reference_sha256": "860683a26512dcaf34865f8852e5f946c09a4339a33520a13909eb203d8260f5",
+      "n_spots": 3611,
+      "predicted_k": 7,
+      "clustering_seed": 0,
+      "ARI": 0.6216210895718906,
+      "NMI": 0.7295279810805614
+    },
+    "DLPFC/151674": {
+      "prediction": "results/dlpfc_shared_parameter_tuning_20260823/final_shared_config/151674/spot_clusters.csv",
+      "prediction_sha256": "28c35d8b1f97caebc7ce6f996e6c89643101b07c5c5e367797613d556184553d",
+      "reference": "results/dlpfc_official_benchmark_20260810/predictions/Leiden/151674.csv",
+      "reference_sha256": "06839005e25c1065dfc841f020e9125b9de48ea50f0201ef8757a74739562a5d",
+      "n_spots": 3635,
+      "predicted_k": 7,
+      "clustering_seed": 0,
+      "ARI": 0.563748948139944,
+      "NMI": 0.6951596303082217
+    },
+    "DLPFC/151675": {
+      "prediction": "results/dlpfc_shared_parameter_tuning_20260823/final_shared_config/151675/spot_clusters.csv",
+      "prediction_sha256": "3d3ebae7502c98cf4aea1d7d58e52bcd2444fdac1bdce892214985e0078b1479",
+      "reference": "results/dlpfc_official_benchmark_20260810/predictions/Leiden/151675.csv",
+      "reference_sha256": "e30745c82e1d1453a5c2556fca899addbe4df9bb50bb3a11c4c883dc6635c963",
+      "n_spots": 3566,
+      "predicted_k": 7,
+      "clustering_seed": 0,
+      "ARI": 0.6058332870204621,
+      "NMI": 0.717889736254531
+    },
+    "DLPFC/151676": {
+      "prediction": "results/dlpfc_shared_parameter_tuning_20260823/final_shared_config/151676/spot_clusters.csv",
+      "prediction_sha256": "766d359aa4a8bb152767eee3be752ae4ad407c3ff4fe36ef1cf0bd1a19e6e217",
+      "reference": "results/dlpfc_official_benchmark_20260810/predictions/Leiden/151676.csv",
+      "reference_sha256": "d2666ca2cf18f8aeff0eaca00aad397d75e94b6bbc4f70714dbfe9e745884b0c",
+      "n_spots": 3431,
+      "predicted_k": 7,
+      "clustering_seed": 0,
+      "ARI": 0.5958775047713735,
+      "NMI": 0.6943215776202701
+    },
+    "HBC/Human_Breast_Cancer": {
+      "prediction": "results/simple_hierarchical_fusion_full_benchmark_20260822/seed0/HBC/Human_Breast_Cancer/spot_clusters.csv",
+      "prediction_sha256": "2582a2df1c5120629803f6a4e2aceeba3281380b08dcd3b15240787e12a0ea73",
+      "reference": "results/external_official_benchmark_20260811/predictions/Leiden/Human_Breast_Cancer.csv",
+      "reference_sha256": "6ea6bd2ba275532b1a716a249aeb58e26b8a7b4dc6c503a376227193207101c1",
+      "n_spots": 3798,
+      "predicted_k": 20,
+      "clustering_seed": 0,
+      "ARI": 0.6430476984384788,
+      "NMI": 0.7186600114232502
+    },
+    "MBA/Mouse_Brain_Anterior_K52": {
+      "prediction": "results/simple_hierarchical_fusion_full_benchmark_20260822/seed0/MBA/Mouse_Brain_Anterior_K52/spot_clusters.csv",
+      "prediction_sha256": "457603088f8e059836ba293bd2519faef3180c3f7c8983218c403b860261c98b",
+      "reference": "results/mouse_brain_anterior_52_20260812/predictions/Leiden/Mouse_Brain_Anterior.csv",
+      "reference_sha256": "b8ec7adbebe0d5fe19afacaee4f94a9960c08d978e429b653167a95e1ddb7dbf",
+      "n_spots": 2695,
+      "predicted_k": 52,
+      "clustering_seed": 0,
+      "ARI": 0.4762302233621171,
+      "NMI": 0.7414519192606187
+    },
+    "MOSTA/MOSTA_E9.5_E1S1": {
+      "prediction": "results/simple_hierarchical_fusion_full_benchmark_20260822/seed0/MOSTA/MOSTA_E9.5_E1S1/spot_clusters.csv",
+      "prediction_sha256": "7bc9e217bd00fedb70c61f0cddc2d1eac4836948b1972faed4bfb4953a8d5765",
+      "reference": "results/external_official_benchmark_20260811/predictions/Leiden/MOSTA_E9.5_E1S1.csv",
+      "reference_sha256": "873db6b150044ca100aab53051aa61e435edffb80b7ff6e4c01cc54454c781b0",
+      "n_spots": 5913,
+      "predicted_k": 12,
+      "clustering_seed": 0,
+      "ARI": 0.3444806265027042,
+      "NMI": 0.5712340215144939
+    },
+    "STARmap/STARmap_visual_cortex": {
+      "prediction": "results/simple_hierarchical_fusion_full_benchmark_20260822/seed0/STARmap/STARmap_visual_cortex/spot_clusters.csv",
+      "prediction_sha256": "3ac2b807cc78435bfaece1ebc9d08f50e3ae2984669c507490d1af8d19b29703",
+      "reference": "results/external_official_benchmark_20260811/predictions/Leiden/STARmap_visual_cortex.csv",
+      "reference_sha256": "ec94f17fa83801f30e81bf230a71a47295a6a3157af07e112cdf53b4343cc1a2",
+      "n_spots": 1207,
+      "predicted_k": 7,
+      "clustering_seed": 0,
+      "ARI": 0.62288662063126,
+      "NMI": 0.7154351227366278
+    },
+    "mPFC/BZ5": {
+      "prediction": "results/simple_hierarchical_fusion_full_benchmark_20260822/seed0/mPFC/BZ5/spot_clusters.csv",
+      "prediction_sha256": "23c7029ebf557041ac46b28768b457dc8cbfd913c316e07f7747f2f0eeb75a54",
+      "reference": "results/stransfer_external_20260816/baselines_seed0/predictions/MENDER/BZ5.csv",
+      "reference_sha256": "29236a54c5c5e311005b00fa8b813f0a8caf0c1ab8766f53eb8e4b6766925710",
+      "n_spots": 1049,
+      "predicted_k": 4,
+      "clustering_seed": 0,
+      "ARI": 0.8750133417520644,
+      "NMI": 0.8494153567692607
+    },
+    "mPFC/BZ9": {
+      "prediction": "results/simple_hierarchical_fusion_full_benchmark_20260822/seed0/mPFC/BZ9/spot_clusters.csv",
+      "prediction_sha256": "0bdb89b93647ef78dccc805c08334876fa39f669f3c80d95587cea21dd92696f",
+      "reference": "results/stransfer_external_20260816/baselines_seed0/predictions/MENDER/BZ9.csv",
+      "reference_sha256": "1a94ea14f066665bed37a70f0680a867137c040de7fcaf01df7e84f97f0c0a72",
+      "n_spots": 1053,
+      "predicted_k": 4,
+      "clustering_seed": 0,
+      "ARI": 0.5305992355348472,
+      "NMI": 0.6129877369212061
+    },
+    "mPFC/BZ14": {
+      "prediction": "results/simple_hierarchical_fusion_full_benchmark_20260822/seed0/mPFC/BZ14/spot_clusters.csv",
+      "prediction_sha256": "7f5c0890a260874a723e1e9085fb3ab7c5b97c7ddb68fecac5cbe98ea696b3b8",
+      "reference": "results/stransfer_external_20260816/baselines_seed0/predictions/MENDER/BZ14.csv",
+      "reference_sha256": "57feff0295e2a8ccb68260c9b626c18937e30040c7a037fb09ced4265cdba9ab",
+      "n_spots": 1088,
+      "predicted_k": 4,
+      "clustering_seed": 0,
+      "ARI": 0.8426831726032104,
+      "NMI": 0.7742620884365752
+    },
+    "HPR/MERFISH_0.04": {
+      "prediction": "results/simple_hierarchical_fusion_full_benchmark_20260822/seed0/HPR/MERFISH_0.04/spot_clusters.csv",
+      "prediction_sha256": "ad63c50bc22f24971cc8eb0181f7225c6a927b96e9e98db37f9e918cab65cc79",
+      "reference": "results/stransfer_external_20260816/baselines_seed0/predictions/MENDER/MERFISH_0.04.csv",
+      "reference_sha256": "8d502e36cde28732e599e4923ca439092aed3839708fb8f96ef5686612ab7703",
+      "n_spots": 5488,
+      "predicted_k": 8,
+      "clustering_seed": 0,
+      "ARI": 0.5108763786368535,
+      "NMI": 0.5938726566548425
+    },
+    "HPR/MERFISH_0.09": {
+      "prediction": "results/simple_hierarchical_fusion_full_benchmark_20260822/seed0/HPR/MERFISH_0.09/spot_clusters.csv",
+      "prediction_sha256": "ae1de37135e2c145b16d9b1d546222cc7df3aa8263eef1ca7fb0deb515a70f1a",
+      "reference": "results/stransfer_external_20260816/baselines_seed0/predictions/MENDER/MERFISH_0.09.csv",
+      "reference_sha256": "ef8ffafef18df549e015d2c9d23fdac3d3c9a93f104ccb21c04536715aceee56",
+      "n_spots": 5557,
+      "predicted_k": 8,
+      "clustering_seed": 0,
+      "ARI": 0.4720681097685398,
+      "NMI": 0.5751585883684164
+    },
+    "HPR/MERFISH_0.14": {
+      "prediction": "results/simple_hierarchical_fusion_full_benchmark_20260822/seed0/HPR/MERFISH_0.14/spot_clusters.csv",
+      "prediction_sha256": "72177f9feb5be25966d77f5f6c9504c1e01b8eb96b9c10043cb9d1707d1dcb7a",
+      "reference": "results/stransfer_external_20260816/baselines_seed0/predictions/MENDER/MERFISH_0.14.csv",
+      "reference_sha256": "7076227559d1db0d0c6a7f0ea3621faed47d66411bb2720d9465448a74fef529",
+      "n_spots": 5926,
+      "predicted_k": 8,
+      "clustering_seed": 0,
+      "ARI": 0.4438443946493239,
+      "NMI": 0.5456673306890499
+    },
+    "HPR/MERFISH_0.19": {
+      "prediction": "results/simple_hierarchical_fusion_full_benchmark_20260822/seed0/HPR/MERFISH_0.19/spot_clusters.csv",
+      "prediction_sha256": "d474d6523b34c5c93c5af6ac8b717cef1f161a3aca242eeea04aefa15bd33f31",
+      "reference": "results/stransfer_external_20260816/baselines_seed0/predictions/MENDER/MERFISH_0.19.csv",
+      "reference_sha256": "1af4a534c0a734f23282632156d66e0c8b6e1445609d6611be8d9fe279762e13",
+      "n_spots": 5803,
+      "predicted_k": 8,
+      "clustering_seed": 0,
+      "ARI": 0.6252206717320371,
+      "NMI": 0.6678163765406303
+    },
+    "HPR/MERFISH_0.24": {
+      "prediction": "results/simple_hierarchical_fusion_full_benchmark_20260822/seed0/HPR/MERFISH_0.24/spot_clusters.csv",
+      "prediction_sha256": "28d081e21ee98fbab6116aa932c4eb6f71887d3611405533232c7eef2371453c",
+      "reference": "results/stransfer_external_20260816/baselines_seed0/predictions/MENDER/MERFISH_0.24.csv",
+      "reference_sha256": "40fb1a16da9fd39554cf461f838d9c791e6d52f49dd52c6f6fd719aa3a958f68",
+      "n_spots": 5543,
+      "predicted_k": 8,
+      "clustering_seed": 0,
+      "ARI": 0.47026627379699104,
+      "NMI": 0.6171058177736247
+    }
+  },
+  "assets": [
+    {
+      "source_asset": "HGB-ST Bioinformatics/paper/latex/figures/spatial_comparisons/dlpfc_151673_histology_all_methods.pdf",
+      "output_asset": "HGB-ST Bioinformatics/paper/latex/figures/revision_unified_20261208/spatial/dlpfc_151673_histology_all_methods.pdf",
+      "source_sha256": "284f3ff7a39551b6ae0a901f7a7555bfed48040d85e5ee282eb9c122ba742ee3",
+      "output_sha256": "5e9db271a7f79e53d3e7565cb536935e930024d01791ffe7d63b8731687ff3c6",
+      "action": "redrawn_from_authoritative_prediction",
+      "changed_panel": "HGB-ST",
+      "changed_spots_after_colour_alignment": 133,
+      "hgb_run_keys": [
+        "DLPFC/151673"
+      ],
+      "ARI": 0.6216210895718906,
+      "NMI": 0.7295279810805614,
+      "previous_displayed_ARI": 0.617,
+      "title_and_score_colour": "#0000ff",
+      "categorical_domain_colours_changed": false,
+      "orientation": "original image coordinates: imshow origin=upper; descending y limits; no transpose/rotation/x flip",
+      "axes_limits": [
+        {
+          "method": "Reference annotation",
+          "xlim": [
+            398.72036805000005,
+            1725.19200195
+          ],
+          "ylim": [
+            1751.6786503500002,
+            293.32582965000006
+          ]
+        },
+        {
+          "method": "HGB-ST",
+          "xlim": [
+            398.72036805000005,
+            1725.19200195
+          ],
+          "ylim": [
+            1751.6786503500002,
+            293.32582965000006
+          ]
+        },
+        {
+          "method": "Leiden",
+          "xlim": [
+            398.72036805000005,
+            1725.19200195
+          ],
+          "ylim": [
+            1751.6786503500002,
+            293.32582965000006
+          ]
+        },
+        {
+          "method": "UTAG",
+          "xlim": [
+            398.72036805000005,
+            1725.19200195
+          ],
+          "ylim": [
+            1751.6786503500002,
+            293.32582965000006
+          ]
+        },
+        {
+          "method": "BANKSY",
+          "xlim": [
+            398.72036805000005,
+            1725.19200195
+          ],
+          "ylim": [
+            1751.6786503500002,
+            293.32582965000006
+          ]
+        },
+        {
+          "method": "BayesSpace",
+          "xlim": [
+            398.72036805000005,
+            1725.19200195
+          ],
+          "ylim": [
+            1751.6786503500002,
+            293.32582965000006
+          ]
+        },
+        {
+          "method": "SpaGCN",
+          "xlim": [
+            398.72036805000005,
+            1725.19200195
+          ],
+          "ylim": [
+            1751.6786503500002,
+            293.32582965000006
+          ]
+        },
+        {
+          "method": "STAGATE",
+          "xlim": [
+            398.72036805000005,
+            1725.19200195
+          ],
+          "ylim": [
+            1751.6786503500002,
+            293.32582965000006
+          ]
+        },
+        {
+          "method": "GraphST",
+          "xlim": [
+            398.72036805000005,
+            1725.19200195
+          ],
+          "ylim": [
+            1751.6786503500002,
+            293.32582965000006
+          ]
+        },
+        {
+          "method": "MENDER",
+          "xlim": [
+            398.72036805000005,
+            1725.19200195
+          ],
+          "ylim": [
+            1751.6786503500002,
+            293.32582965000006
+          ]
+        },
+        {
+          "method": "BASS",
+          "xlim": [
+            398.72036805000005,
+            1725.19200195
+          ],
+          "ylim": [
+            1751.6786503500002,
+            293.32582965000006
+          ]
+        },
+        {
+          "method": "DR-SC",
+          "xlim": [
+            398.72036805000005,
+            1725.19200195
+          ],
+          "ylim": [
+            1751.6786503500002,
+            293.32582965000006
+          ]
+        }
+      ],
+      "baseline_prediction_sha256": {
+        "Leiden": "860683a26512dcaf34865f8852e5f946c09a4339a33520a13909eb203d8260f5",
+        "UTAG": "5dd2425151b5fb99fd6919af74e6253ca15d12e7a2246f77654121db580642d1",
+        "BANKSY": "89bce829f4cd1b6c319b6d0462cd5fe66d92a7595999116606562730620f18ab",
+        "BayesSpace": "b91e28f2f40870b0569bd9be80311c24679585890f2b3a8568853c2f78045075",
+        "SpaGCN": "34b4bccbce78f31f7d4fb400728c66033ade26be343dcf839c59e03e5aa9b333",
+        "STAGATE": "a55969ee60c5ea60da45d32e4c6a27d7908205293c5d1a352e51e2a719fd27c0",
+        "GraphST": "e616b606fe0f6339594c0a723338496e63285c0f20dc574d6b4827d248034cd5",
+        "MENDER": "6ebb78c513dca55c2cfcddb84358219e6bd678795bbfcc3c5fe13c95ec9ceb88",
+        "BASS": "230481b3f37847cbebde07fb9738c8813447c1335170165355145b4c990aa16f",
+        "DR-SC": "ec6a4cde98f1ed2bc3433c89826a51e9bf5901f5f0053e57d3b1ad1d4442a648"
+      },
+      "layout": "original 2x6 maps with right-side legend; original fonts, colours and point settings"
+    },
+    {
+      "source_asset": "HGB-ST Bioinformatics/paper/latex/figures/spatial_comparisons/hbc_histology_all_methods.pdf",
+      "output_asset": "HGB-ST Bioinformatics/paper/latex/figures/revision_unified_20261208/spatial/hbc_histology_all_methods.pdf",
+      "source_sha256": "af4c78ed3e98c2571ad0b22eb71b9e011ac0878f21237761cc992762d195a6e1",
+      "output_sha256": "af4c78ed3e98c2571ad0b22eb71b9e011ac0878f21237761cc992762d195a6e1",
+      "action": "verified_byte_identical_copy",
+      "changed_panel": null,
+      "hgb_run_keys": [
+        "HBC/Human_Breast_Cancer"
+      ],
+      "orientation": "original histology image coordinates; descending y; no transforms",
+      "categorical_domain_colours_changed": false,
+      "recomputed_ARI": 0.6430476984384788,
+      "recomputed_NMI": 0.7186600114232502
+    },
+    {
+      "source_asset": "HGB-ST Bioinformatics/paper/latex/figures/spatial_comparisons/mouse_brain_anterior_histology_all_methods.pdf",
+      "output_asset": "HGB-ST Bioinformatics/paper/latex/figures/revision_unified_20261208/spatial/mouse_brain_anterior_histology_all_methods.pdf",
+      "source_sha256": "85709da373ee73943fd13c034600389dae34662e244320dd7df72d952aa46236",
+      "output_sha256": "85709da373ee73943fd13c034600389dae34662e244320dd7df72d952aa46236",
+      "action": "verified_byte_identical_copy",
+      "changed_panel": null,
+      "hgb_run_keys": [
+        "MBA/Mouse_Brain_Anterior_K52"
+      ],
+      "orientation": "original histology image coordinates; descending y; no transforms",
+      "categorical_domain_colours_changed": false,
+      "recomputed_ARI": 0.4762302233621171,
+      "recomputed_NMI": 0.7414519192606187
+    },
+    {
+      "source_asset": "HGB-ST Bioinformatics/paper/latex/figures/spatial_comparisons/mosta_e95_e1s1_spatial_comparison_portrait.pdf",
+      "output_asset": "HGB-ST Bioinformatics/paper/latex/figures/revision_unified_20261208/spatial/mosta_e95_e1s1_spatial_comparison_portrait.pdf",
+      "source_sha256": "1ca1124bc20f7e6748e46e4845eb829962721bce985f4ccae5cf72e457dce8d6",
+      "output_sha256": "1ca1124bc20f7e6748e46e4845eb829962721bce985f4ccae5cf72e457dce8d6",
+      "action": "verified_byte_identical_copy",
+      "changed_panel": null,
+      "hgb_run_keys": [
+        "MOSTA/MOSTA_E9.5_E1S1"
+      ],
+      "orientation": "original invert_yaxis; original 3x4 PDF panel rearrangement; maps not rotated",
+      "categorical_domain_colours_changed": false,
+      "recomputed_ARI": 0.3444806265027042,
+      "recomputed_NMI": 0.5712340215144939
+    },
+    {
+      "source_asset": "HGB-ST Bioinformatics/paper/latex/figures/spatial_comparisons/starmap_visual_cortex_spatial_comparison.pdf",
+      "output_asset": "HGB-ST Bioinformatics/paper/latex/figures/revision_unified_20261208/spatial/starmap_visual_cortex_spatial_comparison.pdf",
+      "source_sha256": "c3eebf250c4fbaed472b3f70481d666c9f4a38a4e92592799578b3c7f7f51907",
+      "output_sha256": "c3eebf250c4fbaed472b3f70481d666c9f4a38a4e92592799578b3c7f7f51907",
+      "action": "verified_byte_identical_copy",
+      "changed_panel": null,
+      "hgb_run_keys": [
+        "STARmap/STARmap_visual_cortex"
+      ],
+      "orientation": "original invert_yaxis; no transpose/rotation/x flip",
+      "categorical_domain_colours_changed": false,
+      "recomputed_ARI": 0.62288662063126,
+      "recomputed_NMI": 0.7154351227366278
+    },
+    {
+      "source_asset": "HGB-ST Bioinformatics/paper/latex/figures/external_validation/mpfc_all_sections_spatial_comparison.pdf",
+      "output_asset": "HGB-ST Bioinformatics/paper/latex/figures/revision_unified_20261208/spatial/mpfc_all_sections_spatial_comparison.pdf",
+      "source_sha256": "338b0b34bb7ab22f7bf9b0034db253c5287e55f2acca2bdd0c3f11f7e08e51b2",
+      "output_sha256": "338b0b34bb7ab22f7bf9b0034db253c5287e55f2acca2bdd0c3f11f7e08e51b2",
+      "action": "verified_byte_identical_copy",
+      "changed_panel": null,
+      "hgb_run_keys": [
+        "mPFC/BZ5",
+        "mPFC/BZ9",
+        "mPFC/BZ14"
+      ],
+      "orientation": "original raw x/y coordinate convention; no invert_yaxis in source; no transforms",
+      "categorical_domain_colours_changed": false,
+      "prediction_manifest": "results/lowplex_extended_visualization_20260824/all_sections_manifest.csv",
+      "prediction_manifest_sha256": "a349052956c6cbfd6e29ccd101efc35a5d8ee42cda2ce308d830b6f4634106fd"
+    },
+    {
+      "source_asset": "HGB-ST Bioinformatics/paper/latex/figures/external_validation/hpr_all_sections_spatial_comparison.pdf",
+      "output_asset": "HGB-ST Bioinformatics/paper/latex/figures/revision_unified_20261208/spatial/hpr_all_sections_spatial_comparison.pdf",
+      "source_sha256": "7d1e0df17a0f0c53889d3b014eda1261174e8fa7777fd678992f67fc9342ad73",
+      "output_sha256": "7d1e0df17a0f0c53889d3b014eda1261174e8fa7777fd678992f67fc9342ad73",
+      "action": "verified_byte_identical_copy",
+      "changed_panel": null,
+      "hgb_run_keys": [
+        "HPR/MERFISH_0.04",
+        "HPR/MERFISH_0.09",
+        "HPR/MERFISH_0.14",
+        "HPR/MERFISH_0.19",
+        "HPR/MERFISH_0.24"
+      ],
+      "orientation": "original raw x/y coordinate convention; no invert_yaxis in source; no transforms",
+      "categorical_domain_colours_changed": false,
+      "prediction_manifest": "results/lowplex_extended_visualization_20260824/all_sections_manifest.csv",
+      "prediction_manifest_sha256": "a349052956c6cbfd6e29ccd101efc35a5d8ee42cda2ce308d830b6f4634106fd"
+    },
+    {
+      "source_asset": "HGB-ST Bioinformatics/paper/latex/figures/dlpfc/dlpfc_12_slice_ari_nmi_boxplots.pdf",
+      "output_asset": "HGB-ST Bioinformatics/paper/latex/figures/revision_unified_20261208/spatial/dlpfc_12_slice_ari_nmi_boxplots.pdf",
+      "source_sha256": "d8e3f219b747294e30ec83aad9a61bf153538ab4872ad00b7976a66cdd43059e",
+      "output_sha256": "d8e3f219b747294e30ec83aad9a61bf153538ab4872ad00b7976a66cdd43059e",
+      "action": "verified_byte_identical_copy",
+      "changed_panel": null,
+      "hgb_run_keys": [
+        "DLPFC/151507",
+        "DLPFC/151508",
+        "DLPFC/151509",
+        "DLPFC/151510",
+        "DLPFC/151669",
+        "DLPFC/151670",
+        "DLPFC/151671",
+        "DLPFC/151672",
+        "DLPFC/151673",
+        "DLPFC/151674",
+        "DLPFC/151675",
+        "DLPFC/151676"
+      ],
+      "orientation": "unchanged original boxplot layout",
+      "categorical_domain_colours_changed": false,
+      "source_values": "results/dlpfc_shared_parameter_tuning_20260823/final_shared_config/dlpfc_boxplot_source_values.csv",
+      "source_values_sha256": "81d501a2aa718a1f79e94953d81391ca18299b8e6fb243daa75b42591af1c5d9",
+      "observational_unit": "one seed-0 score per section; 12 DLPFC sections",
+      "restyled": false,
+      "actual_pdf_vector_validation": [
+        {
+          "cohort": "DLPFC",
+          "metric": "NMI",
+          "canonical_q1_median_q3": [
+            0.6217014511781065,
+            0.6630195230199802,
+            0.694531090792258
+          ],
+          "pdf_vector_q1_median_q3": [
+            0.6217014394194473,
+            0.6630195321600271,
+            0.6945310752389867
+          ],
+          "pdf_box_matches_canonical_source": true
+        },
+        {
+          "cohort": "DLPFC",
+          "metric": "ARI",
+          "canonical_q1_median_q3": [
+            0.4092833958042224,
+            0.5083115370434041,
+            0.5833883007752996
+          ],
+          "pdf_vector_q1_median_q3": [
+            0.4092833814883638,
+            0.5083115413118016,
+            0.5833883098533252
+          ],
+          "pdf_box_matches_canonical_source": true
+        }
+      ]
+    },
+    {
+      "source_asset": "HGB-ST Bioinformatics/paper/latex/figures/external_validation/lowplex_multisection_ari_nmi_boxplots.pdf",
+      "output_asset": "HGB-ST Bioinformatics/paper/latex/figures/revision_unified_20261208/spatial/lowplex_multisection_ari_nmi_boxplots.pdf",
+      "source_sha256": "c699e025b0fba3b3200ee759be43f85f27e7c3cc4ebd46132d6c144158236924",
+      "output_sha256": "c699e025b0fba3b3200ee759be43f85f27e7c3cc4ebd46132d6c144158236924",
+      "action": "verified_byte_identical_copy",
+      "changed_panel": null,
+      "hgb_run_keys": [
+        "mPFC/BZ5",
+        "mPFC/BZ9",
+        "mPFC/BZ14",
+        "HPR/MERFISH_0.04",
+        "HPR/MERFISH_0.09",
+        "HPR/MERFISH_0.14",
+        "HPR/MERFISH_0.19",
+        "HPR/MERFISH_0.24"
+      ],
+      "orientation": "unchanged original boxplot layout",
+      "categorical_domain_colours_changed": false,
+      "source_values": "results/simple_hierarchical_fusion_full_benchmark_20260822/lowplex_boxplot_source_values.csv",
+      "source_values_sha256": "913dfba894de8a3e0bdd4c14fba376eea0103af2a07bdd924bc7724f8400c38e",
+      "observational_unit": "one seed-0 score per section; 3 mPFC or 5 HPR sections",
+      "restyled": false,
+      "actual_pdf_vector_validation": [
+        {
+          "cohort": "mPFC",
+          "metric": "NMI",
+          "canonical_q1_median_q3": [
+            0.6936249126788907,
+            0.7742620884365752,
+            0.811838722602918
+          ],
+          "pdf_vector_q1_median_q3": [
+            0.6936248902617571,
+            0.7742620590844369,
+            0.8118387268951122
+          ],
+          "pdf_box_matches_canonical_source": true
+        },
+        {
+          "cohort": "mPFC",
+          "metric": "ARI",
+          "canonical_q1_median_q3": [
+            0.6866412040690288,
+            0.8426831726032104,
+            0.8588482571776374
+          ],
+          "pdf_vector_q1_median_q3": [
+            0.6866411923254007,
+            0.842683188730859,
+            0.8588482227131535
+          ],
+          "pdf_box_matches_canonical_source": true
+        },
+        {
+          "cohort": "HPR",
+          "metric": "NMI",
+          "canonical_q1_median_q3": [
+            0.5751585883684164,
+            0.5938726566548425,
+            0.6171058177736247
+          ],
+          "pdf_vector_q1_median_q3": [
+            0.5751585693043162,
+            0.5938726243983459,
+            0.617105792647267
+          ],
+          "pdf_box_matches_canonical_source": true
+        },
+        {
+          "cohort": "HPR",
+          "metric": "ARI",
+          "canonical_q1_median_q3": [
+            0.470266273796991,
+            0.4720681097685398,
+            0.5108763786368535
+          ],
+          "pdf_vector_q1_median_q3": [
+            0.47026624693172464,
+            0.47206811945324195,
+            0.510876365075992
+          ],
+          "pdf_box_matches_canonical_source": true
+        }
+      ]
+    }
+  ],
+  "original_main_and_figure_files_unchanged": true,
+  "original_file_sha256": {
+    "HGB-ST Bioinformatics/paper/latex/main.tex": "789f7ef0208ad8c2d4317b83419457cf06cf0680f2f24e490e63d040e148b4a9",
+    "HGB-ST Bioinformatics/paper/latex/figures/spatial_comparisons/dlpfc_151673_histology_all_methods.pdf": "284f3ff7a39551b6ae0a901f7a7555bfed48040d85e5ee282eb9c122ba742ee3",
+    "HGB-ST Bioinformatics/paper/latex/figures/spatial_comparisons/hbc_histology_all_methods.pdf": "af4c78ed3e98c2571ad0b22eb71b9e011ac0878f21237761cc992762d195a6e1",
+    "HGB-ST Bioinformatics/paper/latex/figures/spatial_comparisons/mouse_brain_anterior_histology_all_methods.pdf": "85709da373ee73943fd13c034600389dae34662e244320dd7df72d952aa46236",
+    "HGB-ST Bioinformatics/paper/latex/figures/spatial_comparisons/mosta_e95_e1s1_spatial_comparison_portrait.pdf": "1ca1124bc20f7e6748e46e4845eb829962721bce985f4ccae5cf72e457dce8d6",
+    "HGB-ST Bioinformatics/paper/latex/figures/spatial_comparisons/starmap_visual_cortex_spatial_comparison.pdf": "c3eebf250c4fbaed472b3f70481d666c9f4a38a4e92592799578b3c7f7f51907",
+    "HGB-ST Bioinformatics/paper/latex/figures/external_validation/mpfc_all_sections_spatial_comparison.pdf": "338b0b34bb7ab22f7bf9b0034db253c5287e55f2acca2bdd0c3f11f7e08e51b2",
+    "HGB-ST Bioinformatics/paper/latex/figures/external_validation/hpr_all_sections_spatial_comparison.pdf": "7d1e0df17a0f0c53889d3b014eda1261174e8fa7777fd678992f67fc9342ad73",
+    "HGB-ST Bioinformatics/paper/latex/figures/dlpfc/dlpfc_12_slice_ari_nmi_boxplots.pdf": "d8e3f219b747294e30ec83aad9a61bf153538ab4872ad00b7976a66cdd43059e",
+    "HGB-ST Bioinformatics/paper/latex/figures/external_validation/lowplex_multisection_ari_nmi_boxplots.pdf": "c699e025b0fba3b3200ee759be43f85f27e7c3cc4ebd46132d6c144158236924"
+  },
+  "no_experiments_rerun": true,
+  "note": "Main-table repeated-seed means and representative seed0 map scores are different summaries of the same frozen configuration.",
+  "dlpfc_poppler_render_validation": {
+    "before_png": "HGB-ST Bioinformatics/paper/latex/figures/revision_unified_20261208/spatial/qa/dlpfc_before.png",
+    "after_png": "HGB-ST Bioinformatics/paper/latex/figures/revision_unified_20261208/spatial/qa/dlpfc_after.png",
+    "image_shape": [
+      629,
+      1800,
+      3
+    ],
+    "changed_pixels": 2502,
+    "changed_pixel_bbox": [
+      284,
+      40,
+      491,
+      300
+    ],
+    "changed_pixels_outside_hgb_panel_and_title": 0,
+    "baseline_panels_legend_orientation_and_layout_pixel_identical": true
+  }
+}

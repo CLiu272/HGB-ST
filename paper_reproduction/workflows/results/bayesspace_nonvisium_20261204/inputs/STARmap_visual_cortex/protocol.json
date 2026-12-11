@@ -1,0 +1,41 @@
+{
+  "display_name": "BayesSpace (spatial-graph adaptation)",
+  "mode": "spatial_graph_adaptation",
+  "adjacency_rule": "Undirected union of Euclidean six-nearest-neighbor relations in the actual physical coordinates; binary edges, no radius cutoff.",
+  "platform_selector": "ST",
+  "gamma": 2,
+  "target_k": 7,
+  "n_spots": 1207,
+  "graph": {
+    "n_spots": 1207,
+    "undirected_edges": 4215,
+    "degree_min": 6,
+    "degree_median": 7.0,
+    "degree_mean": 6.984258492129246,
+    "degree_max": 12,
+    "degree_distribution": {
+      "6": 498,
+      "7": 378,
+      "8": 221,
+      "9": 79,
+      "10": 25,
+      "11": 5,
+      "12": 1
+    },
+    "isolated_spots": 0,
+    "connected_components": 1,
+    "component_sizes": [
+      1207
+    ],
+    "edge_length_max": 971.3796792686993,
+    "edge_length_median": 299.7243376355017,
+    "zero_based_indices": true,
+    "symmetric": true,
+    "self_edges": false
+  },
+  "source_sha256": {
+    "metadata.csv": "46a6f0781b9760f000671fd9b5630bcc5bb2c37fdab8a502009e749ad3d9a482",
+    "pca50.csv.gz": "87256bff7b04ff638bb2e270c18c40153f16c95e7ec5cb310ea55e1a215d1f6b"
+  },
+  "label_leakage": "Coordinates only for graph; no reference membership used by the sampler."
+}

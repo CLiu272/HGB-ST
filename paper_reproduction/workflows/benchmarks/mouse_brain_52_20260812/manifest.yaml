@@ -1,0 +1,6 @@
+datasets:
+  - name: Mouse_Brain_Anterior
+    path: 'E:/研究数据/生信数据集/STDatasets/STCData/STCData/Mouse_Brain_Anterior'
+    label_key: ground_truth
+    platform: Visium
+    graphst_datatype: 10X

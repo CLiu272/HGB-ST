@@ -1,0 +1,45 @@
+{
+  "method": "GraphST",
+  "dataset": "STARmap_visual_cortex",
+  "training_seed": 7,
+  "decoder_seed": 7,
+  "fixed_profile": {
+    "backend": "existing compute-bounded sparse encoder",
+    "device": "cpu",
+    "graph_neighbors": 3,
+    "hidden_dimensions": 64,
+    "output_embedding": "reconstructed PCA50 features",
+    "learning_rate": 0.001,
+    "reconstruction_weight": 10.0,
+    "contrastive_weight": 1.0,
+    "epochs_rule": "N<=1500:240; N<=3000:180; N<=4500:150; otherwise:120",
+    "decoder": "PCA20 then GaussianMixture tied covariance n_init10 max_iter500 reg_covar1e-6",
+    "refinement": "original 50NN majority; skip only if target K lost"
+  },
+  "input_profile": {
+    "dataset": "STARmap_visual_cortex",
+    "source_pca": "results/external_official_benchmark_20260811/r_inputs/STARmap_visual_cortex/pca50.csv.gz",
+    "source_metadata": "results/external_official_benchmark_20260811/r_inputs/STARmap_visual_cortex/metadata.csv",
+    "platform": "Other_SRT",
+    "graphst_datatype": "Stereo",
+    "target_k": 7,
+    "preprocessing": "archived shared PCA50; normalization auto; max_input_genes=3000; diffusion_steps=0; preprocessing seed=0; identical matrix for all training seeds",
+    "input_npz": "results/baseline_10seed_unified_20261208/neural/inputs/STARmap_visual_cortex.npz",
+    "pca_shape": [
+      1207,
+      50
+    ],
+    "pca_float32_sha256": "6cbf06172a583749f98063602811d8a808d64f363299329cd1c256b322d3c356",
+    "spatial_float32_sha256": "02336523fe051ed9f6bf8a478752c27bc2e7fc1eba1e3fc4b3a16c6117b31d34",
+    "source_sha256": {
+      "source_pca": "87256bff7b04ff638bb2e270c18c40153f16c95e7ec5cb310ea55e1a215d1f6b",
+      "source_metadata": "46a6f0781b9760f000671fd9b5630bcc5bb2c37fdab8a502009e749ad3d9a482"
+    },
+    "input_npz_sha256": "94a69dfbddaf1935ea202ea1b7f4ac8122fa9ca8d703116fc4f379f0b642a07d"
+  },
+  "cpu_threads": 4,
+  "python": "3.11.15 | packaged by Anaconda, Inc. | (main, Jun 11 2026, 15:12:53) [MSC v.1942 64 bit (AMD64)]",
+  "torch": "2.6.0+cu124",
+  "cuda": "12.4",
+  "device": "cpu"
+}

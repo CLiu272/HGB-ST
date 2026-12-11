@@ -1,0 +1,3187 @@
+{
+  "collected_date": "2026-12-11",
+  "scope": "Current manuscript experiments and figure workflows. Historical-only table and marker entries omitted.",
+  "execution_policy": "Default describes or plans frozen stages. Legacy execution requires an explicit separate research checkout; portable HGB-ST inference uses scripts/run_manuscript_hgb.py.",
+  "manuscript": "HGB-ST Bioinformatics/paper/latex/main_revised.pdf",
+  "entries": [
+    {
+      "id": "E01",
+      "title": "HBC: ten-run comparison of all methods",
+      "kind": "experiment",
+      "scope": "Human_Breast_Cancer",
+      "paper_refs": [
+        "main_revised.pdf Table 1",
+        "main_revised.pdf supplementary spatial comparison"
+      ],
+      "evidence": [
+        "results/baseline_10seed_unified_20261208/all_runs.csv",
+        "results/baseline_10seed_unified_20261208/all_summary.csv",
+        "results/baseline_10seed_unified_20261208/protocol.json",
+        "results/revision_unified_20261208/authoritative_ablation_10seed.csv",
+        "results/ablation_validation_20260831_py314/per_run.csv",
+        "results/external_official_benchmark_20260811/predictions/Leiden/Human_Breast_Cancer.csv"
+      ],
+      "notes": [
+        "Revision: eleven methods, ten-run mean and sample SD. Historical main.pdf tables use single-run values.",
+        "The same full-batch scripts serve all four datasets; these are not dataset-limited commands.",
+        "HGB-ST full runs come from the ablation records; nonzero-seed spot predictions were not retained.",
+        "Running scripts can overwrite or update existing results and depends on local input paths and environments.",
+        "HGB-ST profile was selected using same-sample labels, not a held-out test.",
+        "To rebuild the complete R summary, run the two historical recovery scripts in BASS-then-DR-SC order; they require the original failure records and environment fingerprints."
+      ],
+      "stages": [
+        {
+          "name": "hgb_st_ablation_and_repeats",
+          "role": "run",
+          "script": "experiments/model_analysis_current_20260824/run_ablation_validation_20260831.py",
+          "args": [],
+          "scope": "All five datasets, all configured variants and ten seeds; caches may be reused.",
+          "label": "HGB-ST ablation and repeats",
+          "module": "experiments.model_analysis_current_20260824.run_ablation_validation_20260831",
+          "script_sha256": "5330a6a0749551cd947b2266f385205a39f6eec2eebd5a9a1e5867e650f4d618",
+          "snapshot": "workflows/experiments/model_analysis_current_20260824/run_ablation_validation_20260831.py"
+        },
+        {
+          "name": "shared_input_baselines",
+          "role": "run",
+          "script": "benchmarks/baseline_10seed_unified_20261208/shared_runner.py",
+          "args": [],
+          "scope": "All four datasets, Leiden, UTAG, BANKSY and MENDER, ten seeds each.",
+          "label": "Shared-input baselines",
+          "module": "benchmarks.baseline_10seed_unified_20261208.shared_runner",
+          "script_sha256": "1b9a0179e1bf3f9f7419d931fb4b51446815483fb9761ab3bc16553b962af316",
+          "snapshot": "workflows/benchmarks/baseline_10seed_unified_20261208/shared_runner.py"
+        },
+        {
+          "name": "neural_baselines",
+          "role": "run",
+          "script": "benchmarks/baseline_10seed_unified_20261208/neural_runs.py",
+          "args": [],
+          "scope": "All four datasets, SpaGCN, STAGATE and GraphST, ten seeds each; requires configured Python and R environments.",
+          "label": "Neural baselines",
+          "module": "benchmarks.baseline_10seed_unified_20261208.neural_runs",
+          "script_sha256": "4719d2e5b045d20f5c4881dba9eb6abc1f1b392357143c65a1e5acae77838efc",
+          "snapshot": "workflows/benchmarks/baseline_10seed_unified_20261208/neural_runs.py"
+        },
+        {
+          "name": "r_baselines",
+          "role": "run",
+          "script": "benchmarks/baseline_10seed_unified_20261208/r_dispatch.py",
+          "args": [],
+          "scope": "All four datasets, BayesSpace, BASS and DR-SC, ten seeds; existing results can be reused.",
+          "label": "R baselines",
+          "module": "benchmarks.baseline_10seed_unified_20261208.r_dispatch",
+          "script_sha256": "a3a56c6bb9ebc89c06c7b5052bfe5236f2514b3319ac0f40afe4b06cd88def45",
+          "snapshot": "workflows/benchmarks/baseline_10seed_unified_20261208/r_dispatch.py"
+        },
+        {
+          "name": "shared_metadata_policy",
+          "role": "metadata_audit",
+          "script": "benchmarks/baseline_10seed_unified_20261208/shared_finalize_policy.py",
+          "args": [],
+          "scope": "Checks metadata, configurations, and audit records for all 40 BANKSY fits using existing predictions; does not refit and writes to the original result directory.",
+          "label": "shared metadata policy",
+          "module": "benchmarks.baseline_10seed_unified_20261208.shared_finalize_policy",
+          "script_sha256": "ee301daa3846246e37a76fe1c5b895080dfe657578b8ade08ef33d325fb519cb",
+          "snapshot": "workflows/benchmarks/baseline_10seed_unified_20261208/shared_finalize_policy.py"
+        },
+        {
+          "name": "fresh_r_seed0",
+          "role": "run",
+          "script": "benchmarks/baseline_10seed_unified_20261208/r_fresh_zero.py",
+          "args": [],
+          "scope": "Runs 12 seed-zero R cases across four datasets and three methods using existing r_dispatch configurations; skips existing metrics. The final summary uses this branch.",
+          "label": "fresh R seed0",
+          "module": "benchmarks.baseline_10seed_unified_20261208.r_fresh_zero",
+          "script_sha256": "6d4e63c43778dac9c4c532f9916705109970a38d2556396030aa0651e100ad69",
+          "snapshot": "workflows/benchmarks/baseline_10seed_unified_20261208/r_fresh_zero.py"
+        },
+        {
+          "name": "recover_bass_mba_seed8",
+          "role": "conditional_recovery",
+          "script": "benchmarks/baseline_10seed_unified_20261208/r_bass_recovery.py",
+          "args": [],
+          "scope": "Recovers and audits the historical MBA/BASS seed-8 initialization failure using the same seed; requires original failure records and an environment fingerprint and is not a general retry.",
+          "label": "recover BASS MBA seed8",
+          "module": "benchmarks.baseline_10seed_unified_20261208.r_bass_recovery",
+          "script_sha256": "5505bd7e2068969cc21f4ed515b9c52cb08bd3e3f3b57f7c180eb863b9e134f0",
+          "snapshot": "workflows/benchmarks/baseline_10seed_unified_20261208/r_bass_recovery.py"
+        },
+        {
+          "name": "recover_drsc_starmap_seed7",
+          "role": "conditional_recovery",
+          "script": "benchmarks/baseline_10seed_unified_20261208/r_drsc_recovery.py",
+          "args": [],
+          "scope": "Recovers the historical STARmap/DR-SC seed-7 numerical failure using the same seed; requires BASS recovery first, combines the two recovery results, and checks graph and RNG state.",
+          "label": "recover DRSC STARmap seed7",
+          "module": "benchmarks.baseline_10seed_unified_20261208.r_drsc_recovery",
+          "script_sha256": "3fd9e9b50623420210ddf3c94acee77547ea1871c32690b0c81665c5ce45c574",
+          "snapshot": "workflows/benchmarks/baseline_10seed_unified_20261208/r_drsc_recovery.py"
+        },
+        {
+          "name": "aggregate_and_verify_predictions",
+          "role": "aggregate_verify",
+          "script": "benchmarks/baseline_10seed_unified_20261208/aggregate.py",
+          "args": [
+            "--require-complete",
+            "--verify-predictions"
+          ],
+          "scope": "All 44 method/dataset groups; writes summaries and cache. HGB-ST nonzero-seed predictions were not retained.",
+          "label": "Aggregate and verify predictions",
+          "module": "benchmarks.baseline_10seed_unified_20261208.aggregate",
+          "script_sha256": "9cd9c5523036a0c63985a7f59af3ed540230d4985c17f0028023753315e83c47",
+          "snapshot": "workflows/benchmarks/baseline_10seed_unified_20261208/aggregate.py"
+        },
+        {
+          "name": "verify_r_runs",
+          "role": "verify",
+          "script": "benchmarks/baseline_10seed_unified_20261208/r_verify.py",
+          "args": [],
+          "scope": "All R runs, predictions, configs and logs; writes audit.",
+          "label": "Verify R runs",
+          "module": "benchmarks.baseline_10seed_unified_20261208.r_verify",
+          "script_sha256": "b7bc30afa01af31e32f2dcfebc82c709259f22038e20f5b7ba81befabdc606bb",
+          "snapshot": "workflows/benchmarks/baseline_10seed_unified_20261208/r_verify.py"
+        },
+        {
+          "name": "verify_shared_runs",
+          "role": "verify",
+          "script": "benchmarks/baseline_10seed_unified_20261208/shared_verify.py",
+          "args": [],
+          "scope": "All 160 shared baseline predictions and inputs.",
+          "label": "Verify shared runs",
+          "module": "benchmarks.baseline_10seed_unified_20261208.shared_verify",
+          "script_sha256": "874736b6fe525fc3eb98d294eb3afb69ad983e6ef13780ae897841b2fb7b3bd1",
+          "snapshot": "workflows/benchmarks/baseline_10seed_unified_20261208/shared_verify.py"
+        }
+      ],
+      "entry_file": "entries/E01.py",
+      "outputs": [
+        "figures/baseline_10seed_unified_20261208/spatial/hbc_histology_all_methods.pdf"
+      ]
+    },
+    {
+      "id": "E02",
+      "title": "MBA (K=52): ten-run comparison of all methods",
+      "kind": "experiment",
+      "scope": "Mouse_Brain_Anterior_K52",
+      "paper_refs": [
+        "main_revised.pdf Table 1",
+        "main_revised.pdf supplementary spatial comparison"
+      ],
+      "evidence": [
+        "results/baseline_10seed_unified_20261208/all_runs.csv",
+        "results/baseline_10seed_unified_20261208/all_summary.csv",
+        "results/baseline_10seed_unified_20261208/protocol.json",
+        "results/revision_unified_20261208/authoritative_ablation_10seed.csv",
+        "results/ablation_validation_20260831_py314/per_run.csv",
+        "results/mouse_brain_anterior_52_20260812/predictions/Leiden/Mouse_Brain_Anterior.csv"
+      ],
+      "notes": [
+        "Revision: eleven methods, ten-run mean and sample SD. Historical main.pdf tables use single-run values.",
+        "The same full-batch scripts serve all four datasets; these are not dataset-limited commands.",
+        "HGB-ST full runs come from the ablation records; nonzero-seed spot predictions were not retained.",
+        "Running scripts can overwrite or update existing results and depends on local input paths and environments.",
+        "HGB-ST profile was selected using same-sample labels, not a held-out test.",
+        "To rebuild the complete R summary, run the two historical recovery scripts in BASS-then-DR-SC order; they require the original failure records and environment fingerprints."
+      ],
+      "stages": [
+        {
+          "name": "hgb_st_ablation_and_repeats",
+          "role": "run",
+          "script": "experiments/model_analysis_current_20260824/run_ablation_validation_20260831.py",
+          "args": [],
+          "scope": "All five datasets, all configured variants and ten seeds; caches may be reused.",
+          "label": "HGB-ST ablation and repeats",
+          "module": "experiments.model_analysis_current_20260824.run_ablation_validation_20260831",
+          "script_sha256": "5330a6a0749551cd947b2266f385205a39f6eec2eebd5a9a1e5867e650f4d618",
+          "snapshot": "workflows/experiments/model_analysis_current_20260824/run_ablation_validation_20260831.py"
+        },
+        {
+          "name": "shared_input_baselines",
+          "role": "run",
+          "script": "benchmarks/baseline_10seed_unified_20261208/shared_runner.py",
+          "args": [],
+          "scope": "All four datasets, Leiden, UTAG, BANKSY and MENDER, ten seeds each.",
+          "label": "Shared-input baselines",
+          "module": "benchmarks.baseline_10seed_unified_20261208.shared_runner",
+          "script_sha256": "1b9a0179e1bf3f9f7419d931fb4b51446815483fb9761ab3bc16553b962af316",
+          "snapshot": "workflows/benchmarks/baseline_10seed_unified_20261208/shared_runner.py"
+        },
+        {
+          "name": "neural_baselines",
+          "role": "run",
+          "script": "benchmarks/baseline_10seed_unified_20261208/neural_runs.py",
+          "args": [],
+          "scope": "All four datasets, SpaGCN, STAGATE and GraphST, ten seeds each; requires configured Python and R environments.",
+          "label": "Neural baselines",
+          "module": "benchmarks.baseline_10seed_unified_20261208.neural_runs",
+          "script_sha256": "4719d2e5b045d20f5c4881dba9eb6abc1f1b392357143c65a1e5acae77838efc",
+          "snapshot": "workflows/benchmarks/baseline_10seed_unified_20261208/neural_runs.py"
+        },
+        {
+          "name": "r_baselines",
+          "role": "run",
+          "script": "benchmarks/baseline_10seed_unified_20261208/r_dispatch.py",
+          "args": [],
+          "scope": "All four datasets, BayesSpace, BASS and DR-SC, ten seeds; existing results can be reused.",
+          "label": "R baselines",
+          "module": "benchmarks.baseline_10seed_unified_20261208.r_dispatch",
+          "script_sha256": "a3a56c6bb9ebc89c06c7b5052bfe5236f2514b3319ac0f40afe4b06cd88def45",
+          "snapshot": "workflows/benchmarks/baseline_10seed_unified_20261208/r_dispatch.py"
+        },
+        {
+          "name": "shared_metadata_policy",
+          "role": "metadata_audit",
+          "script": "benchmarks/baseline_10seed_unified_20261208/shared_finalize_policy.py",
+          "args": [],
+          "scope": "Checks metadata, configurations, and audit records for all 40 BANKSY fits using existing predictions; does not refit and writes to the original result directory.",
+          "label": "shared metadata policy",
+          "module": "benchmarks.baseline_10seed_unified_20261208.shared_finalize_policy",
+          "script_sha256": "ee301daa3846246e37a76fe1c5b895080dfe657578b8ade08ef33d325fb519cb",
+          "snapshot": "workflows/benchmarks/baseline_10seed_unified_20261208/shared_finalize_policy.py"
+        },
+        {
+          "name": "fresh_r_seed0",
+          "role": "run",
+          "script": "benchmarks/baseline_10seed_unified_20261208/r_fresh_zero.py",
+          "args": [],
+          "scope": "Runs 12 seed-zero R cases across four datasets and three methods using existing r_dispatch configurations; skips existing metrics. The final summary uses this branch.",
+          "label": "fresh R seed0",
+          "module": "benchmarks.baseline_10seed_unified_20261208.r_fresh_zero",
+          "script_sha256": "6d4e63c43778dac9c4c532f9916705109970a38d2556396030aa0651e100ad69",
+          "snapshot": "workflows/benchmarks/baseline_10seed_unified_20261208/r_fresh_zero.py"
+        },
+        {
+          "name": "recover_bass_mba_seed8",
+          "role": "conditional_recovery",
+          "script": "benchmarks/baseline_10seed_unified_20261208/r_bass_recovery.py",
+          "args": [],
+          "scope": "Recovers and audits the historical MBA/BASS seed-8 initialization failure using the same seed; requires original failure records and an environment fingerprint and is not a general retry.",
+          "label": "recover BASS MBA seed8",
+          "module": "benchmarks.baseline_10seed_unified_20261208.r_bass_recovery",
+          "script_sha256": "5505bd7e2068969cc21f4ed515b9c52cb08bd3e3f3b57f7c180eb863b9e134f0",
+          "snapshot": "workflows/benchmarks/baseline_10seed_unified_20261208/r_bass_recovery.py"
+        },
+        {
+          "name": "recover_drsc_starmap_seed7",
+          "role": "conditional_recovery",
+          "script": "benchmarks/baseline_10seed_unified_20261208/r_drsc_recovery.py",
+          "args": [],
+          "scope": "Recovers the historical STARmap/DR-SC seed-7 numerical failure using the same seed; requires BASS recovery first, combines the two recovery results, and checks graph and RNG state.",
+          "label": "recover DRSC STARmap seed7",
+          "module": "benchmarks.baseline_10seed_unified_20261208.r_drsc_recovery",
+          "script_sha256": "3fd9e9b50623420210ddf3c94acee77547ea1871c32690b0c81665c5ce45c574",
+          "snapshot": "workflows/benchmarks/baseline_10seed_unified_20261208/r_drsc_recovery.py"
+        },
+        {
+          "name": "aggregate_and_verify_predictions",
+          "role": "aggregate_verify",
+          "script": "benchmarks/baseline_10seed_unified_20261208/aggregate.py",
+          "args": [
+            "--require-complete",
+            "--verify-predictions"
+          ],
+          "scope": "All 44 method/dataset groups; writes summaries and cache. HGB-ST nonzero-seed predictions were not retained.",
+          "label": "Aggregate and verify predictions",
+          "module": "benchmarks.baseline_10seed_unified_20261208.aggregate",
+          "script_sha256": "9cd9c5523036a0c63985a7f59af3ed540230d4985c17f0028023753315e83c47",
+          "snapshot": "workflows/benchmarks/baseline_10seed_unified_20261208/aggregate.py"
+        },
+        {
+          "name": "verify_r_runs",
+          "role": "verify",
+          "script": "benchmarks/baseline_10seed_unified_20261208/r_verify.py",
+          "args": [],
+          "scope": "All R runs, predictions, configs and logs; writes audit.",
+          "label": "Verify R runs",
+          "module": "benchmarks.baseline_10seed_unified_20261208.r_verify",
+          "script_sha256": "b7bc30afa01af31e32f2dcfebc82c709259f22038e20f5b7ba81befabdc606bb",
+          "snapshot": "workflows/benchmarks/baseline_10seed_unified_20261208/r_verify.py"
+        },
+        {
+          "name": "verify_shared_runs",
+          "role": "verify",
+          "script": "benchmarks/baseline_10seed_unified_20261208/shared_verify.py",
+          "args": [],
+          "scope": "All 160 shared baseline predictions and inputs.",
+          "label": "Verify shared runs",
+          "module": "benchmarks.baseline_10seed_unified_20261208.shared_verify",
+          "script_sha256": "874736b6fe525fc3eb98d294eb3afb69ad983e6ef13780ae897841b2fb7b3bd1",
+          "snapshot": "workflows/benchmarks/baseline_10seed_unified_20261208/shared_verify.py"
+        }
+      ],
+      "entry_file": "entries/E02.py",
+      "outputs": [
+        "figures/baseline_10seed_unified_20261208/spatial/mouse_brain_anterior_histology_all_methods.pdf"
+      ]
+    },
+    {
+      "id": "E03",
+      "title": "MOSTA: ten-run comparison of all methods",
+      "kind": "experiment",
+      "scope": "MOSTA_E9.5_E1S1",
+      "paper_refs": [
+        "main_revised.pdf Table 2",
+        "main_revised.pdf supplementary spatial comparison"
+      ],
+      "evidence": [
+        "results/baseline_10seed_unified_20261208/all_runs.csv",
+        "results/baseline_10seed_unified_20261208/all_summary.csv",
+        "results/baseline_10seed_unified_20261208/protocol.json",
+        "results/revision_unified_20261208/authoritative_ablation_10seed.csv",
+        "results/ablation_validation_20260831_py314/per_run.csv",
+        "results/external_official_benchmark_20260811/predictions/Leiden/MOSTA_E9.5_E1S1.csv"
+      ],
+      "notes": [
+        "Revision: eleven methods, ten-run mean and sample SD. Historical main.pdf tables use single-run values.",
+        "The same full-batch scripts serve all four datasets; these are not dataset-limited commands.",
+        "HGB-ST full runs come from the ablation records; nonzero-seed spot predictions were not retained.",
+        "Running scripts can overwrite or update existing results and depends on local input paths and environments.",
+        "HGB-ST profile was selected using same-sample labels, not a held-out test.",
+        "To rebuild the complete R summary, run the two historical recovery scripts in BASS-then-DR-SC order; they require the original failure records and environment fingerprints."
+      ],
+      "stages": [
+        {
+          "name": "hgb_st_ablation_and_repeats",
+          "role": "run",
+          "script": "experiments/model_analysis_current_20260824/run_ablation_validation_20260831.py",
+          "args": [],
+          "scope": "All five datasets, all configured variants and ten seeds; caches may be reused.",
+          "label": "HGB-ST ablation and repeats",
+          "module": "experiments.model_analysis_current_20260824.run_ablation_validation_20260831",
+          "script_sha256": "5330a6a0749551cd947b2266f385205a39f6eec2eebd5a9a1e5867e650f4d618",
+          "snapshot": "workflows/experiments/model_analysis_current_20260824/run_ablation_validation_20260831.py"
+        },
+        {
+          "name": "shared_input_baselines",
+          "role": "run",
+          "script": "benchmarks/baseline_10seed_unified_20261208/shared_runner.py",
+          "args": [],
+          "scope": "All four datasets, Leiden, UTAG, BANKSY and MENDER, ten seeds each.",
+          "label": "Shared-input baselines",
+          "module": "benchmarks.baseline_10seed_unified_20261208.shared_runner",
+          "script_sha256": "1b9a0179e1bf3f9f7419d931fb4b51446815483fb9761ab3bc16553b962af316",
+          "snapshot": "workflows/benchmarks/baseline_10seed_unified_20261208/shared_runner.py"
+        },
+        {
+          "name": "neural_baselines",
+          "role": "run",
+          "script": "benchmarks/baseline_10seed_unified_20261208/neural_runs.py",
+          "args": [],
+          "scope": "All four datasets, SpaGCN, STAGATE and GraphST, ten seeds each; requires configured Python and R environments.",
+          "label": "Neural baselines",
+          "module": "benchmarks.baseline_10seed_unified_20261208.neural_runs",
+          "script_sha256": "4719d2e5b045d20f5c4881dba9eb6abc1f1b392357143c65a1e5acae77838efc",
+          "snapshot": "workflows/benchmarks/baseline_10seed_unified_20261208/neural_runs.py"
+        },
+        {
+          "name": "r_baselines",
+          "role": "run",
+          "script": "benchmarks/baseline_10seed_unified_20261208/r_dispatch.py",
+          "args": [],
+          "scope": "All four datasets, BayesSpace, BASS and DR-SC, ten seeds; existing results can be reused.",
+          "label": "R baselines",
+          "module": "benchmarks.baseline_10seed_unified_20261208.r_dispatch",
+          "script_sha256": "a3a56c6bb9ebc89c06c7b5052bfe5236f2514b3319ac0f40afe4b06cd88def45",
+          "snapshot": "workflows/benchmarks/baseline_10seed_unified_20261208/r_dispatch.py"
+        },
+        {
+          "name": "shared_metadata_policy",
+          "role": "metadata_audit",
+          "script": "benchmarks/baseline_10seed_unified_20261208/shared_finalize_policy.py",
+          "args": [],
+          "scope": "Checks metadata, configurations, and audit records for all 40 BANKSY fits using existing predictions; does not refit and writes to the original result directory.",
+          "label": "shared metadata policy",
+          "module": "benchmarks.baseline_10seed_unified_20261208.shared_finalize_policy",
+          "script_sha256": "ee301daa3846246e37a76fe1c5b895080dfe657578b8ade08ef33d325fb519cb",
+          "snapshot": "workflows/benchmarks/baseline_10seed_unified_20261208/shared_finalize_policy.py"
+        },
+        {
+          "name": "fresh_r_seed0",
+          "role": "run",
+          "script": "benchmarks/baseline_10seed_unified_20261208/r_fresh_zero.py",
+          "args": [],
+          "scope": "Runs 12 seed-zero R cases across four datasets and three methods using existing r_dispatch configurations; skips existing metrics. The final summary uses this branch.",
+          "label": "fresh R seed0",
+          "module": "benchmarks.baseline_10seed_unified_20261208.r_fresh_zero",
+          "script_sha256": "6d4e63c43778dac9c4c532f9916705109970a38d2556396030aa0651e100ad69",
+          "snapshot": "workflows/benchmarks/baseline_10seed_unified_20261208/r_fresh_zero.py"
+        },
+        {
+          "name": "recover_bass_mba_seed8",
+          "role": "conditional_recovery",
+          "script": "benchmarks/baseline_10seed_unified_20261208/r_bass_recovery.py",
+          "args": [],
+          "scope": "Recovers and audits the historical MBA/BASS seed-8 initialization failure using the same seed; requires original failure records and an environment fingerprint and is not a general retry.",
+          "label": "recover BASS MBA seed8",
+          "module": "benchmarks.baseline_10seed_unified_20261208.r_bass_recovery",
+          "script_sha256": "5505bd7e2068969cc21f4ed515b9c52cb08bd3e3f3b57f7c180eb863b9e134f0",
+          "snapshot": "workflows/benchmarks/baseline_10seed_unified_20261208/r_bass_recovery.py"
+        },
+        {
+          "name": "recover_drsc_starmap_seed7",
+          "role": "conditional_recovery",
+          "script": "benchmarks/baseline_10seed_unified_20261208/r_drsc_recovery.py",
+          "args": [],
+          "scope": "Recovers the historical STARmap/DR-SC seed-7 numerical failure using the same seed; requires BASS recovery first, combines the two recovery results, and checks graph and RNG state.",
+          "label": "recover DRSC STARmap seed7",
+          "module": "benchmarks.baseline_10seed_unified_20261208.r_drsc_recovery",
+          "script_sha256": "3fd9e9b50623420210ddf3c94acee77547ea1871c32690b0c81665c5ce45c574",
+          "snapshot": "workflows/benchmarks/baseline_10seed_unified_20261208/r_drsc_recovery.py"
+        },
+        {
+          "name": "aggregate_and_verify_predictions",
+          "role": "aggregate_verify",
+          "script": "benchmarks/baseline_10seed_unified_20261208/aggregate.py",
+          "args": [
+            "--require-complete",
+            "--verify-predictions"
+          ],
+          "scope": "All 44 method/dataset groups; writes summaries and cache. HGB-ST nonzero-seed predictions were not retained.",
+          "label": "Aggregate and verify predictions",
+          "module": "benchmarks.baseline_10seed_unified_20261208.aggregate",
+          "script_sha256": "9cd9c5523036a0c63985a7f59af3ed540230d4985c17f0028023753315e83c47",
+          "snapshot": "workflows/benchmarks/baseline_10seed_unified_20261208/aggregate.py"
+        },
+        {
+          "name": "verify_r_runs",
+          "role": "verify",
+          "script": "benchmarks/baseline_10seed_unified_20261208/r_verify.py",
+          "args": [],
+          "scope": "All R runs, predictions, configs and logs; writes audit.",
+          "label": "Verify R runs",
+          "module": "benchmarks.baseline_10seed_unified_20261208.r_verify",
+          "script_sha256": "b7bc30afa01af31e32f2dcfebc82c709259f22038e20f5b7ba81befabdc606bb",
+          "snapshot": "workflows/benchmarks/baseline_10seed_unified_20261208/r_verify.py"
+        },
+        {
+          "name": "verify_shared_runs",
+          "role": "verify",
+          "script": "benchmarks/baseline_10seed_unified_20261208/shared_verify.py",
+          "args": [],
+          "scope": "All 160 shared baseline predictions and inputs.",
+          "label": "Verify shared runs",
+          "module": "benchmarks.baseline_10seed_unified_20261208.shared_verify",
+          "script_sha256": "874736b6fe525fc3eb98d294eb3afb69ad983e6ef13780ae897841b2fb7b3bd1",
+          "snapshot": "workflows/benchmarks/baseline_10seed_unified_20261208/shared_verify.py"
+        }
+      ],
+      "entry_file": "entries/E03.py",
+      "outputs": [
+        "figures/baseline_10seed_unified_20261208/spatial/mosta_e95_e1s1_spatial_comparison_portrait.pdf"
+      ]
+    },
+    {
+      "id": "E04",
+      "title": "STARmap: ten-run comparison of all methods",
+      "kind": "experiment",
+      "scope": "STARmap_visual_cortex",
+      "paper_refs": [
+        "main_revised.pdf Table 2",
+        "main_revised.pdf supplementary spatial comparison"
+      ],
+      "evidence": [
+        "results/baseline_10seed_unified_20261208/all_runs.csv",
+        "results/baseline_10seed_unified_20261208/all_summary.csv",
+        "results/baseline_10seed_unified_20261208/protocol.json",
+        "results/revision_unified_20261208/authoritative_ablation_10seed.csv",
+        "results/ablation_validation_20260831_py314/per_run.csv",
+        "results/external_official_benchmark_20260811/predictions/Leiden/STARmap_visual_cortex.csv"
+      ],
+      "notes": [
+        "Revision: eleven methods, ten-run mean and sample SD. Historical main.pdf tables use single-run values.",
+        "The same full-batch scripts serve all four datasets; these are not dataset-limited commands.",
+        "HGB-ST full runs come from the ablation records; nonzero-seed spot predictions were not retained.",
+        "Running scripts can overwrite or update existing results and depends on local input paths and environments.",
+        "BayesSpace uses a symmetric six-neighbor graph adaptation for STARmap.",
+        "To rebuild the complete R summary, run the two historical recovery scripts in BASS-then-DR-SC order; they require the original failure records and environment fingerprints."
+      ],
+      "stages": [
+        {
+          "name": "hgb_st_ablation_and_repeats",
+          "role": "run",
+          "script": "experiments/model_analysis_current_20260824/run_ablation_validation_20260831.py",
+          "args": [],
+          "scope": "All five datasets, all configured variants and ten seeds; caches may be reused.",
+          "label": "HGB-ST ablation and repeats",
+          "module": "experiments.model_analysis_current_20260824.run_ablation_validation_20260831",
+          "script_sha256": "5330a6a0749551cd947b2266f385205a39f6eec2eebd5a9a1e5867e650f4d618",
+          "snapshot": "workflows/experiments/model_analysis_current_20260824/run_ablation_validation_20260831.py"
+        },
+        {
+          "name": "shared_input_baselines",
+          "role": "run",
+          "script": "benchmarks/baseline_10seed_unified_20261208/shared_runner.py",
+          "args": [],
+          "scope": "All four datasets, Leiden, UTAG, BANKSY and MENDER, ten seeds each.",
+          "label": "Shared-input baselines",
+          "module": "benchmarks.baseline_10seed_unified_20261208.shared_runner",
+          "script_sha256": "1b9a0179e1bf3f9f7419d931fb4b51446815483fb9761ab3bc16553b962af316",
+          "snapshot": "workflows/benchmarks/baseline_10seed_unified_20261208/shared_runner.py"
+        },
+        {
+          "name": "neural_baselines",
+          "role": "run",
+          "script": "benchmarks/baseline_10seed_unified_20261208/neural_runs.py",
+          "args": [],
+          "scope": "All four datasets, SpaGCN, STAGATE and GraphST, ten seeds each; requires configured Python and R environments.",
+          "label": "Neural baselines",
+          "module": "benchmarks.baseline_10seed_unified_20261208.neural_runs",
+          "script_sha256": "4719d2e5b045d20f5c4881dba9eb6abc1f1b392357143c65a1e5acae77838efc",
+          "snapshot": "workflows/benchmarks/baseline_10seed_unified_20261208/neural_runs.py"
+        },
+        {
+          "name": "r_baselines",
+          "role": "run",
+          "script": "benchmarks/baseline_10seed_unified_20261208/r_dispatch.py",
+          "args": [],
+          "scope": "All four datasets, BayesSpace, BASS and DR-SC, ten seeds; existing results can be reused.",
+          "label": "R baselines",
+          "module": "benchmarks.baseline_10seed_unified_20261208.r_dispatch",
+          "script_sha256": "a3a56c6bb9ebc89c06c7b5052bfe5236f2514b3319ac0f40afe4b06cd88def45",
+          "snapshot": "workflows/benchmarks/baseline_10seed_unified_20261208/r_dispatch.py"
+        },
+        {
+          "name": "shared_metadata_policy",
+          "role": "metadata_audit",
+          "script": "benchmarks/baseline_10seed_unified_20261208/shared_finalize_policy.py",
+          "args": [],
+          "scope": "Checks metadata, configurations, and audit records for all 40 BANKSY fits using existing predictions; does not refit and writes to the original result directory.",
+          "label": "shared metadata policy",
+          "module": "benchmarks.baseline_10seed_unified_20261208.shared_finalize_policy",
+          "script_sha256": "ee301daa3846246e37a76fe1c5b895080dfe657578b8ade08ef33d325fb519cb",
+          "snapshot": "workflows/benchmarks/baseline_10seed_unified_20261208/shared_finalize_policy.py"
+        },
+        {
+          "name": "fresh_r_seed0",
+          "role": "run",
+          "script": "benchmarks/baseline_10seed_unified_20261208/r_fresh_zero.py",
+          "args": [],
+          "scope": "Runs 12 seed-zero R cases across four datasets and three methods using existing r_dispatch configurations; skips existing metrics. The final summary uses this branch.",
+          "label": "fresh R seed0",
+          "module": "benchmarks.baseline_10seed_unified_20261208.r_fresh_zero",
+          "script_sha256": "6d4e63c43778dac9c4c532f9916705109970a38d2556396030aa0651e100ad69",
+          "snapshot": "workflows/benchmarks/baseline_10seed_unified_20261208/r_fresh_zero.py"
+        },
+        {
+          "name": "recover_bass_mba_seed8",
+          "role": "conditional_recovery",
+          "script": "benchmarks/baseline_10seed_unified_20261208/r_bass_recovery.py",
+          "args": [],
+          "scope": "Recovers and audits the historical MBA/BASS seed-8 initialization failure using the same seed; requires original failure records and an environment fingerprint and is not a general retry.",
+          "label": "recover BASS MBA seed8",
+          "module": "benchmarks.baseline_10seed_unified_20261208.r_bass_recovery",
+          "script_sha256": "5505bd7e2068969cc21f4ed515b9c52cb08bd3e3f3b57f7c180eb863b9e134f0",
+          "snapshot": "workflows/benchmarks/baseline_10seed_unified_20261208/r_bass_recovery.py"
+        },
+        {
+          "name": "recover_drsc_starmap_seed7",
+          "role": "conditional_recovery",
+          "script": "benchmarks/baseline_10seed_unified_20261208/r_drsc_recovery.py",
+          "args": [],
+          "scope": "Recovers the historical STARmap/DR-SC seed-7 numerical failure using the same seed; requires BASS recovery first, combines the two recovery results, and checks graph and RNG state.",
+          "label": "recover DRSC STARmap seed7",
+          "module": "benchmarks.baseline_10seed_unified_20261208.r_drsc_recovery",
+          "script_sha256": "3fd9e9b50623420210ddf3c94acee77547ea1871c32690b0c81665c5ce45c574",
+          "snapshot": "workflows/benchmarks/baseline_10seed_unified_20261208/r_drsc_recovery.py"
+        },
+        {
+          "name": "aggregate_and_verify_predictions",
+          "role": "aggregate_verify",
+          "script": "benchmarks/baseline_10seed_unified_20261208/aggregate.py",
+          "args": [
+            "--require-complete",
+            "--verify-predictions"
+          ],
+          "scope": "All 44 method/dataset groups; writes summaries and cache. HGB-ST nonzero-seed predictions were not retained.",
+          "label": "Aggregate and verify predictions",
+          "module": "benchmarks.baseline_10seed_unified_20261208.aggregate",
+          "script_sha256": "9cd9c5523036a0c63985a7f59af3ed540230d4985c17f0028023753315e83c47",
+          "snapshot": "workflows/benchmarks/baseline_10seed_unified_20261208/aggregate.py"
+        },
+        {
+          "name": "verify_r_runs",
+          "role": "verify",
+          "script": "benchmarks/baseline_10seed_unified_20261208/r_verify.py",
+          "args": [],
+          "scope": "All R runs, predictions, configs and logs; writes audit.",
+          "label": "Verify R runs",
+          "module": "benchmarks.baseline_10seed_unified_20261208.r_verify",
+          "script_sha256": "b7bc30afa01af31e32f2dcfebc82c709259f22038e20f5b7ba81befabdc606bb",
+          "snapshot": "workflows/benchmarks/baseline_10seed_unified_20261208/r_verify.py"
+        },
+        {
+          "name": "verify_shared_runs",
+          "role": "verify",
+          "script": "benchmarks/baseline_10seed_unified_20261208/shared_verify.py",
+          "args": [],
+          "scope": "All 160 shared baseline predictions and inputs.",
+          "label": "Verify shared runs",
+          "module": "benchmarks.baseline_10seed_unified_20261208.shared_verify",
+          "script_sha256": "874736b6fe525fc3eb98d294eb3afb69ad983e6ef13780ae897841b2fb7b3bd1",
+          "snapshot": "workflows/benchmarks/baseline_10seed_unified_20261208/shared_verify.py"
+        }
+      ],
+      "entry_file": "entries/E04.py",
+      "outputs": [
+        "figures/baseline_10seed_unified_20261208/spatial/starmap_visual_cortex_spatial_comparison.pdf"
+      ]
+    },
+    {
+      "id": "E05",
+      "title": "DLPFC multi-section evaluation",
+      "kind": "experiment",
+      "scope": "12 DLPFC sections",
+      "paper_refs": [
+        "main_revised.pdf Figure 2b"
+      ],
+      "evidence": [
+        "results/dlpfc_shared_parameter_tuning_20260823/final_shared_config/per_slice.csv",
+        "results/dlpfc_official_benchmark_20260810/combined_runs.csv",
+        "results/revision_unified_20261208/canonical_runs.json"
+      ],
+      "notes": [
+        "Each point is a section-level single-run score, not a ten-seed result.",
+        "Tuning uses an absolute E: drive input path and performs a full parameter search.",
+        "DLPFC R baselines run separately by method and section; the original BayesSpace screening uses 2,000 iterations specified by a stage environment variable."
+      ],
+      "stages": [
+        {
+          "name": "search_shared_profile",
+          "role": "run",
+          "script": "experiments/dlpfc_shared_parameter_tuning_20260823/run_tuning.py",
+          "args": [],
+          "scope": "Full development-set parameter search.",
+          "label": "Search shared profile",
+          "module": "experiments.dlpfc_shared_parameter_tuning_20260823.run_tuning",
+          "script_sha256": "f12b2c7c4a94b49ac1e9021e26012b17af4857d713c178906b1fcee6b0af77ea",
+          "snapshot": "workflows/experiments/dlpfc_shared_parameter_tuning_20260823/run_tuning.py"
+        },
+        {
+          "name": "run_selected_profile",
+          "role": "run",
+          "script": "experiments/dlpfc_shared_parameter_tuning_20260823/promote_selected.py",
+          "args": [],
+          "scope": "All 12 sections, saves selected-profile predictions.",
+          "label": "Run selected profile",
+          "module": "experiments.dlpfc_shared_parameter_tuning_20260823.promote_selected",
+          "script_sha256": "19234d1049fd4d0d6796ca0016d2db82db62dd62e42ee587357dc46d564cf37a",
+          "snapshot": "workflows/experiments/dlpfc_shared_parameter_tuning_20260823/promote_selected.py"
+        },
+        {
+          "name": "dlpfc_shared_baseline",
+          "role": "run",
+          "script": "benchmarks/dlpfc_official_20260810/run_shared_baselines.py",
+          "args": [
+            "--methods",
+            "Leiden",
+            "--seed",
+            "0"
+          ],
+          "scope": "Runs Leiden with seed zero on 12 sections; default paths point to the original local DLPFC inputs.",
+          "label": "DLPFC shared baseline",
+          "module": "benchmarks.dlpfc_official_20260810.run_shared_baselines",
+          "script_sha256": "31b13ac99a0a78a48afe79debb3e100aa07eac29614240799fe6f88f87190339",
+          "snapshot": "workflows/benchmarks/dlpfc_official_20260810/run_shared_baselines.py"
+        },
+        {
+          "name": "dlpfc_python_baselines",
+          "role": "run",
+          "script": "benchmarks/dlpfc_official_20260810/run_python_official.py",
+          "args": [
+            "--methods",
+            "UTAG",
+            "BANKSY",
+            "SpaGCN",
+            "STAGATE",
+            "GraphST",
+            "MENDER",
+            "--seed",
+            "0"
+          ],
+          "scope": "Runs six Python baselines on 12 sections and produces some representations for later mclust; see the original script for official dependencies and GPU requirements.",
+          "module": "benchmarks.dlpfc_official_20260810.run_python_official",
+          "label": "DLPFC python baselines",
+          "script_sha256": "23f905a6b061440b5fa75f1613911dcd95e0da54d0a53dac23dfc70f6e33b195",
+          "snapshot": "workflows/benchmarks/dlpfc_official_20260810/run_python_official.py"
+        },
+        {
+          "name": "dlpfc_export_mclust",
+          "role": "prepare",
+          "script": "benchmarks/dlpfc_official_20260810/export_mclust_inputs.py",
+          "args": [],
+          "scope": "Exports existing BANKSY, STAGATE, and GraphST representations as R mclust jobs; requires all inputs to have been generated.",
+          "module": "benchmarks.dlpfc_official_20260810.export_mclust_inputs",
+          "label": "DLPFC export mclust",
+          "script_sha256": "2081e700c11201b3bd6e5d4f27ef290d85a1baa9a93a865b83fd35a7a7e98729",
+          "snapshot": "workflows/benchmarks/dlpfc_official_20260810/export_mclust_inputs.py"
+        },
+        {
+          "name": "dlpfc_native_mclust",
+          "role": "run",
+          "script": "benchmarks/dlpfc_official_20260810/run_native_mclust.R",
+          "args": [
+            "results/dlpfc_official_benchmark_20260810/mclust_inputs/jobs.csv",
+            "results/dlpfc_official_benchmark_20260810/mclust_native"
+          ],
+          "scope": "Runs native mclust EEE per job; requires the R mclust package and exported jobs.",
+          "label": "DLPFC native mclust",
+          "script_sha256": "fb1bc342a94f8dd8f32201af8d987e8417ab4be211e830cfc7e2589843f0538c",
+          "snapshot": "workflows/benchmarks/dlpfc_official_20260810/run_native_mclust.R"
+        },
+        {
+          "name": "dlpfc_score_mclust",
+          "role": "evaluate",
+          "script": "benchmarks/dlpfc_official_20260810/evaluate_native_mclust.py",
+          "args": [],
+          "scope": "Scores native mclust outputs by section and writes results to the baseline directory.",
+          "module": "benchmarks.dlpfc_official_20260810.evaluate_native_mclust",
+          "label": "DLPFC score mclust",
+          "script_sha256": "ef51d9016c22fd506b0026beb4d4cb06b493c545f210336cb98d429a5658e1a7",
+          "snapshot": "workflows/benchmarks/dlpfc_official_20260810/evaluate_native_mclust.py"
+        },
+        {
+          "name": "dlpfc_export_r_inputs",
+          "role": "prepare",
+          "script": "benchmarks/dlpfc_official_20260810/export_r_inputs.py",
+          "args": [
+            "--expression"
+          ],
+          "scope": "Exports PCA, metadata, and expression matrices required by DR-SC for 12 sections.",
+          "module": "benchmarks.dlpfc_official_20260810.export_r_inputs",
+          "label": "DLPFC export R inputs",
+          "script_sha256": "35c4d5f3c75cd0575f304bddc6599aa9ff87a88156af3d7b865e29c80fc32a10",
+          "snapshot": "workflows/benchmarks/dlpfc_official_20260810/export_r_inputs.py"
+        },
+        {
+          "name": "dlpfc_bayesspace_151507",
+          "role": "run",
+          "script": "benchmarks/dlpfc_official_20260810/run_r_method.R",
+          "args": [
+            "BayesSpace",
+            "151507",
+            "results/dlpfc_official_benchmark_20260810/r_inputs",
+            "results/dlpfc_official_benchmark_20260810/r_native"
+          ],
+          "scope": "DLPFC BayesSpace 151507 with seed zero; requires native R dependencies and exported inputs, with BAYESSPACE_NREP=2000.",
+          "env": {
+            "BAYESSPACE_NREP": "2000"
+          },
+          "label": "DLPFC BayesSpace 151507",
+          "script_sha256": "d80d15d8b755a0f7ba6c7341ed32609f2b28c2e2a23a403c1de0ab326d44840a",
+          "snapshot": "workflows/benchmarks/dlpfc_official_20260810/run_r_method.R"
+        },
+        {
+          "name": "dlpfc_bayesspace_151508",
+          "role": "run",
+          "script": "benchmarks/dlpfc_official_20260810/run_r_method.R",
+          "args": [
+            "BayesSpace",
+            "151508",
+            "results/dlpfc_official_benchmark_20260810/r_inputs",
+            "results/dlpfc_official_benchmark_20260810/r_native"
+          ],
+          "scope": "DLPFC BayesSpace 151508 with seed zero; requires native R dependencies and exported inputs, with BAYESSPACE_NREP=2000.",
+          "env": {
+            "BAYESSPACE_NREP": "2000"
+          },
+          "label": "DLPFC BayesSpace 151508",
+          "script_sha256": "d80d15d8b755a0f7ba6c7341ed32609f2b28c2e2a23a403c1de0ab326d44840a",
+          "snapshot": "workflows/benchmarks/dlpfc_official_20260810/run_r_method.R"
+        },
+        {
+          "name": "dlpfc_bayesspace_151509",
+          "role": "run",
+          "script": "benchmarks/dlpfc_official_20260810/run_r_method.R",
+          "args": [
+            "BayesSpace",
+            "151509",
+            "results/dlpfc_official_benchmark_20260810/r_inputs",
+            "results/dlpfc_official_benchmark_20260810/r_native"
+          ],
+          "scope": "DLPFC BayesSpace 151509 with seed zero; requires native R dependencies and exported inputs, with BAYESSPACE_NREP=2000.",
+          "env": {
+            "BAYESSPACE_NREP": "2000"
+          },
+          "label": "DLPFC BayesSpace 151509",
+          "script_sha256": "d80d15d8b755a0f7ba6c7341ed32609f2b28c2e2a23a403c1de0ab326d44840a",
+          "snapshot": "workflows/benchmarks/dlpfc_official_20260810/run_r_method.R"
+        },
+        {
+          "name": "dlpfc_bayesspace_151510",
+          "role": "run",
+          "script": "benchmarks/dlpfc_official_20260810/run_r_method.R",
+          "args": [
+            "BayesSpace",
+            "151510",
+            "results/dlpfc_official_benchmark_20260810/r_inputs",
+            "results/dlpfc_official_benchmark_20260810/r_native"
+          ],
+          "scope": "DLPFC BayesSpace 151510 with seed zero; requires native R dependencies and exported inputs, with BAYESSPACE_NREP=2000.",
+          "env": {
+            "BAYESSPACE_NREP": "2000"
+          },
+          "label": "DLPFC BayesSpace 151510",
+          "script_sha256": "d80d15d8b755a0f7ba6c7341ed32609f2b28c2e2a23a403c1de0ab326d44840a",
+          "snapshot": "workflows/benchmarks/dlpfc_official_20260810/run_r_method.R"
+        },
+        {
+          "name": "dlpfc_bayesspace_151669",
+          "role": "run",
+          "script": "benchmarks/dlpfc_official_20260810/run_r_method.R",
+          "args": [
+            "BayesSpace",
+            "151669",
+            "results/dlpfc_official_benchmark_20260810/r_inputs",
+            "results/dlpfc_official_benchmark_20260810/r_native"
+          ],
+          "scope": "DLPFC BayesSpace 151669 with seed zero; requires native R dependencies and exported inputs, with BAYESSPACE_NREP=2000.",
+          "env": {
+            "BAYESSPACE_NREP": "2000"
+          },
+          "label": "DLPFC BayesSpace 151669",
+          "script_sha256": "d80d15d8b755a0f7ba6c7341ed32609f2b28c2e2a23a403c1de0ab326d44840a",
+          "snapshot": "workflows/benchmarks/dlpfc_official_20260810/run_r_method.R"
+        },
+        {
+          "name": "dlpfc_bayesspace_151670",
+          "role": "run",
+          "script": "benchmarks/dlpfc_official_20260810/run_r_method.R",
+          "args": [
+            "BayesSpace",
+            "151670",
+            "results/dlpfc_official_benchmark_20260810/r_inputs",
+            "results/dlpfc_official_benchmark_20260810/r_native"
+          ],
+          "scope": "DLPFC BayesSpace 151670 with seed zero; requires native R dependencies and exported inputs, with BAYESSPACE_NREP=2000.",
+          "env": {
+            "BAYESSPACE_NREP": "2000"
+          },
+          "label": "DLPFC BayesSpace 151670",
+          "script_sha256": "d80d15d8b755a0f7ba6c7341ed32609f2b28c2e2a23a403c1de0ab326d44840a",
+          "snapshot": "workflows/benchmarks/dlpfc_official_20260810/run_r_method.R"
+        },
+        {
+          "name": "dlpfc_bayesspace_151671",
+          "role": "run",
+          "script": "benchmarks/dlpfc_official_20260810/run_r_method.R",
+          "args": [
+            "BayesSpace",
+            "151671",
+            "results/dlpfc_official_benchmark_20260810/r_inputs",
+            "results/dlpfc_official_benchmark_20260810/r_native"
+          ],
+          "scope": "DLPFC BayesSpace 151671 with seed zero; requires native R dependencies and exported inputs, with BAYESSPACE_NREP=2000.",
+          "env": {
+            "BAYESSPACE_NREP": "2000"
+          },
+          "label": "DLPFC BayesSpace 151671",
+          "script_sha256": "d80d15d8b755a0f7ba6c7341ed32609f2b28c2e2a23a403c1de0ab326d44840a",
+          "snapshot": "workflows/benchmarks/dlpfc_official_20260810/run_r_method.R"
+        },
+        {
+          "name": "dlpfc_bayesspace_151672",
+          "role": "run",
+          "script": "benchmarks/dlpfc_official_20260810/run_r_method.R",
+          "args": [
+            "BayesSpace",
+            "151672",
+            "results/dlpfc_official_benchmark_20260810/r_inputs",
+            "results/dlpfc_official_benchmark_20260810/r_native"
+          ],
+          "scope": "DLPFC BayesSpace 151672 with seed zero; requires native R dependencies and exported inputs, with BAYESSPACE_NREP=2000.",
+          "env": {
+            "BAYESSPACE_NREP": "2000"
+          },
+          "label": "DLPFC BayesSpace 151672",
+          "script_sha256": "d80d15d8b755a0f7ba6c7341ed32609f2b28c2e2a23a403c1de0ab326d44840a",
+          "snapshot": "workflows/benchmarks/dlpfc_official_20260810/run_r_method.R"
+        },
+        {
+          "name": "dlpfc_bayesspace_151673",
+          "role": "run",
+          "script": "benchmarks/dlpfc_official_20260810/run_r_method.R",
+          "args": [
+            "BayesSpace",
+            "151673",
+            "results/dlpfc_official_benchmark_20260810/r_inputs",
+            "results/dlpfc_official_benchmark_20260810/r_native"
+          ],
+          "scope": "DLPFC BayesSpace 151673 with seed zero; requires native R dependencies and exported inputs, with BAYESSPACE_NREP=2000.",
+          "env": {
+            "BAYESSPACE_NREP": "2000"
+          },
+          "label": "DLPFC BayesSpace 151673",
+          "script_sha256": "d80d15d8b755a0f7ba6c7341ed32609f2b28c2e2a23a403c1de0ab326d44840a",
+          "snapshot": "workflows/benchmarks/dlpfc_official_20260810/run_r_method.R"
+        },
+        {
+          "name": "dlpfc_bayesspace_151674",
+          "role": "run",
+          "script": "benchmarks/dlpfc_official_20260810/run_r_method.R",
+          "args": [
+            "BayesSpace",
+            "151674",
+            "results/dlpfc_official_benchmark_20260810/r_inputs",
+            "results/dlpfc_official_benchmark_20260810/r_native"
+          ],
+          "scope": "DLPFC BayesSpace 151674 with seed zero; requires native R dependencies and exported inputs, with BAYESSPACE_NREP=2000.",
+          "env": {
+            "BAYESSPACE_NREP": "2000"
+          },
+          "label": "DLPFC BayesSpace 151674",
+          "script_sha256": "d80d15d8b755a0f7ba6c7341ed32609f2b28c2e2a23a403c1de0ab326d44840a",
+          "snapshot": "workflows/benchmarks/dlpfc_official_20260810/run_r_method.R"
+        },
+        {
+          "name": "dlpfc_bayesspace_151675",
+          "role": "run",
+          "script": "benchmarks/dlpfc_official_20260810/run_r_method.R",
+          "args": [
+            "BayesSpace",
+            "151675",
+            "results/dlpfc_official_benchmark_20260810/r_inputs",
+            "results/dlpfc_official_benchmark_20260810/r_native"
+          ],
+          "scope": "DLPFC BayesSpace 151675 with seed zero; requires native R dependencies and exported inputs, with BAYESSPACE_NREP=2000.",
+          "env": {
+            "BAYESSPACE_NREP": "2000"
+          },
+          "label": "DLPFC BayesSpace 151675",
+          "script_sha256": "d80d15d8b755a0f7ba6c7341ed32609f2b28c2e2a23a403c1de0ab326d44840a",
+          "snapshot": "workflows/benchmarks/dlpfc_official_20260810/run_r_method.R"
+        },
+        {
+          "name": "dlpfc_bayesspace_151676",
+          "role": "run",
+          "script": "benchmarks/dlpfc_official_20260810/run_r_method.R",
+          "args": [
+            "BayesSpace",
+            "151676",
+            "results/dlpfc_official_benchmark_20260810/r_inputs",
+            "results/dlpfc_official_benchmark_20260810/r_native"
+          ],
+          "scope": "DLPFC BayesSpace 151676 with seed zero; requires native R dependencies and exported inputs, with BAYESSPACE_NREP=2000.",
+          "env": {
+            "BAYESSPACE_NREP": "2000"
+          },
+          "label": "DLPFC BayesSpace 151676",
+          "script_sha256": "d80d15d8b755a0f7ba6c7341ed32609f2b28c2e2a23a403c1de0ab326d44840a",
+          "snapshot": "workflows/benchmarks/dlpfc_official_20260810/run_r_method.R"
+        },
+        {
+          "name": "dlpfc_bass_151507",
+          "role": "run",
+          "script": "benchmarks/dlpfc_official_20260810/run_r_method.R",
+          "args": [
+            "BASS",
+            "151507",
+            "results/dlpfc_official_benchmark_20260810/r_inputs",
+            "results/dlpfc_official_benchmark_20260810/r_native"
+          ],
+          "scope": "DLPFC BASS 151507 with seed zero; requires native R dependencies and exported inputs.",
+          "label": "DLPFC BASS 151507",
+          "script_sha256": "d80d15d8b755a0f7ba6c7341ed32609f2b28c2e2a23a403c1de0ab326d44840a",
+          "snapshot": "workflows/benchmarks/dlpfc_official_20260810/run_r_method.R"
+        },
+        {
+          "name": "dlpfc_bass_151508",
+          "role": "run",
+          "script": "benchmarks/dlpfc_official_20260810/run_r_method.R",
+          "args": [
+            "BASS",
+            "151508",
+            "results/dlpfc_official_benchmark_20260810/r_inputs",
+            "results/dlpfc_official_benchmark_20260810/r_native"
+          ],
+          "scope": "DLPFC BASS 151508 with seed zero; requires native R dependencies and exported inputs.",
+          "label": "DLPFC BASS 151508",
+          "script_sha256": "d80d15d8b755a0f7ba6c7341ed32609f2b28c2e2a23a403c1de0ab326d44840a",
+          "snapshot": "workflows/benchmarks/dlpfc_official_20260810/run_r_method.R"
+        },
+        {
+          "name": "dlpfc_bass_151509",
+          "role": "run",
+          "script": "benchmarks/dlpfc_official_20260810/run_r_method.R",
+          "args": [
+            "BASS",
+            "151509",
+            "results/dlpfc_official_benchmark_20260810/r_inputs",
+            "results/dlpfc_official_benchmark_20260810/r_native"
+          ],
+          "scope": "DLPFC BASS 151509 with seed zero; requires native R dependencies and exported inputs.",
+          "label": "DLPFC BASS 151509",
+          "script_sha256": "d80d15d8b755a0f7ba6c7341ed32609f2b28c2e2a23a403c1de0ab326d44840a",
+          "snapshot": "workflows/benchmarks/dlpfc_official_20260810/run_r_method.R"
+        },
+        {
+          "name": "dlpfc_bass_151510",
+          "role": "run",
+          "script": "benchmarks/dlpfc_official_20260810/run_r_method.R",
+          "args": [
+            "BASS",
+            "151510",
+            "results/dlpfc_official_benchmark_20260810/r_inputs",
+            "results/dlpfc_official_benchmark_20260810/r_native"
+          ],
+          "scope": "DLPFC BASS 151510 with seed zero; requires native R dependencies and exported inputs.",
+          "label": "DLPFC BASS 151510",
+          "script_sha256": "d80d15d8b755a0f7ba6c7341ed32609f2b28c2e2a23a403c1de0ab326d44840a",
+          "snapshot": "workflows/benchmarks/dlpfc_official_20260810/run_r_method.R"
+        },
+        {
+          "name": "dlpfc_bass_151669",
+          "role": "run",
+          "script": "benchmarks/dlpfc_official_20260810/run_r_method.R",
+          "args": [
+            "BASS",
+            "151669",
+            "results/dlpfc_official_benchmark_20260810/r_inputs",
+            "results/dlpfc_official_benchmark_20260810/r_native"
+          ],
+          "scope": "DLPFC BASS 151669 with seed zero; requires native R dependencies and exported inputs.",
+          "label": "DLPFC BASS 151669",
+          "script_sha256": "d80d15d8b755a0f7ba6c7341ed32609f2b28c2e2a23a403c1de0ab326d44840a",
+          "snapshot": "workflows/benchmarks/dlpfc_official_20260810/run_r_method.R"
+        },
+        {
+          "name": "dlpfc_bass_151670",
+          "role": "run",
+          "script": "benchmarks/dlpfc_official_20260810/run_r_method.R",
+          "args": [
+            "BASS",
+            "151670",
+            "results/dlpfc_official_benchmark_20260810/r_inputs",
+            "results/dlpfc_official_benchmark_20260810/r_native"
+          ],
+          "scope": "DLPFC BASS 151670 with seed zero; requires native R dependencies and exported inputs.",
+          "label": "DLPFC BASS 151670",
+          "script_sha256": "d80d15d8b755a0f7ba6c7341ed32609f2b28c2e2a23a403c1de0ab326d44840a",
+          "snapshot": "workflows/benchmarks/dlpfc_official_20260810/run_r_method.R"
+        },
+        {
+          "name": "dlpfc_bass_151671",
+          "role": "run",
+          "script": "benchmarks/dlpfc_official_20260810/run_r_method.R",
+          "args": [
+            "BASS",
+            "151671",
+            "results/dlpfc_official_benchmark_20260810/r_inputs",
+            "results/dlpfc_official_benchmark_20260810/r_native"
+          ],
+          "scope": "DLPFC BASS 151671 with seed zero; requires native R dependencies and exported inputs.",
+          "label": "DLPFC BASS 151671",
+          "script_sha256": "d80d15d8b755a0f7ba6c7341ed32609f2b28c2e2a23a403c1de0ab326d44840a",
+          "snapshot": "workflows/benchmarks/dlpfc_official_20260810/run_r_method.R"
+        },
+        {
+          "name": "dlpfc_bass_151672",
+          "role": "run",
+          "script": "benchmarks/dlpfc_official_20260810/run_r_method.R",
+          "args": [
+            "BASS",
+            "151672",
+            "results/dlpfc_official_benchmark_20260810/r_inputs",
+            "results/dlpfc_official_benchmark_20260810/r_native"
+          ],
+          "scope": "DLPFC BASS 151672 with seed zero; requires native R dependencies and exported inputs.",
+          "label": "DLPFC BASS 151672",
+          "script_sha256": "d80d15d8b755a0f7ba6c7341ed32609f2b28c2e2a23a403c1de0ab326d44840a",
+          "snapshot": "workflows/benchmarks/dlpfc_official_20260810/run_r_method.R"
+        },
+        {
+          "name": "dlpfc_bass_151673",
+          "role": "run",
+          "script": "benchmarks/dlpfc_official_20260810/run_r_method.R",
+          "args": [
+            "BASS",
+            "151673",
+            "results/dlpfc_official_benchmark_20260810/r_inputs",
+            "results/dlpfc_official_benchmark_20260810/r_native"
+          ],
+          "scope": "DLPFC BASS 151673 with seed zero; requires native R dependencies and exported inputs.",
+          "label": "DLPFC BASS 151673",
+          "script_sha256": "d80d15d8b755a0f7ba6c7341ed32609f2b28c2e2a23a403c1de0ab326d44840a",
+          "snapshot": "workflows/benchmarks/dlpfc_official_20260810/run_r_method.R"
+        },
+        {
+          "name": "dlpfc_bass_151674",
+          "role": "run",
+          "script": "benchmarks/dlpfc_official_20260810/run_r_method.R",
+          "args": [
+            "BASS",
+            "151674",
+            "results/dlpfc_official_benchmark_20260810/r_inputs",
+            "results/dlpfc_official_benchmark_20260810/r_native"
+          ],
+          "scope": "DLPFC BASS 151674 with seed zero; requires native R dependencies and exported inputs.",
+          "label": "DLPFC BASS 151674",
+          "script_sha256": "d80d15d8b755a0f7ba6c7341ed32609f2b28c2e2a23a403c1de0ab326d44840a",
+          "snapshot": "workflows/benchmarks/dlpfc_official_20260810/run_r_method.R"
+        },
+        {
+          "name": "dlpfc_bass_151675",
+          "role": "run",
+          "script": "benchmarks/dlpfc_official_20260810/run_r_method.R",
+          "args": [
+            "BASS",
+            "151675",
+            "results/dlpfc_official_benchmark_20260810/r_inputs",
+            "results/dlpfc_official_benchmark_20260810/r_native"
+          ],
+          "scope": "DLPFC BASS 151675 with seed zero; requires native R dependencies and exported inputs.",
+          "label": "DLPFC BASS 151675",
+          "script_sha256": "d80d15d8b755a0f7ba6c7341ed32609f2b28c2e2a23a403c1de0ab326d44840a",
+          "snapshot": "workflows/benchmarks/dlpfc_official_20260810/run_r_method.R"
+        },
+        {
+          "name": "dlpfc_bass_151676",
+          "role": "run",
+          "script": "benchmarks/dlpfc_official_20260810/run_r_method.R",
+          "args": [
+            "BASS",
+            "151676",
+            "results/dlpfc_official_benchmark_20260810/r_inputs",
+            "results/dlpfc_official_benchmark_20260810/r_native"
+          ],
+          "scope": "DLPFC BASS 151676 with seed zero; requires native R dependencies and exported inputs.",
+          "label": "DLPFC BASS 151676",
+          "script_sha256": "d80d15d8b755a0f7ba6c7341ed32609f2b28c2e2a23a403c1de0ab326d44840a",
+          "snapshot": "workflows/benchmarks/dlpfc_official_20260810/run_r_method.R"
+        },
+        {
+          "name": "dlpfc_dr_sc_151507",
+          "role": "run",
+          "script": "benchmarks/dlpfc_official_20260810/run_r_method.R",
+          "args": [
+            "DR-SC",
+            "151507",
+            "results/dlpfc_official_benchmark_20260810/r_inputs",
+            "results/dlpfc_official_benchmark_20260810/r_native"
+          ],
+          "scope": "DLPFC DR-SC 151507 with seed zero; requires native R dependencies and exported inputs.",
+          "label": "DLPFC DR-SC 151507",
+          "script_sha256": "d80d15d8b755a0f7ba6c7341ed32609f2b28c2e2a23a403c1de0ab326d44840a",
+          "snapshot": "workflows/benchmarks/dlpfc_official_20260810/run_r_method.R"
+        },
+        {
+          "name": "dlpfc_dr_sc_151508",
+          "role": "run",
+          "script": "benchmarks/dlpfc_official_20260810/run_r_method.R",
+          "args": [
+            "DR-SC",
+            "151508",
+            "results/dlpfc_official_benchmark_20260810/r_inputs",
+            "results/dlpfc_official_benchmark_20260810/r_native"
+          ],
+          "scope": "DLPFC DR-SC 151508 with seed zero; requires native R dependencies and exported inputs.",
+          "label": "DLPFC DR-SC 151508",
+          "script_sha256": "d80d15d8b755a0f7ba6c7341ed32609f2b28c2e2a23a403c1de0ab326d44840a",
+          "snapshot": "workflows/benchmarks/dlpfc_official_20260810/run_r_method.R"
+        },
+        {
+          "name": "dlpfc_dr_sc_151509",
+          "role": "run",
+          "script": "benchmarks/dlpfc_official_20260810/run_r_method.R",
+          "args": [
+            "DR-SC",
+            "151509",
+            "results/dlpfc_official_benchmark_20260810/r_inputs",
+            "results/dlpfc_official_benchmark_20260810/r_native"
+          ],
+          "scope": "DLPFC DR-SC 151509 with seed zero; requires native R dependencies and exported inputs.",
+          "label": "DLPFC DR-SC 151509",
+          "script_sha256": "d80d15d8b755a0f7ba6c7341ed32609f2b28c2e2a23a403c1de0ab326d44840a",
+          "snapshot": "workflows/benchmarks/dlpfc_official_20260810/run_r_method.R"
+        },
+        {
+          "name": "dlpfc_dr_sc_151510",
+          "role": "run",
+          "script": "benchmarks/dlpfc_official_20260810/run_r_method.R",
+          "args": [
+            "DR-SC",
+            "151510",
+            "results/dlpfc_official_benchmark_20260810/r_inputs",
+            "results/dlpfc_official_benchmark_20260810/r_native"
+          ],
+          "scope": "DLPFC DR-SC 151510 with seed zero; requires native R dependencies and exported inputs.",
+          "label": "DLPFC DR-SC 151510",
+          "script_sha256": "d80d15d8b755a0f7ba6c7341ed32609f2b28c2e2a23a403c1de0ab326d44840a",
+          "snapshot": "workflows/benchmarks/dlpfc_official_20260810/run_r_method.R"
+        },
+        {
+          "name": "dlpfc_dr_sc_151669",
+          "role": "run",
+          "script": "benchmarks/dlpfc_official_20260810/run_r_method.R",
+          "args": [
+            "DR-SC",
+            "151669",
+            "results/dlpfc_official_benchmark_20260810/r_inputs",
+            "results/dlpfc_official_benchmark_20260810/r_native"
+          ],
+          "scope": "DLPFC DR-SC 151669 with seed zero; requires native R dependencies and exported inputs.",
+          "label": "DLPFC DR-SC 151669",
+          "script_sha256": "d80d15d8b755a0f7ba6c7341ed32609f2b28c2e2a23a403c1de0ab326d44840a",
+          "snapshot": "workflows/benchmarks/dlpfc_official_20260810/run_r_method.R"
+        },
+        {
+          "name": "dlpfc_dr_sc_151670",
+          "role": "run",
+          "script": "benchmarks/dlpfc_official_20260810/run_r_method.R",
+          "args": [
+            "DR-SC",
+            "151670",
+            "results/dlpfc_official_benchmark_20260810/r_inputs",
+            "results/dlpfc_official_benchmark_20260810/r_native"
+          ],
+          "scope": "DLPFC DR-SC 151670 with seed zero; requires native R dependencies and exported inputs.",
+          "label": "DLPFC DR-SC 151670",
+          "script_sha256": "d80d15d8b755a0f7ba6c7341ed32609f2b28c2e2a23a403c1de0ab326d44840a",
+          "snapshot": "workflows/benchmarks/dlpfc_official_20260810/run_r_method.R"
+        },
+        {
+          "name": "dlpfc_dr_sc_151671",
+          "role": "run",
+          "script": "benchmarks/dlpfc_official_20260810/run_r_method.R",
+          "args": [
+            "DR-SC",
+            "151671",
+            "results/dlpfc_official_benchmark_20260810/r_inputs",
+            "results/dlpfc_official_benchmark_20260810/r_native"
+          ],
+          "scope": "DLPFC DR-SC 151671 with seed zero; requires native R dependencies and exported inputs.",
+          "label": "DLPFC DR-SC 151671",
+          "script_sha256": "d80d15d8b755a0f7ba6c7341ed32609f2b28c2e2a23a403c1de0ab326d44840a",
+          "snapshot": "workflows/benchmarks/dlpfc_official_20260810/run_r_method.R"
+        },
+        {
+          "name": "dlpfc_dr_sc_151672",
+          "role": "run",
+          "script": "benchmarks/dlpfc_official_20260810/run_r_method.R",
+          "args": [
+            "DR-SC",
+            "151672",
+            "results/dlpfc_official_benchmark_20260810/r_inputs",
+            "results/dlpfc_official_benchmark_20260810/r_native"
+          ],
+          "scope": "DLPFC DR-SC 151672 with seed zero; requires native R dependencies and exported inputs.",
+          "label": "DLPFC DR-SC 151672",
+          "script_sha256": "d80d15d8b755a0f7ba6c7341ed32609f2b28c2e2a23a403c1de0ab326d44840a",
+          "snapshot": "workflows/benchmarks/dlpfc_official_20260810/run_r_method.R"
+        },
+        {
+          "name": "dlpfc_dr_sc_151673",
+          "role": "run",
+          "script": "benchmarks/dlpfc_official_20260810/run_r_method.R",
+          "args": [
+            "DR-SC",
+            "151673",
+            "results/dlpfc_official_benchmark_20260810/r_inputs",
+            "results/dlpfc_official_benchmark_20260810/r_native"
+          ],
+          "scope": "DLPFC DR-SC 151673 with seed zero; requires native R dependencies and exported inputs.",
+          "label": "DLPFC DR-SC 151673",
+          "script_sha256": "d80d15d8b755a0f7ba6c7341ed32609f2b28c2e2a23a403c1de0ab326d44840a",
+          "snapshot": "workflows/benchmarks/dlpfc_official_20260810/run_r_method.R"
+        },
+        {
+          "name": "dlpfc_dr_sc_151674",
+          "role": "run",
+          "script": "benchmarks/dlpfc_official_20260810/run_r_method.R",
+          "args": [
+            "DR-SC",
+            "151674",
+            "results/dlpfc_official_benchmark_20260810/r_inputs",
+            "results/dlpfc_official_benchmark_20260810/r_native"
+          ],
+          "scope": "DLPFC DR-SC 151674 with seed zero; requires native R dependencies and exported inputs.",
+          "label": "DLPFC DR-SC 151674",
+          "script_sha256": "d80d15d8b755a0f7ba6c7341ed32609f2b28c2e2a23a403c1de0ab326d44840a",
+          "snapshot": "workflows/benchmarks/dlpfc_official_20260810/run_r_method.R"
+        },
+        {
+          "name": "dlpfc_dr_sc_151675",
+          "role": "run",
+          "script": "benchmarks/dlpfc_official_20260810/run_r_method.R",
+          "args": [
+            "DR-SC",
+            "151675",
+            "results/dlpfc_official_benchmark_20260810/r_inputs",
+            "results/dlpfc_official_benchmark_20260810/r_native"
+          ],
+          "scope": "DLPFC DR-SC 151675 with seed zero; requires native R dependencies and exported inputs.",
+          "label": "DLPFC DR-SC 151675",
+          "script_sha256": "d80d15d8b755a0f7ba6c7341ed32609f2b28c2e2a23a403c1de0ab326d44840a",
+          "snapshot": "workflows/benchmarks/dlpfc_official_20260810/run_r_method.R"
+        },
+        {
+          "name": "dlpfc_dr_sc_151676",
+          "role": "run",
+          "script": "benchmarks/dlpfc_official_20260810/run_r_method.R",
+          "args": [
+            "DR-SC",
+            "151676",
+            "results/dlpfc_official_benchmark_20260810/r_inputs",
+            "results/dlpfc_official_benchmark_20260810/r_native"
+          ],
+          "scope": "DLPFC DR-SC 151676 with seed zero; requires native R dependencies and exported inputs.",
+          "label": "DLPFC DR-SC 151676",
+          "script_sha256": "d80d15d8b755a0f7ba6c7341ed32609f2b28c2e2a23a403c1de0ab326d44840a",
+          "snapshot": "workflows/benchmarks/dlpfc_official_20260810/run_r_method.R"
+        },
+        {
+          "name": "dlpfc_score_r_methods",
+          "role": "evaluate",
+          "script": "benchmarks/dlpfc_official_20260810/evaluate_r_methods.py",
+          "args": [],
+          "scope": "Aggregates and scores saved BayesSpace, BASS, and DR-SC outputs.",
+          "module": "benchmarks.dlpfc_official_20260810.evaluate_r_methods",
+          "label": "DLPFC score R methods",
+          "script_sha256": "aaba443663b681afb1eca85ce1b3075f751fb30aed53e2e24824b4f70fb47916",
+          "snapshot": "workflows/benchmarks/dlpfc_official_20260810/evaluate_r_methods.py"
+        },
+        {
+          "name": "dlpfc_summarize_baseline",
+          "role": "aggregate",
+          "script": "benchmarks/dlpfc_official_20260810/summarize_benchmark.py",
+          "args": [],
+          "scope": "Aggregates historical DLPFC baselines and original HGB-ST records; the current manuscript boxplot separately uses current HGB-ST section records.",
+          "label": "DLPFC summarize baseline",
+          "module": "benchmarks.dlpfc_official_20260810.summarize_benchmark",
+          "script_sha256": "383073090a3a455d2bd63e6c2aa40e2233b4e26c8d356a4b59a26ec50bada02c",
+          "snapshot": "workflows/benchmarks/dlpfc_official_20260810/summarize_benchmark.py"
+        },
+        {
+          "name": "generate_boxplots",
+          "role": "plot",
+          "script": "benchmarks/plot_current_dlpfc_multisection_boxplots.py",
+          "args": [],
+          "scope": "All DLPFC sections and methods.",
+          "label": "Generate boxplots",
+          "module": "benchmarks.plot_current_dlpfc_multisection_boxplots",
+          "script_sha256": "1f9f2757e22e58e56772913c7e2285847c8f09a9de7954cfc8aaa24fa1b91543",
+          "snapshot": "workflows/benchmarks/plot_current_dlpfc_multisection_boxplots.py"
+        },
+        {
+          "name": "validate_and_copy_revision_plots",
+          "role": "verify",
+          "script": "benchmarks/revision_consistency_20261208/spatial_figures.py",
+          "args": [],
+          "scope": "All 24 canonical sections; writes revision assets.",
+          "label": "Validate and copy revision plots",
+          "module": "benchmarks.revision_consistency_20261208.spatial_figures",
+          "script_sha256": "d7515a082a28e95f12d83adbb450712311673d95bd798bc186144e8121a569e3",
+          "snapshot": "workflows/benchmarks/revision_consistency_20261208/spatial_figures.py"
+        }
+      ],
+      "entry_file": "entries/E05.py",
+      "outputs": [
+        "figures/revision_unified_20261208/spatial/dlpfc_12_slice_ari_nmi_boxplots.pdf"
+      ]
+    },
+    {
+      "id": "E06",
+      "title": "mPFC multi-section evaluation",
+      "kind": "experiment",
+      "scope": "mPFC 3 sections",
+      "paper_refs": [
+        "main_revised.pdf Figure 3",
+        "main_revised.pdf supplementary section maps"
+      ],
+      "evidence": [
+        "results/simple_hierarchical_fusion_full_benchmark_20260822/per_run.csv",
+        "results/stransfer_external_20260816/baselines_seed0/combined_section_runs.csv",
+        "results/revision_unified_20261208/canonical_runs.json"
+      ],
+      "notes": [
+        "Figure 3 uses one seed-0 result per section; it is not a ten-seed boxplot.",
+        "Full benchmark includes other cohorts and depends on original local input paths.",
+        "Historical low-plex baselines use the original manifest and seed zero. These stages explicitly set datasets and output directories; prepare inputs before running R or native mclust."
+      ],
+      "stages": [
+        {
+          "name": "run_hgb_st_benchmark",
+          "role": "run",
+          "script": "experiments/latest_mean_no_c_full_benchmark_20260822/run_full_benchmark.py",
+          "args": [],
+          "scope": "All benchmark datasets and both low-plex cohorts; defaults include stability repeats.",
+          "label": "Run HGB-ST benchmark",
+          "module": "experiments.latest_mean_no_c_full_benchmark_20260822.run_full_benchmark",
+          "script_sha256": "25e4a6c7dfc6a398e7ecb032596dc69018e053579a6e13d344a9b7398815d5ad",
+          "snapshot": "workflows/experiments/latest_mean_no_c_full_benchmark_20260822/run_full_benchmark.py"
+        },
+        {
+          "name": "mpfc_shared_baseline",
+          "role": "run",
+          "script": "benchmarks/external_official_20260811/run_shared_baselines.py",
+          "args": [
+            "--manifest",
+            "benchmarks/stransfer_external_20260816/baseline_manifest.yaml",
+            "--datasets",
+            "BZ5",
+            "BZ9",
+            "BZ14",
+            "--methods",
+            "Leiden",
+            "--seed",
+            "0",
+            "--output-dir",
+            "results/stransfer_external_20260816/baselines_seed0"
+          ],
+          "scope": "Runs Leiden seed zero on mPFC sections using the specified low-plex manifest and output directory.",
+          "module": "benchmarks.external_official_20260811.run_shared_baselines",
+          "label": "mPFC shared baseline",
+          "script_sha256": "74f68c832cbaa7ec2d79d146aaca95652450596f268feae086cb27c7bb8f0826",
+          "snapshot": "workflows/benchmarks/external_official_20260811/run_shared_baselines.py"
+        },
+        {
+          "name": "mpfc_python_baselines",
+          "role": "run",
+          "script": "benchmarks/external_official_20260811/run_python_methods.py",
+          "args": [
+            "--manifest",
+            "benchmarks/stransfer_external_20260816/baseline_manifest.yaml",
+            "--datasets",
+            "BZ5",
+            "BZ9",
+            "BZ14",
+            "--methods",
+            "UTAG",
+            "BANKSY",
+            "SpaGCN",
+            "STAGATE",
+            "GraphST",
+            "MENDER",
+            "--seed",
+            "0",
+            "--output-dir",
+            "results/stransfer_external_20260816/baselines_seed0"
+          ],
+          "scope": "Runs Python baselines on mPFC sections; BANKSY, STAGATE, and GraphST require subsequent native mclust. See the script for adaptations and dependencies.",
+          "module": "benchmarks.external_official_20260811.run_python_methods",
+          "label": "mPFC python baselines",
+          "script_sha256": "c7713d02b036e67fb24d2947791646b0cc269893b650c0b44bbf5341a2dd98fb",
+          "snapshot": "workflows/benchmarks/external_official_20260811/run_python_methods.py"
+        },
+        {
+          "name": "mpfc_export_mclust",
+          "role": "prepare",
+          "script": "benchmarks/external_official_20260811/export_mclust_inputs.py",
+          "args": [
+            "--manifest",
+            "benchmarks/stransfer_external_20260816/baseline_manifest.yaml",
+            "--datasets",
+            "BZ5",
+            "BZ9",
+            "BZ14",
+            "--methods",
+            "BANKSY",
+            "STAGATE",
+            "GraphST",
+            "--benchmark-dir",
+            "results/stransfer_external_20260816/baselines_seed0"
+          ],
+          "scope": "Exports mPFC Python embeddings as mclust jobs; then run native R mclust for this cohort. The current jobs.csv will be overwritten.",
+          "module": "benchmarks.external_official_20260811.export_mclust_inputs",
+          "label": "mPFC export mclust",
+          "script_sha256": "0118e00753655f5becfbffcd728596dbecac6b5007cb0560fc796a54c02438ee",
+          "snapshot": "workflows/benchmarks/external_official_20260811/export_mclust_inputs.py"
+        },
+        {
+          "name": "mpfc_native_mclust",
+          "role": "run",
+          "script": "benchmarks/external_official_20260811/run_native_mclust.R",
+          "args": [
+            "results/stransfer_external_20260816/baselines_seed0/mclust_inputs/jobs.csv",
+            "results/stransfer_external_20260816/baselines_seed0/mclust_native"
+          ],
+          "scope": "Runs the current mPFC jobs with native R mclust; first export mclust jobs for this cohort.",
+          "label": "mPFC native mclust",
+          "script_sha256": "7bb45b8e84665a23865c0ac41c71a5448737436689912ebbdf35e348f9cc2880",
+          "snapshot": "workflows/benchmarks/external_official_20260811/run_native_mclust.R"
+        },
+        {
+          "name": "mpfc_score_mclust",
+          "role": "evaluate",
+          "script": "benchmarks/external_official_20260811/evaluate_native_mclust.py",
+          "args": [
+            "--manifest",
+            "benchmarks/stransfer_external_20260816/baseline_manifest.yaml",
+            "--datasets",
+            "BZ5",
+            "BZ9",
+            "BZ14",
+            "--methods",
+            "BANKSY",
+            "STAGATE",
+            "GraphST",
+            "--benchmark-dir",
+            "results/stransfer_external_20260816/baselines_seed0"
+          ],
+          "scope": "Scores native mclust predictions for mPFC.",
+          "module": "benchmarks.external_official_20260811.evaluate_native_mclust",
+          "label": "mPFC score mclust",
+          "script_sha256": "59b90f313daf040854b3b310d60b21ea31f574b05da7b1d2bb1de2cc61904bb6",
+          "snapshot": "workflows/benchmarks/external_official_20260811/evaluate_native_mclust.py"
+        },
+        {
+          "name": "mpfc_export_r_inputs",
+          "role": "prepare",
+          "script": "benchmarks/external_official_20260811/export_r_inputs.py",
+          "args": [
+            "--manifest",
+            "benchmarks/stransfer_external_20260816/baseline_manifest.yaml",
+            "--datasets",
+            "BZ5",
+            "BZ9",
+            "BZ14",
+            "--output-dir",
+            "results/stransfer_external_20260816/baselines_seed0/r_inputs"
+          ],
+          "scope": "Exports R baseline inputs for mPFC sections.",
+          "module": "benchmarks.external_official_20260811.export_r_inputs",
+          "label": "mPFC export R inputs",
+          "script_sha256": "d383d4c29fe39a60347dd76832778090b72d6f700b49d62f9914a513931e94c2",
+          "snapshot": "workflows/benchmarks/external_official_20260811/export_r_inputs.py"
+        },
+        {
+          "name": "mpfc_bass_bz5",
+          "role": "run",
+          "script": "benchmarks/external_official_20260811/run_r_method.R",
+          "args": [
+            "BASS",
+            "BZ5",
+            "results/stransfer_external_20260816/baselines_seed0/r_inputs",
+            "results/stransfer_external_20260816/baselines_seed0/r_native"
+          ],
+          "scope": "mPFC BASS BZ5 using native R and seed zero; input export must run first.",
+          "label": "mPFC BASS BZ5",
+          "script_sha256": "e2279501fe87d16da19666000f98e4960638464f10e2b209a84f44ab6f07f232",
+          "snapshot": "workflows/benchmarks/external_official_20260811/run_r_method.R"
+        },
+        {
+          "name": "mpfc_bass_bz9",
+          "role": "run",
+          "script": "benchmarks/external_official_20260811/run_r_method.R",
+          "args": [
+            "BASS",
+            "BZ9",
+            "results/stransfer_external_20260816/baselines_seed0/r_inputs",
+            "results/stransfer_external_20260816/baselines_seed0/r_native"
+          ],
+          "scope": "mPFC BASS BZ9 using native R and seed zero; input export must run first.",
+          "label": "mPFC BASS BZ9",
+          "script_sha256": "e2279501fe87d16da19666000f98e4960638464f10e2b209a84f44ab6f07f232",
+          "snapshot": "workflows/benchmarks/external_official_20260811/run_r_method.R"
+        },
+        {
+          "name": "mpfc_bass_bz14",
+          "role": "run",
+          "script": "benchmarks/external_official_20260811/run_r_method.R",
+          "args": [
+            "BASS",
+            "BZ14",
+            "results/stransfer_external_20260816/baselines_seed0/r_inputs",
+            "results/stransfer_external_20260816/baselines_seed0/r_native"
+          ],
+          "scope": "mPFC BASS BZ14 using native R and seed zero; input export must run first.",
+          "label": "mPFC BASS BZ14",
+          "script_sha256": "e2279501fe87d16da19666000f98e4960638464f10e2b209a84f44ab6f07f232",
+          "snapshot": "workflows/benchmarks/external_official_20260811/run_r_method.R"
+        },
+        {
+          "name": "mpfc_dr_sc_bz5",
+          "role": "run",
+          "script": "benchmarks/external_official_20260811/run_r_method.R",
+          "args": [
+            "DR-SC",
+            "BZ5",
+            "results/stransfer_external_20260816/baselines_seed0/r_inputs",
+            "results/stransfer_external_20260816/baselines_seed0/r_native"
+          ],
+          "scope": "mPFC DR-SC BZ5 using native R and seed zero; input export must run first.",
+          "label": "mPFC DR-SC BZ5",
+          "script_sha256": "e2279501fe87d16da19666000f98e4960638464f10e2b209a84f44ab6f07f232",
+          "snapshot": "workflows/benchmarks/external_official_20260811/run_r_method.R"
+        },
+        {
+          "name": "mpfc_dr_sc_bz9",
+          "role": "run",
+          "script": "benchmarks/external_official_20260811/run_r_method.R",
+          "args": [
+            "DR-SC",
+            "BZ9",
+            "results/stransfer_external_20260816/baselines_seed0/r_inputs",
+            "results/stransfer_external_20260816/baselines_seed0/r_native"
+          ],
+          "scope": "mPFC DR-SC BZ9 using native R and seed zero; input export must run first.",
+          "label": "mPFC DR-SC BZ9",
+          "script_sha256": "e2279501fe87d16da19666000f98e4960638464f10e2b209a84f44ab6f07f232",
+          "snapshot": "workflows/benchmarks/external_official_20260811/run_r_method.R"
+        },
+        {
+          "name": "mpfc_dr_sc_bz14",
+          "role": "run",
+          "script": "benchmarks/external_official_20260811/run_r_method.R",
+          "args": [
+            "DR-SC",
+            "BZ14",
+            "results/stransfer_external_20260816/baselines_seed0/r_inputs",
+            "results/stransfer_external_20260816/baselines_seed0/r_native"
+          ],
+          "scope": "mPFC DR-SC BZ14 using native R and seed zero; input export must run first.",
+          "label": "mPFC DR-SC BZ14",
+          "script_sha256": "e2279501fe87d16da19666000f98e4960638464f10e2b209a84f44ab6f07f232",
+          "snapshot": "workflows/benchmarks/external_official_20260811/run_r_method.R"
+        },
+        {
+          "name": "mpfc_score_r_methods",
+          "role": "evaluate",
+          "script": "benchmarks/external_official_20260811/evaluate_r_methods.py",
+          "args": [
+            "--manifest",
+            "benchmarks/stransfer_external_20260816/baseline_manifest.yaml",
+            "--datasets",
+            "BZ5",
+            "BZ9",
+            "BZ14",
+            "--methods",
+            "BASS",
+            "DR-SC",
+            "--benchmark-dir",
+            "results/stransfer_external_20260816/baselines_seed0"
+          ],
+          "scope": "Scores saved mPFC R baseline predictions; BayesSpace is not applicable in this track.",
+          "module": "benchmarks.external_official_20260811.evaluate_r_methods",
+          "label": "mPFC score R methods",
+          "script_sha256": "29302e7002136726fb1e10d3cb932981f638e48e2c5eece0cfcab723d99f07ab",
+          "snapshot": "workflows/benchmarks/external_official_20260811/evaluate_r_methods.py"
+        },
+        {
+          "name": "mpfc_summarize_baseline",
+          "role": "aggregate",
+          "script": "benchmarks/stransfer_external_20260816/summarize_baselines.py",
+          "args": [
+            "--benchmark-dir",
+            "results/stransfer_external_20260816/baselines_seed0"
+          ],
+          "scope": "Aggregates completed baselines for both low-plex cohorts and their default historical HGB-ST seed-zero metrics. Current manuscript HGB-ST values come from the current configuration; this summary alone is not a complete reproduction.",
+          "label": "mPFC summarize baseline",
+          "module": "benchmarks.stransfer_external_20260816.summarize_baselines",
+          "script_sha256": "89d2186aafb4bae1a108ad5e43c119ea9277b3008e4fd4c4c64271e99a19bbbc",
+          "snapshot": "workflows/benchmarks/stransfer_external_20260816/summarize_baselines.py"
+        },
+        {
+          "name": "generate_low_plex_boxplots",
+          "role": "plot",
+          "script": "benchmarks/plot_current_lowplex_multisection_boxplots.py",
+          "args": [],
+          "scope": "Both mPFC and HPR; HGB-ST seed zero.",
+          "label": "Generate low-plex boxplots",
+          "module": "benchmarks.plot_current_lowplex_multisection_boxplots",
+          "script_sha256": "d96e31a87f25ba9b13460b02cf0f180d0c7b12acceb02a6f53a655a5366debd0",
+          "snapshot": "workflows/benchmarks/plot_current_lowplex_multisection_boxplots.py"
+        },
+        {
+          "name": "validate_revision_assets",
+          "role": "verify",
+          "script": "benchmarks/revision_consistency_20261208/spatial_figures.py",
+          "args": [],
+          "scope": "All 24 canonical sections and revision plots; writes assets.",
+          "label": "Validate revision assets",
+          "module": "benchmarks.revision_consistency_20261208.spatial_figures",
+          "script_sha256": "d7515a082a28e95f12d83adbb450712311673d95bd798bc186144e8121a569e3",
+          "snapshot": "workflows/benchmarks/revision_consistency_20261208/spatial_figures.py"
+        }
+      ],
+      "entry_file": "entries/E06.py",
+      "outputs": [
+        "figures/revision_unified_20261208/spatial/lowplex_multisection_ari_nmi_boxplots.pdf",
+        "figures/revision_unified_20261208/spatial/mpfc_all_sections_spatial_comparison.pdf"
+      ]
+    },
+    {
+      "id": "E07",
+      "title": "HPR multi-section evaluation",
+      "kind": "experiment",
+      "scope": "HPR 5 sections",
+      "paper_refs": [
+        "main_revised.pdf Figure 3",
+        "main_revised.pdf supplementary section maps"
+      ],
+      "evidence": [
+        "results/simple_hierarchical_fusion_full_benchmark_20260822/per_run.csv",
+        "results/stransfer_external_20260816/baselines_seed0/combined_section_runs.csv",
+        "results/revision_unified_20261208/canonical_runs.json"
+      ],
+      "notes": [
+        "Figure 3 uses one seed-0 result per section; it is not a ten-seed boxplot.",
+        "Full benchmark includes other cohorts and depends on original local input paths.",
+        "Historical low-plex baselines use the original manifest and seed zero. These stages explicitly set datasets and output directories; prepare inputs before running R or native mclust."
+      ],
+      "stages": [
+        {
+          "name": "run_hgb_st_benchmark",
+          "role": "run",
+          "script": "experiments/latest_mean_no_c_full_benchmark_20260822/run_full_benchmark.py",
+          "args": [],
+          "scope": "All benchmark datasets and both low-plex cohorts; defaults include stability repeats.",
+          "label": "Run HGB-ST benchmark",
+          "module": "experiments.latest_mean_no_c_full_benchmark_20260822.run_full_benchmark",
+          "script_sha256": "25e4a6c7dfc6a398e7ecb032596dc69018e053579a6e13d344a9b7398815d5ad",
+          "snapshot": "workflows/experiments/latest_mean_no_c_full_benchmark_20260822/run_full_benchmark.py"
+        },
+        {
+          "name": "hpr_shared_baseline",
+          "role": "run",
+          "script": "benchmarks/external_official_20260811/run_shared_baselines.py",
+          "args": [
+            "--manifest",
+            "benchmarks/stransfer_external_20260816/baseline_manifest.yaml",
+            "--datasets",
+            "MERFISH_0.04",
+            "MERFISH_0.09",
+            "MERFISH_0.14",
+            "MERFISH_0.19",
+            "MERFISH_0.24",
+            "--methods",
+            "Leiden",
+            "--seed",
+            "0",
+            "--output-dir",
+            "results/stransfer_external_20260816/baselines_seed0"
+          ],
+          "scope": "Runs Leiden seed zero on HPR sections using the specified low-plex manifest and output directory.",
+          "module": "benchmarks.external_official_20260811.run_shared_baselines",
+          "label": "HPR shared baseline",
+          "script_sha256": "74f68c832cbaa7ec2d79d146aaca95652450596f268feae086cb27c7bb8f0826",
+          "snapshot": "workflows/benchmarks/external_official_20260811/run_shared_baselines.py"
+        },
+        {
+          "name": "hpr_python_baselines",
+          "role": "run",
+          "script": "benchmarks/external_official_20260811/run_python_methods.py",
+          "args": [
+            "--manifest",
+            "benchmarks/stransfer_external_20260816/baseline_manifest.yaml",
+            "--datasets",
+            "MERFISH_0.04",
+            "MERFISH_0.09",
+            "MERFISH_0.14",
+            "MERFISH_0.19",
+            "MERFISH_0.24",
+            "--methods",
+            "UTAG",
+            "BANKSY",
+            "SpaGCN",
+            "STAGATE",
+            "GraphST",
+            "MENDER",
+            "--seed",
+            "0",
+            "--output-dir",
+            "results/stransfer_external_20260816/baselines_seed0"
+          ],
+          "scope": "Runs Python baselines on HPR sections; BANKSY, STAGATE, and GraphST require subsequent native mclust. See the script for adaptations and dependencies.",
+          "module": "benchmarks.external_official_20260811.run_python_methods",
+          "label": "HPR python baselines",
+          "script_sha256": "c7713d02b036e67fb24d2947791646b0cc269893b650c0b44bbf5341a2dd98fb",
+          "snapshot": "workflows/benchmarks/external_official_20260811/run_python_methods.py"
+        },
+        {
+          "name": "hpr_export_mclust",
+          "role": "prepare",
+          "script": "benchmarks/external_official_20260811/export_mclust_inputs.py",
+          "args": [
+            "--manifest",
+            "benchmarks/stransfer_external_20260816/baseline_manifest.yaml",
+            "--datasets",
+            "MERFISH_0.04",
+            "MERFISH_0.09",
+            "MERFISH_0.14",
+            "MERFISH_0.19",
+            "MERFISH_0.24",
+            "--methods",
+            "BANKSY",
+            "STAGATE",
+            "GraphST",
+            "--benchmark-dir",
+            "results/stransfer_external_20260816/baselines_seed0"
+          ],
+          "scope": "Exports HPR Python embeddings as mclust jobs; then run native R mclust for this cohort. The current jobs.csv will be overwritten.",
+          "module": "benchmarks.external_official_20260811.export_mclust_inputs",
+          "label": "HPR export mclust",
+          "script_sha256": "0118e00753655f5becfbffcd728596dbecac6b5007cb0560fc796a54c02438ee",
+          "snapshot": "workflows/benchmarks/external_official_20260811/export_mclust_inputs.py"
+        },
+        {
+          "name": "hpr_native_mclust",
+          "role": "run",
+          "script": "benchmarks/external_official_20260811/run_native_mclust.R",
+          "args": [
+            "results/stransfer_external_20260816/baselines_seed0/mclust_inputs/jobs.csv",
+            "results/stransfer_external_20260816/baselines_seed0/mclust_native"
+          ],
+          "scope": "Runs the current HPR jobs with native R mclust; first export mclust jobs for this cohort.",
+          "label": "HPR native mclust",
+          "script_sha256": "7bb45b8e84665a23865c0ac41c71a5448737436689912ebbdf35e348f9cc2880",
+          "snapshot": "workflows/benchmarks/external_official_20260811/run_native_mclust.R"
+        },
+        {
+          "name": "hpr_score_mclust",
+          "role": "evaluate",
+          "script": "benchmarks/external_official_20260811/evaluate_native_mclust.py",
+          "args": [
+            "--manifest",
+            "benchmarks/stransfer_external_20260816/baseline_manifest.yaml",
+            "--datasets",
+            "MERFISH_0.04",
+            "MERFISH_0.09",
+            "MERFISH_0.14",
+            "MERFISH_0.19",
+            "MERFISH_0.24",
+            "--methods",
+            "BANKSY",
+            "STAGATE",
+            "GraphST",
+            "--benchmark-dir",
+            "results/stransfer_external_20260816/baselines_seed0"
+          ],
+          "scope": "Scores native mclust predictions for HPR.",
+          "module": "benchmarks.external_official_20260811.evaluate_native_mclust",
+          "label": "HPR score mclust",
+          "script_sha256": "59b90f313daf040854b3b310d60b21ea31f574b05da7b1d2bb1de2cc61904bb6",
+          "snapshot": "workflows/benchmarks/external_official_20260811/evaluate_native_mclust.py"
+        },
+        {
+          "name": "hpr_export_r_inputs",
+          "role": "prepare",
+          "script": "benchmarks/external_official_20260811/export_r_inputs.py",
+          "args": [
+            "--manifest",
+            "benchmarks/stransfer_external_20260816/baseline_manifest.yaml",
+            "--datasets",
+            "MERFISH_0.04",
+            "MERFISH_0.09",
+            "MERFISH_0.14",
+            "MERFISH_0.19",
+            "MERFISH_0.24",
+            "--output-dir",
+            "results/stransfer_external_20260816/baselines_seed0/r_inputs"
+          ],
+          "scope": "Exports R baseline inputs for HPR sections.",
+          "module": "benchmarks.external_official_20260811.export_r_inputs",
+          "label": "HPR export R inputs",
+          "script_sha256": "d383d4c29fe39a60347dd76832778090b72d6f700b49d62f9914a513931e94c2",
+          "snapshot": "workflows/benchmarks/external_official_20260811/export_r_inputs.py"
+        },
+        {
+          "name": "hpr_bass_merfish_0_04",
+          "role": "run",
+          "script": "benchmarks/external_official_20260811/run_r_method.R",
+          "args": [
+            "BASS",
+            "MERFISH_0.04",
+            "results/stransfer_external_20260816/baselines_seed0/r_inputs",
+            "results/stransfer_external_20260816/baselines_seed0/r_native"
+          ],
+          "scope": "HPR BASS MERFISH_0.04 using native R and seed zero; input export must run first.",
+          "label": "HPR BASS MERFISH 0.04",
+          "script_sha256": "e2279501fe87d16da19666000f98e4960638464f10e2b209a84f44ab6f07f232",
+          "snapshot": "workflows/benchmarks/external_official_20260811/run_r_method.R"
+        },
+        {
+          "name": "hpr_bass_merfish_0_09",
+          "role": "run",
+          "script": "benchmarks/external_official_20260811/run_r_method.R",
+          "args": [
+            "BASS",
+            "MERFISH_0.09",
+            "results/stransfer_external_20260816/baselines_seed0/r_inputs",
+            "results/stransfer_external_20260816/baselines_seed0/r_native"
+          ],
+          "scope": "HPR BASS MERFISH_0.09 using native R and seed zero; input export must run first.",
+          "label": "HPR BASS MERFISH 0.09",
+          "script_sha256": "e2279501fe87d16da19666000f98e4960638464f10e2b209a84f44ab6f07f232",
+          "snapshot": "workflows/benchmarks/external_official_20260811/run_r_method.R"
+        },
+        {
+          "name": "hpr_bass_merfish_0_14",
+          "role": "run",
+          "script": "benchmarks/external_official_20260811/run_r_method.R",
+          "args": [
+            "BASS",
+            "MERFISH_0.14",
+            "results/stransfer_external_20260816/baselines_seed0/r_inputs",
+            "results/stransfer_external_20260816/baselines_seed0/r_native"
+          ],
+          "scope": "HPR BASS MERFISH_0.14 using native R and seed zero; input export must run first.",
+          "label": "HPR BASS MERFISH 0.14",
+          "script_sha256": "e2279501fe87d16da19666000f98e4960638464f10e2b209a84f44ab6f07f232",
+          "snapshot": "workflows/benchmarks/external_official_20260811/run_r_method.R"
+        },
+        {
+          "name": "hpr_bass_merfish_0_19",
+          "role": "run",
+          "script": "benchmarks/external_official_20260811/run_r_method.R",
+          "args": [
+            "BASS",
+            "MERFISH_0.19",
+            "results/stransfer_external_20260816/baselines_seed0/r_inputs",
+            "results/stransfer_external_20260816/baselines_seed0/r_native"
+          ],
+          "scope": "HPR BASS MERFISH_0.19 using native R and seed zero; input export must run first.",
+          "label": "HPR BASS MERFISH 0.19",
+          "script_sha256": "e2279501fe87d16da19666000f98e4960638464f10e2b209a84f44ab6f07f232",
+          "snapshot": "workflows/benchmarks/external_official_20260811/run_r_method.R"
+        },
+        {
+          "name": "hpr_bass_merfish_0_24",
+          "role": "run",
+          "script": "benchmarks/external_official_20260811/run_r_method.R",
+          "args": [
+            "BASS",
+            "MERFISH_0.24",
+            "results/stransfer_external_20260816/baselines_seed0/r_inputs",
+            "results/stransfer_external_20260816/baselines_seed0/r_native"
+          ],
+          "scope": "HPR BASS MERFISH_0.24 using native R and seed zero; input export must run first.",
+          "label": "HPR BASS MERFISH 0.24",
+          "script_sha256": "e2279501fe87d16da19666000f98e4960638464f10e2b209a84f44ab6f07f232",
+          "snapshot": "workflows/benchmarks/external_official_20260811/run_r_method.R"
+        },
+        {
+          "name": "hpr_dr_sc_merfish_0_04",
+          "role": "run",
+          "script": "benchmarks/external_official_20260811/run_r_method.R",
+          "args": [
+            "DR-SC",
+            "MERFISH_0.04",
+            "results/stransfer_external_20260816/baselines_seed0/r_inputs",
+            "results/stransfer_external_20260816/baselines_seed0/r_native"
+          ],
+          "scope": "HPR DR-SC MERFISH_0.04 using native R and seed zero; input export must run first.",
+          "label": "HPR DR-SC MERFISH 0.04",
+          "script_sha256": "e2279501fe87d16da19666000f98e4960638464f10e2b209a84f44ab6f07f232",
+          "snapshot": "workflows/benchmarks/external_official_20260811/run_r_method.R"
+        },
+        {
+          "name": "hpr_dr_sc_merfish_0_09",
+          "role": "run",
+          "script": "benchmarks/external_official_20260811/run_r_method.R",
+          "args": [
+            "DR-SC",
+            "MERFISH_0.09",
+            "results/stransfer_external_20260816/baselines_seed0/r_inputs",
+            "results/stransfer_external_20260816/baselines_seed0/r_native"
+          ],
+          "scope": "HPR DR-SC MERFISH_0.09 using native R and seed zero; input export must run first.",
+          "label": "HPR DR-SC MERFISH 0.09",
+          "script_sha256": "e2279501fe87d16da19666000f98e4960638464f10e2b209a84f44ab6f07f232",
+          "snapshot": "workflows/benchmarks/external_official_20260811/run_r_method.R"
+        },
+        {
+          "name": "hpr_dr_sc_merfish_0_14",
+          "role": "run",
+          "script": "benchmarks/external_official_20260811/run_r_method.R",
+          "args": [
+            "DR-SC",
+            "MERFISH_0.14",
+            "results/stransfer_external_20260816/baselines_seed0/r_inputs",
+            "results/stransfer_external_20260816/baselines_seed0/r_native"
+          ],
+          "scope": "HPR DR-SC MERFISH_0.14 using native R and seed zero; input export must run first.",
+          "label": "HPR DR-SC MERFISH 0.14",
+          "script_sha256": "e2279501fe87d16da19666000f98e4960638464f10e2b209a84f44ab6f07f232",
+          "snapshot": "workflows/benchmarks/external_official_20260811/run_r_method.R"
+        },
+        {
+          "name": "hpr_dr_sc_merfish_0_19",
+          "role": "run",
+          "script": "benchmarks/external_official_20260811/run_r_method.R",
+          "args": [
+            "DR-SC",
+            "MERFISH_0.19",
+            "results/stransfer_external_20260816/baselines_seed0/r_inputs",
+            "results/stransfer_external_20260816/baselines_seed0/r_native"
+          ],
+          "scope": "HPR DR-SC MERFISH_0.19 using native R and seed zero; input export must run first.",
+          "label": "HPR DR-SC MERFISH 0.19",
+          "script_sha256": "e2279501fe87d16da19666000f98e4960638464f10e2b209a84f44ab6f07f232",
+          "snapshot": "workflows/benchmarks/external_official_20260811/run_r_method.R"
+        },
+        {
+          "name": "hpr_dr_sc_merfish_0_24",
+          "role": "run",
+          "script": "benchmarks/external_official_20260811/run_r_method.R",
+          "args": [
+            "DR-SC",
+            "MERFISH_0.24",
+            "results/stransfer_external_20260816/baselines_seed0/r_inputs",
+            "results/stransfer_external_20260816/baselines_seed0/r_native"
+          ],
+          "scope": "HPR DR-SC MERFISH_0.24 using native R and seed zero; input export must run first.",
+          "label": "HPR DR-SC MERFISH 0.24",
+          "script_sha256": "e2279501fe87d16da19666000f98e4960638464f10e2b209a84f44ab6f07f232",
+          "snapshot": "workflows/benchmarks/external_official_20260811/run_r_method.R"
+        },
+        {
+          "name": "hpr_score_r_methods",
+          "role": "evaluate",
+          "script": "benchmarks/external_official_20260811/evaluate_r_methods.py",
+          "args": [
+            "--manifest",
+            "benchmarks/stransfer_external_20260816/baseline_manifest.yaml",
+            "--datasets",
+            "MERFISH_0.04",
+            "MERFISH_0.09",
+            "MERFISH_0.14",
+            "MERFISH_0.19",
+            "MERFISH_0.24",
+            "--methods",
+            "BASS",
+            "DR-SC",
+            "--benchmark-dir",
+            "results/stransfer_external_20260816/baselines_seed0"
+          ],
+          "scope": "Scores saved HPR R baseline predictions; BayesSpace is not applicable in this track.",
+          "module": "benchmarks.external_official_20260811.evaluate_r_methods",
+          "label": "HPR score R methods",
+          "script_sha256": "29302e7002136726fb1e10d3cb932981f638e48e2c5eece0cfcab723d99f07ab",
+          "snapshot": "workflows/benchmarks/external_official_20260811/evaluate_r_methods.py"
+        },
+        {
+          "name": "hpr_summarize_baseline",
+          "role": "aggregate",
+          "script": "benchmarks/stransfer_external_20260816/summarize_baselines.py",
+          "args": [
+            "--benchmark-dir",
+            "results/stransfer_external_20260816/baselines_seed0"
+          ],
+          "scope": "Aggregates completed baselines for both low-plex cohorts and their default historical HGB-ST seed-zero metrics. Current manuscript HGB-ST values come from the current configuration; this summary alone is not a complete reproduction.",
+          "label": "HPR summarize baseline",
+          "module": "benchmarks.stransfer_external_20260816.summarize_baselines",
+          "script_sha256": "89d2186aafb4bae1a108ad5e43c119ea9277b3008e4fd4c4c64271e99a19bbbc",
+          "snapshot": "workflows/benchmarks/stransfer_external_20260816/summarize_baselines.py"
+        },
+        {
+          "name": "generate_low_plex_boxplots",
+          "role": "plot",
+          "script": "benchmarks/plot_current_lowplex_multisection_boxplots.py",
+          "args": [],
+          "scope": "Both mPFC and HPR; HGB-ST seed zero.",
+          "label": "Generate low-plex boxplots",
+          "module": "benchmarks.plot_current_lowplex_multisection_boxplots",
+          "script_sha256": "d96e31a87f25ba9b13460b02cf0f180d0c7b12acceb02a6f53a655a5366debd0",
+          "snapshot": "workflows/benchmarks/plot_current_lowplex_multisection_boxplots.py"
+        },
+        {
+          "name": "validate_revision_assets",
+          "role": "verify",
+          "script": "benchmarks/revision_consistency_20261208/spatial_figures.py",
+          "args": [],
+          "scope": "All 24 canonical sections and revision plots; writes assets.",
+          "label": "Validate revision assets",
+          "module": "benchmarks.revision_consistency_20261208.spatial_figures",
+          "script_sha256": "d7515a082a28e95f12d83adbb450712311673d95bd798bc186144e8121a569e3",
+          "snapshot": "workflows/benchmarks/revision_consistency_20261208/spatial_figures.py"
+        }
+      ],
+      "entry_file": "entries/E07.py",
+      "outputs": [
+        "figures/revision_unified_20261208/spatial/lowplex_multisection_ari_nmi_boxplots.pdf",
+        "figures/revision_unified_20261208/spatial/hpr_all_sections_spatial_comparison.pdf"
+      ]
+    },
+    {
+      "id": "E08",
+      "title": "Five-dataset ten-seed ablation",
+      "kind": "experiment",
+      "scope": "five datasets; three selected variants; ten seeds",
+      "paper_refs": [
+        "main_revised.pdf Supplementary Table S2"
+      ],
+      "evidence": [
+        "results/ablation_validation_20260831_py314/per_run.csv",
+        "results/ablation_validation_20260831_py314/variant_summary.csv",
+        "results/revision_unified_20261208/ablation_selected_150_runs.csv",
+        "results/revision_unified_20261208/authoritative_ablation_10seed.csv"
+      ],
+      "notes": [
+        "The runner defines seven variants; S2 selects direct spot clustering, spatial-only balls and full HGB-ST. Cached runs may be reused.",
+        "Seeds assess algorithmic initialization, not independent biological replicates. Spot predictions for nonzero seeds were not retained.",
+        "The audit aggregates existing records and does not retrain."
+      ],
+      "stages": [
+        {
+          "name": "run_and_summarize_ablations",
+          "role": "run_aggregate",
+          "script": "experiments/model_analysis_current_20260824/run_ablation_validation_20260831.py",
+          "args": [],
+          "scope": "All five datasets, all applicable variants and ten seeds; may reuse cache and writes results.",
+          "label": "Run and summarize ablations",
+          "module": "experiments.model_analysis_current_20260824.run_ablation_validation_20260831",
+          "script_sha256": "5330a6a0749551cd947b2266f385205a39f6eec2eebd5a9a1e5867e650f4d618",
+          "snapshot": "workflows/experiments/model_analysis_current_20260824/run_ablation_validation_20260831.py"
+        },
+        {
+          "name": "freeze_and_aggregate_selected_records",
+          "role": "aggregate_verify",
+          "script": "results/revision_unified_20261208/audit_canonical_runs.py",
+          "args": [],
+          "scope": "150 selected records and 24 seed-zero predictions; writes audit outputs.",
+          "label": "Freeze and aggregate selected records",
+          "script_sha256": "bc3cbfa09a2010e4ca32136fcfb11e066fa8a84f408cd023f34aca0ceb3bb62e",
+          "snapshot": "workflows/results/revision_unified_20261208/audit_canonical_runs.py"
+        }
+      ],
+      "entry_file": "entries/E08.py",
+      "outputs": []
+    },
+    {
+      "id": "DATA_S1",
+      "title": "Table S1 dataset statistics (descriptive reference)",
+      "kind": "reference",
+      "scope": "seven spatial transcriptomics datasets",
+      "paper_refs": [
+        "main_revised.pdf Supplementary Table S1"
+      ],
+      "evidence": [
+        "HGB-ST Bioinformatics/paper/latex/main_revised.tex",
+        "HGB-ST Bioinformatics/paper/latex/supplementary.tex",
+        "results/revision_unified_20261208/canonical_runs.json"
+      ],
+      "notes": [
+        "Descriptive reference, not a model experiment; no original single script producing all S1 statistics was identified.",
+        "The audit below checks related frozen runs, not every gene count, technology or sample statistic in S1."
+      ],
+      "stages": [
+        {
+          "name": "audit_related_runs",
+          "role": "verify",
+          "script": "results/revision_unified_20261208/audit_canonical_runs.py",
+          "args": [],
+          "scope": "24 frozen sections and selected ablation summaries; does not generate S1.",
+          "label": "Audit related runs",
+          "script_sha256": "bc3cbfa09a2010e4ca32136fcfb11e066fa8a84f408cd023f34aca0ceb3bb62e",
+          "snapshot": "workflows/results/revision_unified_20261208/audit_canonical_runs.py"
+        }
+      ],
+      "entry_file": "entries/DATA_S1.py",
+      "outputs": []
+    },
+    {
+      "id": "F01",
+      "title": "HGB-ST framework schematic",
+      "kind": "reference",
+      "scope": "Method schematic",
+      "paper_refs": [
+        "Figure 1"
+      ],
+      "evidence": [
+        "HGB-ST Bioinformatics/paper/latex/figures/revision_unified_20261208/biology_representation/manifest.json"
+      ],
+      "notes": [
+        "The historical figure is a schematic; no verifiable export script was found, and the precise export relationship between framework.drawio and the JPG has not been verified."
+      ],
+      "stages": [],
+      "entry_file": "entries/F01.py",
+      "outputs": [
+        "framework.jpg"
+      ]
+    },
+    {
+      "id": "F02a",
+      "title": "DLPFC 151673 spatial domains",
+      "kind": "figure",
+      "scope": "Current DLPFC and seed-zero baseline spatial domains",
+      "paper_refs": [
+        "Figure 2a"
+      ],
+      "evidence": [
+        "results/revision_unified_20261208/canonical_runs.json",
+        "HGB-ST Bioinformatics/paper/latex/figures/revision_unified_20261208/spatial/spatial_manifest.json",
+        "results/dlpfc_shared_parameter_tuning_20260823/final_shared_config/151673/spot_clusters.csv",
+        "benchmarks/publication_validation_20260814/prepare_histology_overlay_all_methods.py",
+        "benchmarks/prepare_current_dlpfc_spatial_figure.py"
+      ],
+      "notes": [
+        "The figure includes reference annotations, HGB-ST, and multiple baselines; label alignment is for display only."
+      ],
+      "stages": [
+        {
+          "name": "selected_dlpfc",
+          "role": "model",
+          "script": "experiments/dlpfc_shared_parameter_tuning_20260823/promote_selected.py",
+          "args": [],
+          "scope": "Runs the selected configuration on all 12 DLPFC sections and writes outputs.",
+          "label": "selected dlpfc",
+          "module": "experiments.dlpfc_shared_parameter_tuning_20260823.promote_selected",
+          "script_sha256": "19234d1049fd4d0d6796ca0016d2db82db62dd62e42ee587357dc46d564cf37a",
+          "snapshot": "workflows/experiments/dlpfc_shared_parameter_tuning_20260823/promote_selected.py"
+        },
+        {
+          "name": "spatial_revision",
+          "role": "plot",
+          "script": "benchmarks/revision_consistency_20261208/spatial_figures.py",
+          "args": [],
+          "scope": "Redraws DLPFC 151673, verifies and copies several other figures, and writes revision assets and a manifest.",
+          "label": "spatial revision",
+          "module": "benchmarks.revision_consistency_20261208.spatial_figures",
+          "script_sha256": "d7515a082a28e95f12d83adbb450712311673d95bd798bc186144e8121a569e3",
+          "snapshot": "workflows/benchmarks/revision_consistency_20261208/spatial_figures.py"
+        }
+      ],
+      "entry_file": "entries/F02a.py",
+      "outputs": [
+        "figures/revision_unified_20261208/spatial/dlpfc_151673_histology_all_methods.pdf"
+      ]
+    },
+    {
+      "id": "F02b",
+      "title": "DLPFC multi-section boxplots",
+      "kind": "figure",
+      "scope": "One score per section across 12 sections",
+      "paper_refs": [
+        "Figure 2b"
+      ],
+      "evidence": [
+        "results/dlpfc_shared_parameter_tuning_20260823/final_shared_config/per_slice.csv",
+        "results/dlpfc_shared_parameter_tuning_20260823/final_shared_config/dlpfc_boxplot_source_values.csv",
+        "results/dlpfc_official_benchmark_20260810/combined_runs.csv",
+        "HGB-ST Bioinformatics/paper/latex/figures/revision_unified_20261208/spatial/spatial_manifest.json"
+      ],
+      "notes": [
+        "The revision script verifies and copies the existing boxplot."
+      ],
+      "stages": [
+        {
+          "name": "boxplot",
+          "role": "plot",
+          "script": "benchmarks/plot_current_dlpfc_multisection_boxplots.py",
+          "args": [],
+          "scope": "Plots both DLPFC metrics for all methods.",
+          "label": "boxplot",
+          "module": "benchmarks.plot_current_dlpfc_multisection_boxplots",
+          "script_sha256": "1f9f2757e22e58e56772913c7e2285847c8f09a9de7954cfc8aaa24fa1b91543",
+          "snapshot": "workflows/benchmarks/plot_current_dlpfc_multisection_boxplots.py"
+        },
+        {
+          "name": "revision_copy",
+          "role": "verify_copy",
+          "script": "benchmarks/revision_consistency_20261208/spatial_figures.py",
+          "args": [],
+          "scope": "Verifies scores and boxplot geometry and copies the figure; also processes other spatial figures.",
+          "label": "revision copy",
+          "module": "benchmarks.revision_consistency_20261208.spatial_figures",
+          "script_sha256": "d7515a082a28e95f12d83adbb450712311673d95bd798bc186144e8121a569e3",
+          "snapshot": "workflows/benchmarks/revision_consistency_20261208/spatial_figures.py"
+        }
+      ],
+      "entry_file": "entries/F02b.py",
+      "outputs": [
+        "figures/revision_unified_20261208/spatial/dlpfc_12_slice_ari_nmi_boxplots.pdf"
+      ]
+    },
+    {
+      "id": "F02c",
+      "title": "DLPFC marker expression heatmap",
+      "kind": "figure",
+      "scope": "Marker expression for the predicted 151673 domains",
+      "paper_refs": [
+        "Figure 2c"
+      ],
+      "evidence": [
+        "results/dlpfc_shared_parameter_tuning_20260823/final_shared_config/151673/spot_clusters.csv",
+        "results/dlpfc_shared_parameter_tuning_20260823/dlpfc_marker_svg_figure_manifest.csv",
+        "results/dlpfc_shared_parameter_tuning_20260823/biological_validation/DLPFC_151673/domain_markers_top200.csv",
+        "benchmarks/publication_validation_20260814/prepare_grouped_marker_heatmaps.py",
+        "HGB-ST Bioinformatics/paper/latex/figures/revision_unified_20261208/biology_representation/manifest.json"
+      ],
+      "notes": [
+        "Uses marker statistics computed from expression and a fixed partition; verified and copied during revision."
+      ],
+      "stages": [
+        {
+          "name": "biology",
+          "role": "analysis",
+          "script": "experiments/dlpfc_shared_parameter_tuning_20260823/run_selected_biology.py",
+          "args": [],
+          "scope": "Recomputes markers for DLPFC 151673 and writes the biological analysis directory.",
+          "label": "biology",
+          "module": "experiments.dlpfc_shared_parameter_tuning_20260823.run_selected_biology",
+          "script_sha256": "ccabe2991166c0bf5afbca1f58729d0b8e8af8fee1838adb6cc6488319e2098c",
+          "snapshot": "workflows/experiments/dlpfc_shared_parameter_tuning_20260823/run_selected_biology.py"
+        },
+        {
+          "name": "heatmap",
+          "role": "plot",
+          "script": "benchmarks/prepare_current_dlpfc_marker_svg_figure.py",
+          "args": [],
+          "scope": "Plots the DLPFC marker heatmap.",
+          "label": "heatmap",
+          "module": "benchmarks.prepare_current_dlpfc_marker_svg_figure",
+          "script_sha256": "5cf81f53590894b2446ffda77f2cfff8460c34f0a4a83f729bb41b0f358fbed5",
+          "snapshot": "workflows/benchmarks/prepare_current_dlpfc_marker_svg_figure.py"
+        },
+        {
+          "name": "reuse",
+          "role": "verify_copy",
+          "script": "benchmarks/revision_consistency_20261208/biology_representation_figures.py",
+          "args": [
+            "--stages",
+            "reuse"
+          ],
+          "scope": "Verifies and copies the DLPFC marker figure and four supplementary marker figures.",
+          "label": "reuse",
+          "module": "benchmarks.revision_consistency_20261208.biology_representation_figures",
+          "script_sha256": "14ea319c075e05f1076326736a32ff9b5976de8a7137378a6712b05a1b11ad3a",
+          "snapshot": "workflows/benchmarks/revision_consistency_20261208/biology_representation_figures.py"
+        }
+      ],
+      "entry_file": "entries/F02c.py",
+      "outputs": [
+        "figures/revision_unified_20261208/biology_representation/dlpfc_151673_current_marker_svg.pdf"
+      ]
+    },
+    {
+      "id": "F03",
+      "title": "Low-plex multi-section boxplots",
+      "kind": "figure",
+      "scope": "Three mPFC sections and five HPR sections",
+      "paper_refs": [
+        "Figure 3"
+      ],
+      "evidence": [
+        "results/simple_hierarchical_fusion_full_benchmark_20260822/per_run.csv",
+        "results/simple_hierarchical_fusion_full_benchmark_20260822/lowplex_boxplot_source_values.csv",
+        "results/stransfer_external_20260816/baselines_seed0/combined_section_runs.csv",
+        "HGB-ST Bioinformatics/paper/latex/figures/revision_unified_20261208/spatial/spatial_manifest.json"
+      ],
+      "notes": [
+        "Each point is a seed-zero section score."
+      ],
+      "stages": [
+        {
+          "name": "boxplot",
+          "role": "plot",
+          "script": "benchmarks/plot_current_lowplex_multisection_boxplots.py",
+          "args": [],
+          "scope": "Plots both metrics and all methods for both cohorts.",
+          "label": "boxplot",
+          "module": "benchmarks.plot_current_lowplex_multisection_boxplots",
+          "script_sha256": "d96e31a87f25ba9b13460b02cf0f180d0c7b12acceb02a6f53a655a5366debd0",
+          "snapshot": "workflows/benchmarks/plot_current_lowplex_multisection_boxplots.py"
+        },
+        {
+          "name": "revision_copy",
+          "role": "verify_copy",
+          "script": "benchmarks/revision_consistency_20261208/spatial_figures.py",
+          "args": [],
+          "scope": "Verifies and copies the original boxplot while also processing other spatial figures.",
+          "label": "revision copy",
+          "module": "benchmarks.revision_consistency_20261208.spatial_figures",
+          "script_sha256": "d7515a082a28e95f12d83adbb450712311673d95bd798bc186144e8121a569e3",
+          "snapshot": "workflows/benchmarks/revision_consistency_20261208/spatial_figures.py"
+        }
+      ],
+      "entry_file": "entries/F03.py",
+      "outputs": [
+        "figures/revision_unified_20261208/spatial/lowplex_multisection_ari_nmi_boxplots.pdf"
+      ]
+    },
+    {
+      "id": "F04",
+      "title": "L1 granular balls across four datasets",
+      "kind": "figure",
+      "scope": "DLPFC, HBC, MBA, and HPR",
+      "paper_refs": [
+        "Figure 4"
+      ],
+      "evidence": [
+        "HGB-ST Bioinformatics/paper/latex/figures/revision_unified_20261208/biology_representation/manifest.json",
+        "results/L1_granular_ball_visualization_by_label_no_metrics_20260902/manifest.json",
+        "HGB-ST Bioinformatics/paper/latex/figures/model_analysis/l1_granular_ball_cross_dataset.pdf",
+        "benchmarks/plot_multilevel_granular_balls_20260902.py",
+        "benchmarks/plot_multilevel_granular_balls_by_label_20260902.py",
+        "results/dlpfc_shared_parameter_tuning_20260823/final_shared_config/151673/hierarchy.json"
+      ],
+      "notes": [
+        "The revision redraws only DLPFC and retains three panels from the old PDF; the exact copy step from the original output to the earlier manuscript asset was not found."
+      ],
+      "stages": [
+        {
+          "name": "original",
+          "role": "plot",
+          "script": "benchmarks/plot_L1_granular_balls_by_label_no_metrics_20260902.py",
+          "args": [],
+          "scope": "Plots the original multi-dataset L1 figure.",
+          "label": "original",
+          "module": "benchmarks.plot_L1_granular_balls_by_label_no_metrics_20260902",
+          "script_sha256": "63a6dcfcd8c7e456b3bf14d58b96d5e9023cdc1226c6b2b4e1b94f4433f0e5af",
+          "snapshot": "workflows/benchmarks/plot_L1_granular_balls_by_label_no_metrics_20260902.py"
+        },
+        {
+          "name": "revision_l1",
+          "role": "plot_composite",
+          "script": "benchmarks/revision_consistency_20261208/biology_representation_figures.py",
+          "args": [
+            "--stages",
+            "l1"
+          ],
+          "scope": "Redraws one panel using the current DLPFC hierarchy while retaining the other panels from the old PDF.",
+          "label": "revision l1",
+          "module": "benchmarks.revision_consistency_20261208.biology_representation_figures",
+          "script_sha256": "14ea319c075e05f1076326736a32ff9b5976de8a7137378a6712b05a1b11ad3a",
+          "snapshot": "workflows/benchmarks/revision_consistency_20261208/biology_representation_figures.py"
+        }
+      ],
+      "entry_file": "entries/F04.py",
+      "outputs": [
+        "figures/revision_unified_20261208/biology_representation/l1_granular_ball_cross_dataset.pdf"
+      ]
+    },
+    {
+      "id": "FS01a",
+      "title": "HBC spatial domains",
+      "kind": "figure",
+      "scope": "Representative seed-zero maps from ten baseline runs",
+      "paper_refs": [
+        "Figure S1a"
+      ],
+      "evidence": [
+        "HGB-ST Bioinformatics/paper/latex/figures/baseline_10seed_unified_20261208/spatial/seed0_map_manifest.json",
+        "results/revision_unified_20261208/canonical_runs.json",
+        "results/baseline_10seed_unified_20261208/shared/runs.csv",
+        "results/baseline_10seed_unified_20261208/neural/runs.csv",
+        "results/baseline_10seed_unified_20261208/r_methods/r_seed0_fresh/runs.csv"
+      ],
+      "notes": [
+        "HGB-ST uses its canonical seed-zero run; baselines use their respective seed-zero runs.",
+        "The four figures share one entry point; one execution redraws all four."
+      ],
+      "stages": [
+        {
+          "name": "render_seed0",
+          "role": "plot",
+          "script": "benchmarks/baseline_10seed_unified_20261208/render_seed0_maps.py",
+          "args": [],
+          "scope": "Reads 44 HGB-ST and baseline seed-zero predictions across four datasets and renders four spatial figures.",
+          "label": "render seed0",
+          "module": "benchmarks.baseline_10seed_unified_20261208.render_seed0_maps",
+          "script_sha256": "791b1d31fcb14613a5d38b4c4e901f3383f0b18493237f20eaeb248e62e4209a",
+          "snapshot": "workflows/benchmarks/baseline_10seed_unified_20261208/render_seed0_maps.py"
+        }
+      ],
+      "entry_file": "entries/FS01a.py",
+      "outputs": [
+        "figures/baseline_10seed_unified_20261208/spatial/hbc_histology_all_methods.pdf"
+      ]
+    },
+    {
+      "id": "FS01b",
+      "title": "MBA spatial domains",
+      "kind": "figure",
+      "scope": "Representative seed-zero maps from ten baseline runs",
+      "paper_refs": [
+        "Figure S1b"
+      ],
+      "evidence": [
+        "HGB-ST Bioinformatics/paper/latex/figures/baseline_10seed_unified_20261208/spatial/seed0_map_manifest.json",
+        "results/revision_unified_20261208/canonical_runs.json",
+        "results/baseline_10seed_unified_20261208/shared/runs.csv",
+        "results/baseline_10seed_unified_20261208/neural/runs.csv",
+        "results/baseline_10seed_unified_20261208/r_methods/r_seed0_fresh/runs.csv"
+      ],
+      "notes": [
+        "HGB-ST uses its canonical seed-zero run; baselines use their respective seed-zero runs.",
+        "The four figures share one entry point; one execution redraws all four."
+      ],
+      "stages": [
+        {
+          "name": "render_seed0",
+          "role": "plot",
+          "script": "benchmarks/baseline_10seed_unified_20261208/render_seed0_maps.py",
+          "args": [],
+          "scope": "Reads 44 HGB-ST and baseline seed-zero predictions across four datasets and renders four spatial figures.",
+          "label": "render seed0",
+          "module": "benchmarks.baseline_10seed_unified_20261208.render_seed0_maps",
+          "script_sha256": "791b1d31fcb14613a5d38b4c4e901f3383f0b18493237f20eaeb248e62e4209a",
+          "snapshot": "workflows/benchmarks/baseline_10seed_unified_20261208/render_seed0_maps.py"
+        }
+      ],
+      "entry_file": "entries/FS01b.py",
+      "outputs": [
+        "figures/baseline_10seed_unified_20261208/spatial/mouse_brain_anterior_histology_all_methods.pdf"
+      ]
+    },
+    {
+      "id": "FS02a",
+      "title": "MOSTA spatial domains",
+      "kind": "figure",
+      "scope": "Representative seed-zero maps from ten baseline runs",
+      "paper_refs": [
+        "Figure S2a"
+      ],
+      "evidence": [
+        "HGB-ST Bioinformatics/paper/latex/figures/baseline_10seed_unified_20261208/spatial/seed0_map_manifest.json",
+        "results/revision_unified_20261208/canonical_runs.json",
+        "results/baseline_10seed_unified_20261208/shared/runs.csv",
+        "results/baseline_10seed_unified_20261208/neural/runs.csv",
+        "results/baseline_10seed_unified_20261208/r_methods/r_seed0_fresh/runs.csv"
+      ],
+      "notes": [
+        "HGB-ST uses its canonical seed-zero run; baselines use their respective seed-zero runs.",
+        "The four figures share one entry point; one execution redraws all four."
+      ],
+      "stages": [
+        {
+          "name": "render_seed0",
+          "role": "plot",
+          "script": "benchmarks/baseline_10seed_unified_20261208/render_seed0_maps.py",
+          "args": [],
+          "scope": "Reads 44 HGB-ST and baseline seed-zero predictions across four datasets and renders four spatial figures.",
+          "label": "render seed0",
+          "module": "benchmarks.baseline_10seed_unified_20261208.render_seed0_maps",
+          "script_sha256": "791b1d31fcb14613a5d38b4c4e901f3383f0b18493237f20eaeb248e62e4209a",
+          "snapshot": "workflows/benchmarks/baseline_10seed_unified_20261208/render_seed0_maps.py"
+        }
+      ],
+      "entry_file": "entries/FS02a.py",
+      "outputs": [
+        "figures/baseline_10seed_unified_20261208/spatial/mosta_e95_e1s1_spatial_comparison_portrait.pdf"
+      ]
+    },
+    {
+      "id": "FS02b",
+      "title": "STARmap spatial domains",
+      "kind": "figure",
+      "scope": "Representative seed-zero maps from ten baseline runs",
+      "paper_refs": [
+        "Figure S2b"
+      ],
+      "evidence": [
+        "HGB-ST Bioinformatics/paper/latex/figures/baseline_10seed_unified_20261208/spatial/seed0_map_manifest.json",
+        "results/revision_unified_20261208/canonical_runs.json",
+        "results/baseline_10seed_unified_20261208/shared/runs.csv",
+        "results/baseline_10seed_unified_20261208/neural/runs.csv",
+        "results/baseline_10seed_unified_20261208/r_methods/r_seed0_fresh/runs.csv"
+      ],
+      "notes": [
+        "HGB-ST uses its canonical seed-zero run; baselines use their respective seed-zero runs.",
+        "The four figures share one entry point; one execution redraws all four."
+      ],
+      "stages": [
+        {
+          "name": "render_seed0",
+          "role": "plot",
+          "script": "benchmarks/baseline_10seed_unified_20261208/render_seed0_maps.py",
+          "args": [],
+          "scope": "Reads 44 HGB-ST and baseline seed-zero predictions across four datasets and renders four spatial figures.",
+          "label": "render seed0",
+          "module": "benchmarks.baseline_10seed_unified_20261208.render_seed0_maps",
+          "script_sha256": "791b1d31fcb14613a5d38b4c4e901f3383f0b18493237f20eaeb248e62e4209a",
+          "snapshot": "workflows/benchmarks/baseline_10seed_unified_20261208/render_seed0_maps.py"
+        }
+      ],
+      "entry_file": "entries/FS02b.py",
+      "outputs": [
+        "figures/baseline_10seed_unified_20261208/spatial/starmap_visual_cortex_spatial_comparison.pdf"
+      ]
+    },
+    {
+      "id": "FS01c",
+      "title": "HBC spatial marker expression",
+      "kind": "figure",
+      "scope": "Current canonical HBC partition",
+      "paper_refs": [
+        "Figure S1c"
+      ],
+      "evidence": [
+        "HGB-ST Bioinformatics/paper/latex/figures/revision_unified_20261208/biology_representation/manifest.json",
+        "results/simple_hierarchical_fusion_full_benchmark_20260822/seed0/HBC/Human_Breast_Cancer/spot_clusters.csv",
+        "HGB-ST Bioinformatics/paper/latex/figures/revision_unified_20261208/biology_representation/hbc_selected_marker_domains.csv",
+        "benchmarks/marker_extension_20260905/run_marker_extension.py"
+      ],
+      "notes": [
+        "The revision recomputes markers using the same canonical HGB-ST prediction as Figure S1a."
+      ],
+      "stages": [
+        {
+          "name": "hbc_marker",
+          "role": "analysis_plot",
+          "script": "benchmarks/revision_consistency_20261208/biology_representation_figures.py",
+          "args": [
+            "--stages",
+            "hbc"
+          ],
+          "scope": "Recomputes statistics using HBC expression and the canonical partition and outputs Figure S1c.",
+          "label": "hbc marker",
+          "module": "benchmarks.revision_consistency_20261208.biology_representation_figures",
+          "script_sha256": "14ea319c075e05f1076326736a32ff9b5976de8a7137378a6712b05a1b11ad3a",
+          "snapshot": "workflows/benchmarks/revision_consistency_20261208/biology_representation_figures.py"
+        }
+      ],
+      "entry_file": "entries/FS01c.py",
+      "outputs": [
+        "figures/revision_unified_20261208/biology_representation/hbc_spatial_marker_examples.pdf"
+      ]
+    },
+    {
+      "id": "FS03",
+      "title": "mPFC spatial comparison across sections",
+      "kind": "figure",
+      "scope": "Seed-zero spatial domains for all mPFC sections",
+      "paper_refs": [
+        "Figure S3"
+      ],
+      "evidence": [
+        "results/lowplex_extended_visualization_20260824/all_sections_manifest.csv",
+        "results/stransfer_external_20260816/baselines_seed0/combined_section_runs.csv",
+        "results/revision_unified_20261208/canonical_runs.json",
+        "HGB-ST Bioinformatics/paper/latex/figures/revision_unified_20261208/spatial/spatial_manifest.json"
+      ],
+      "notes": [
+        "The revision spatial script verifies and copies the original plot byte for byte."
+      ],
+      "stages": [
+        {
+          "name": "all_sections",
+          "role": "plot",
+          "script": "experiments/lowplex_extended_visualization_20260824/plot_all_sections.py",
+          "args": [],
+          "scope": "Plots all sections for both mPFC and HPR.",
+          "label": "all sections",
+          "module": "experiments.lowplex_extended_visualization_20260824.plot_all_sections",
+          "script_sha256": "b97fa2f2cb6e4ef296601673953ffe4055a8ff0d08685591af9842c2a0e7a8af",
+          "snapshot": "workflows/experiments/lowplex_extended_visualization_20260824/plot_all_sections.py"
+        },
+        {
+          "name": "revision_copy",
+          "role": "verify_copy",
+          "script": "benchmarks/revision_consistency_20261208/spatial_figures.py",
+          "args": [],
+          "scope": "Verifies predictions and scores before copying; also processes other figures.",
+          "label": "revision copy",
+          "module": "benchmarks.revision_consistency_20261208.spatial_figures",
+          "script_sha256": "d7515a082a28e95f12d83adbb450712311673d95bd798bc186144e8121a569e3",
+          "snapshot": "workflows/benchmarks/revision_consistency_20261208/spatial_figures.py"
+        }
+      ],
+      "entry_file": "entries/FS03.py",
+      "outputs": [
+        "figures/revision_unified_20261208/spatial/mpfc_all_sections_spatial_comparison.pdf"
+      ]
+    },
+    {
+      "id": "FS04",
+      "title": "HPR spatial comparison across sections",
+      "kind": "figure",
+      "scope": "Seed-zero spatial domains for all HPR sections",
+      "paper_refs": [
+        "Figure S4"
+      ],
+      "evidence": [
+        "results/lowplex_extended_visualization_20260824/all_sections_manifest.csv",
+        "results/stransfer_external_20260816/baselines_seed0/combined_section_runs.csv",
+        "results/revision_unified_20261208/canonical_runs.json",
+        "HGB-ST Bioinformatics/paper/latex/figures/revision_unified_20261208/spatial/spatial_manifest.json"
+      ],
+      "notes": [
+        "The revision spatial script verifies and copies the original plot byte for byte."
+      ],
+      "stages": [
+        {
+          "name": "all_sections",
+          "role": "plot",
+          "script": "experiments/lowplex_extended_visualization_20260824/plot_all_sections.py",
+          "args": [],
+          "scope": "Plots all sections for both mPFC and HPR.",
+          "label": "all sections",
+          "module": "experiments.lowplex_extended_visualization_20260824.plot_all_sections",
+          "script_sha256": "b97fa2f2cb6e4ef296601673953ffe4055a8ff0d08685591af9842c2a0e7a8af",
+          "snapshot": "workflows/experiments/lowplex_extended_visualization_20260824/plot_all_sections.py"
+        },
+        {
+          "name": "revision_copy",
+          "role": "verify_copy",
+          "script": "benchmarks/revision_consistency_20261208/spatial_figures.py",
+          "args": [],
+          "scope": "Verifies predictions and scores before copying; also processes other figures.",
+          "label": "revision copy",
+          "module": "benchmarks.revision_consistency_20261208.spatial_figures",
+          "script_sha256": "d7515a082a28e95f12d83adbb450712311673d95bd798bc186144e8121a569e3",
+          "snapshot": "workflows/benchmarks/revision_consistency_20261208/spatial_figures.py"
+        }
+      ],
+      "entry_file": "entries/FS04.py",
+      "outputs": [
+        "figures/revision_unified_20261208/spatial/hpr_all_sections_spatial_comparison.pdf"
+      ]
+    },
+    {
+      "id": "FS05",
+      "title": "P/F/Z UMAP across five datasets",
+      "kind": "figure",
+      "scope": "Three external datasets and two DLPFC sections",
+      "paper_refs": [
+        "Figure S5"
+      ],
+      "evidence": [
+        "HGB-ST Bioinformatics/paper/latex/figures/revision_unified_20261208/biology_representation/manifest.json",
+        "results/umap_current_formula3_Z_extended_clean_20260903/manifest.json",
+        "results/umap_current_formula3_Z_extended_clean_20260903/selected_formula3_umap_sections.csv",
+        "HGB-ST Bioinformatics/paper/latex/figures/model_analysis/formula3_representation_umap.pdf",
+        "results/dlpfc_shared_parameter_tuning_20260823/final_shared_config/151508/level_1_ball_representation.npy",
+        "results/dlpfc_shared_parameter_tuning_20260823/final_shared_config/151670/level_1_ball_representation.npy",
+        "results/figure_typography_20260905/legacy_label_edit_verification.json"
+      ],
+      "notes": [
+        "The revision retains the first three rows from the old figure and recomputes six P/F/Z embeddings for sections 151508 and 151670 using the current partitions.",
+        "The original UMAP entry calls it a review figure; the exact transfer from the old output to the old manuscript PDF has not been identified.",
+        "DLPFC sections in the historical figure were selected by a separability score."
+      ],
+      "stages": [
+        {
+          "name": "original_umap",
+          "role": "plot",
+          "script": "benchmarks/plot_current_formula3_Z_umap_20260902.py",
+          "args": [],
+          "scope": "Screens and plots the original five-dataset UMAP review figure.",
+          "label": "original umap",
+          "module": "benchmarks.plot_current_formula3_Z_umap_20260902",
+          "script_sha256": "9c287f1971ac87cafad1febd72ad48b1ab410f01178f5d6de16edc1a83771d2d",
+          "snapshot": "workflows/benchmarks/plot_current_formula3_Z_umap_20260902.py"
+        },
+        {
+          "name": "revision_umap",
+          "role": "plot_composite",
+          "script": "benchmarks/revision_consistency_20261208/biology_representation_figures.py",
+          "args": [
+            "--stages",
+            "umap"
+          ],
+          "scope": "Retains the three original external panels and recomputes and replaces the two DLPFC rows.",
+          "label": "revision umap",
+          "module": "benchmarks.revision_consistency_20261208.biology_representation_figures",
+          "script_sha256": "14ea319c075e05f1076326736a32ff9b5976de8a7137378a6712b05a1b11ad3a",
+          "snapshot": "workflows/benchmarks/revision_consistency_20261208/biology_representation_figures.py"
+        }
+      ],
+      "entry_file": "entries/FS05.py",
+      "outputs": [
+        "figures/revision_unified_20261208/biology_representation/formula3_representation_umap.pdf"
+      ]
+    },
+    {
+      "id": "FS06",
+      "title": "mPFC markers and spatial expression",
+      "kind": "figure",
+      "scope": "Representative mPFC section: heatmap and spatial expression",
+      "paper_refs": [
+        "Figure S6"
+      ],
+      "evidence": [
+        "results/marker_supplement_selection_20260905/selection_manifest.json",
+        "results/supplementary_compact_layout_20260905/figure_reflow_manifest.json",
+        "HGB-ST Bioinformatics/paper/latex/figures/revision_unified_20261208/biology_representation/manifest.json",
+        "benchmarks/marker_extension_20260905/audit_inputs.py",
+        "HGB-ST Bioinformatics/paper/latex/figures/revision_figure_font_black_20261210/manifest.json"
+      ],
+      "notes": [
+        "Descriptive marker analysis based on fixed partitions; the last step of the revision changes only gene-title formatting.",
+        "The current manuscript uses the 2026-12-10 black italic-title figures; the final step changes the color of 16 titles across four figures without recomputation or redrawing."
+      ],
+      "stages": [
+        {
+          "name": "marker_analysis",
+          "role": "analysis",
+          "script": "benchmarks/marker_extension_20260905/run_marker_extension.py",
+          "args": [
+            "--families",
+            "mPFC"
+          ],
+          "scope": "Computes markers for all available sections in the specified dataset family, not just one panel.",
+          "label": "marker analysis",
+          "module": "benchmarks.marker_extension_20260905.run_marker_extension",
+          "script_sha256": "c51b973538d511f2edc9c897f1446f1b62eb7a5357b449779f9be508c5262a8e",
+          "snapshot": "workflows/benchmarks/marker_extension_20260905/run_marker_extension.py"
+        },
+        {
+          "name": "selection_plot",
+          "role": "plot",
+          "script": "benchmarks/marker_extension_20260905/prepare_supplement_selection.py",
+          "args": [],
+          "scope": "Selects and plots all four supplementary marker figures.",
+          "label": "selection plot",
+          "module": "benchmarks.marker_extension_20260905.prepare_supplement_selection",
+          "script_sha256": "62ebae47736b549ffe814cabb0e960979df45b582ff2990f60bdf823a98181dc",
+          "snapshot": "workflows/benchmarks/marker_extension_20260905/prepare_supplement_selection.py"
+        },
+        {
+          "name": "reflow",
+          "role": "layout",
+          "script": "benchmarks/reflow_supplementary_figures_20260905.py",
+          "args": [],
+          "scope": "Reflows all four marker figures and the MOSTA spatial figure.",
+          "label": "reflow",
+          "module": "benchmarks.reflow_supplementary_figures_20260905",
+          "script_sha256": "e6504d0e15f361733b22ed56b130fef3b9036b571fbe7758637d9daec4009842",
+          "snapshot": "workflows/benchmarks/reflow_supplementary_figures_20260905.py"
+        },
+        {
+          "name": "reuse",
+          "role": "verify_copy",
+          "script": "benchmarks/revision_consistency_20261208/biology_representation_figures.py",
+          "args": [
+            "--stages",
+            "reuse"
+          ],
+          "scope": "Verifies and copies all four marker figures and the DLPFC marker figure.",
+          "label": "reuse",
+          "module": "benchmarks.revision_consistency_20261208.biology_representation_figures",
+          "script_sha256": "14ea319c075e05f1076326736a32ff9b5976de8a7137378a6712b05a1b11ad3a",
+          "snapshot": "workflows/benchmarks/revision_consistency_20261208/biology_representation_figures.py"
+        },
+        {
+          "name": "gene_format",
+          "role": "format",
+          "script": "benchmarks/revision_consistency_20261208/format_gene_labels_comment_2_3.py",
+          "args": [
+            "--only",
+            "mpfc"
+          ],
+          "scope": "Changes gene-title font and color in the specified figure.",
+          "label": "gene format",
+          "module": "benchmarks.revision_consistency_20261208.format_gene_labels_comment_2_3",
+          "script_sha256": "efe12ce43ffcf16a1aef49744d63c6683431693ef2198721783ce722340afd24",
+          "snapshot": "workflows/benchmarks/revision_consistency_20261208/format_gene_labels_comment_2_3.py"
+        },
+        {
+          "name": "gene_titles_black",
+          "role": "format",
+          "script": "benchmarks/revision_consistency_20261208/blacken_figure_gene_titles_20261210.py",
+          "args": [],
+          "scope": "Changes 16 titles from blue to black across all four supplementary marker figures; does not rerun experiments or redraw plots.",
+          "label": "gene titles black",
+          "module": "benchmarks.revision_consistency_20261208.blacken_figure_gene_titles_20261210",
+          "script_sha256": "dbb6800c6b740824672487db5c7701c2c344465901b96b1eb9a8d1e2f0007f94",
+          "snapshot": "workflows/benchmarks/revision_consistency_20261208/blacken_figure_gene_titles_20261210.py"
+        }
+      ],
+      "entry_file": "entries/FS06.py",
+      "outputs": [
+        "figures/revision_figure_font_black_20261210/mpfc_supplementary_marker_svg.pdf"
+      ]
+    },
+    {
+      "id": "FS07",
+      "title": "HPR markers and spatial expression",
+      "kind": "figure",
+      "scope": "Representative HPR section: heatmap and spatial expression",
+      "paper_refs": [
+        "Figure S7"
+      ],
+      "evidence": [
+        "results/marker_supplement_selection_20260905/selection_manifest.json",
+        "results/supplementary_compact_layout_20260905/figure_reflow_manifest.json",
+        "HGB-ST Bioinformatics/paper/latex/figures/revision_unified_20261208/biology_representation/manifest.json",
+        "benchmarks/marker_extension_20260905/audit_inputs.py",
+        "HGB-ST Bioinformatics/paper/latex/figures/revision_figure_font_black_20261210/manifest.json"
+      ],
+      "notes": [
+        "Descriptive marker analysis based on fixed partitions; the last step of the revision changes only gene-title formatting.",
+        "The current manuscript uses the 2026-12-10 black italic-title figures; the final step changes the color of 16 titles across four figures without recomputation or redrawing."
+      ],
+      "stages": [
+        {
+          "name": "marker_analysis",
+          "role": "analysis",
+          "script": "benchmarks/marker_extension_20260905/run_marker_extension.py",
+          "args": [
+            "--families",
+            "HPR"
+          ],
+          "scope": "Computes markers for all available sections in the specified dataset family, not just one panel.",
+          "label": "marker analysis",
+          "module": "benchmarks.marker_extension_20260905.run_marker_extension",
+          "script_sha256": "c51b973538d511f2edc9c897f1446f1b62eb7a5357b449779f9be508c5262a8e",
+          "snapshot": "workflows/benchmarks/marker_extension_20260905/run_marker_extension.py"
+        },
+        {
+          "name": "selection_plot",
+          "role": "plot",
+          "script": "benchmarks/marker_extension_20260905/prepare_supplement_selection.py",
+          "args": [],
+          "scope": "Selects and plots all four supplementary marker figures.",
+          "label": "selection plot",
+          "module": "benchmarks.marker_extension_20260905.prepare_supplement_selection",
+          "script_sha256": "62ebae47736b549ffe814cabb0e960979df45b582ff2990f60bdf823a98181dc",
+          "snapshot": "workflows/benchmarks/marker_extension_20260905/prepare_supplement_selection.py"
+        },
+        {
+          "name": "reflow",
+          "role": "layout",
+          "script": "benchmarks/reflow_supplementary_figures_20260905.py",
+          "args": [],
+          "scope": "Reflows all four marker figures and the MOSTA spatial figure.",
+          "label": "reflow",
+          "module": "benchmarks.reflow_supplementary_figures_20260905",
+          "script_sha256": "e6504d0e15f361733b22ed56b130fef3b9036b571fbe7758637d9daec4009842",
+          "snapshot": "workflows/benchmarks/reflow_supplementary_figures_20260905.py"
+        },
+        {
+          "name": "reuse",
+          "role": "verify_copy",
+          "script": "benchmarks/revision_consistency_20261208/biology_representation_figures.py",
+          "args": [
+            "--stages",
+            "reuse"
+          ],
+          "scope": "Verifies and copies all four marker figures and the DLPFC marker figure.",
+          "label": "reuse",
+          "module": "benchmarks.revision_consistency_20261208.biology_representation_figures",
+          "script_sha256": "14ea319c075e05f1076326736a32ff9b5976de8a7137378a6712b05a1b11ad3a",
+          "snapshot": "workflows/benchmarks/revision_consistency_20261208/biology_representation_figures.py"
+        },
+        {
+          "name": "gene_format",
+          "role": "format",
+          "script": "benchmarks/revision_consistency_20261208/format_gene_labels_comment_2_3.py",
+          "args": [
+            "--only",
+            "hpr"
+          ],
+          "scope": "Changes gene-title font and color in the specified figure.",
+          "label": "gene format",
+          "module": "benchmarks.revision_consistency_20261208.format_gene_labels_comment_2_3",
+          "script_sha256": "efe12ce43ffcf16a1aef49744d63c6683431693ef2198721783ce722340afd24",
+          "snapshot": "workflows/benchmarks/revision_consistency_20261208/format_gene_labels_comment_2_3.py"
+        },
+        {
+          "name": "gene_titles_black",
+          "role": "format",
+          "script": "benchmarks/revision_consistency_20261208/blacken_figure_gene_titles_20261210.py",
+          "args": [],
+          "scope": "Changes 16 titles from blue to black across all four supplementary marker figures; does not rerun experiments or redraw plots.",
+          "label": "gene titles black",
+          "module": "benchmarks.revision_consistency_20261208.blacken_figure_gene_titles_20261210",
+          "script_sha256": "dbb6800c6b740824672487db5c7701c2c344465901b96b1eb9a8d1e2f0007f94",
+          "snapshot": "workflows/benchmarks/revision_consistency_20261208/blacken_figure_gene_titles_20261210.py"
+        }
+      ],
+      "entry_file": "entries/FS07.py",
+      "outputs": [
+        "figures/revision_figure_font_black_20261210/hpr_supplementary_marker_svg.pdf"
+      ]
+    },
+    {
+      "id": "FS08",
+      "title": "MOSTA markers and spatial expression",
+      "kind": "figure",
+      "scope": "Representative MOSTA section: heatmap and spatial expression",
+      "paper_refs": [
+        "Figure S8"
+      ],
+      "evidence": [
+        "results/marker_supplement_selection_20260905/selection_manifest.json",
+        "results/supplementary_compact_layout_20260905/figure_reflow_manifest.json",
+        "HGB-ST Bioinformatics/paper/latex/figures/revision_unified_20261208/biology_representation/manifest.json",
+        "benchmarks/marker_extension_20260905/audit_inputs.py",
+        "HGB-ST Bioinformatics/paper/latex/figures/revision_figure_font_black_20261210/manifest.json"
+      ],
+      "notes": [
+        "Descriptive marker analysis based on fixed partitions; the last step of the revision changes only gene-title formatting.",
+        "The current manuscript uses the 2026-12-10 black italic-title figures; the final step changes the color of 16 titles across four figures without recomputation or redrawing."
+      ],
+      "stages": [
+        {
+          "name": "marker_analysis",
+          "role": "analysis",
+          "script": "benchmarks/marker_extension_20260905/run_marker_extension.py",
+          "args": [
+            "--families",
+            "MOSTA"
+          ],
+          "scope": "Computes markers for all available sections in the specified dataset family, not just one panel.",
+          "label": "marker analysis",
+          "module": "benchmarks.marker_extension_20260905.run_marker_extension",
+          "script_sha256": "c51b973538d511f2edc9c897f1446f1b62eb7a5357b449779f9be508c5262a8e",
+          "snapshot": "workflows/benchmarks/marker_extension_20260905/run_marker_extension.py"
+        },
+        {
+          "name": "selection_plot",
+          "role": "plot",
+          "script": "benchmarks/marker_extension_20260905/prepare_supplement_selection.py",
+          "args": [],
+          "scope": "Selects and plots all four supplementary marker figures.",
+          "label": "selection plot",
+          "module": "benchmarks.marker_extension_20260905.prepare_supplement_selection",
+          "script_sha256": "62ebae47736b549ffe814cabb0e960979df45b582ff2990f60bdf823a98181dc",
+          "snapshot": "workflows/benchmarks/marker_extension_20260905/prepare_supplement_selection.py"
+        },
+        {
+          "name": "reflow",
+          "role": "layout",
+          "script": "benchmarks/reflow_supplementary_figures_20260905.py",
+          "args": [],
+          "scope": "Reflows all four marker figures and the MOSTA spatial figure.",
+          "label": "reflow",
+          "module": "benchmarks.reflow_supplementary_figures_20260905",
+          "script_sha256": "e6504d0e15f361733b22ed56b130fef3b9036b571fbe7758637d9daec4009842",
+          "snapshot": "workflows/benchmarks/reflow_supplementary_figures_20260905.py"
+        },
+        {
+          "name": "reuse",
+          "role": "verify_copy",
+          "script": "benchmarks/revision_consistency_20261208/biology_representation_figures.py",
+          "args": [
+            "--stages",
+            "reuse"
+          ],
+          "scope": "Verifies and copies all four marker figures and the DLPFC marker figure.",
+          "label": "reuse",
+          "module": "benchmarks.revision_consistency_20261208.biology_representation_figures",
+          "script_sha256": "14ea319c075e05f1076326736a32ff9b5976de8a7137378a6712b05a1b11ad3a",
+          "snapshot": "workflows/benchmarks/revision_consistency_20261208/biology_representation_figures.py"
+        },
+        {
+          "name": "gene_format",
+          "role": "format",
+          "script": "benchmarks/revision_consistency_20261208/format_gene_labels_comment_2_3.py",
+          "args": [
+            "--only",
+            "mosta"
+          ],
+          "scope": "Changes gene-title font and color in the specified figure.",
+          "label": "gene format",
+          "module": "benchmarks.revision_consistency_20261208.format_gene_labels_comment_2_3",
+          "script_sha256": "efe12ce43ffcf16a1aef49744d63c6683431693ef2198721783ce722340afd24",
+          "snapshot": "workflows/benchmarks/revision_consistency_20261208/format_gene_labels_comment_2_3.py"
+        },
+        {
+          "name": "gene_titles_black",
+          "role": "format",
+          "script": "benchmarks/revision_consistency_20261208/blacken_figure_gene_titles_20261210.py",
+          "args": [],
+          "scope": "Changes 16 titles from blue to black across all four supplementary marker figures; does not rerun experiments or redraw plots.",
+          "label": "gene titles black",
+          "module": "benchmarks.revision_consistency_20261208.blacken_figure_gene_titles_20261210",
+          "script_sha256": "dbb6800c6b740824672487db5c7701c2c344465901b96b1eb9a8d1e2f0007f94",
+          "snapshot": "workflows/benchmarks/revision_consistency_20261208/blacken_figure_gene_titles_20261210.py"
+        }
+      ],
+      "entry_file": "entries/FS08.py",
+      "outputs": [
+        "figures/revision_figure_font_black_20261210/mosta_supplementary_marker_svg.pdf"
+      ]
+    },
+    {
+      "id": "FS09",
+      "title": "MBA markers and spatial expression",
+      "kind": "figure",
+      "scope": "Representative MBA section: heatmap and spatial expression",
+      "paper_refs": [
+        "Figure S9"
+      ],
+      "evidence": [
+        "results/marker_supplement_selection_20260905/selection_manifest.json",
+        "results/supplementary_compact_layout_20260905/figure_reflow_manifest.json",
+        "HGB-ST Bioinformatics/paper/latex/figures/revision_unified_20261208/biology_representation/manifest.json",
+        "benchmarks/marker_extension_20260905/audit_inputs.py",
+        "HGB-ST Bioinformatics/paper/latex/figures/revision_figure_font_black_20261210/manifest.json"
+      ],
+      "notes": [
+        "Descriptive marker analysis based on fixed partitions; the last step of the revision changes only gene-title formatting.",
+        "The current manuscript uses the 2026-12-10 black italic-title figures; the final step changes the color of 16 titles across four figures without recomputation or redrawing."
+      ],
+      "stages": [
+        {
+          "name": "marker_analysis",
+          "role": "analysis",
+          "script": "benchmarks/marker_extension_20260905/run_marker_extension.py",
+          "args": [
+            "--families",
+            "MBA"
+          ],
+          "scope": "Computes markers for all available sections in the specified dataset family, not just one panel.",
+          "label": "marker analysis",
+          "module": "benchmarks.marker_extension_20260905.run_marker_extension",
+          "script_sha256": "c51b973538d511f2edc9c897f1446f1b62eb7a5357b449779f9be508c5262a8e",
+          "snapshot": "workflows/benchmarks/marker_extension_20260905/run_marker_extension.py"
+        },
+        {
+          "name": "selection_plot",
+          "role": "plot",
+          "script": "benchmarks/marker_extension_20260905/prepare_supplement_selection.py",
+          "args": [],
+          "scope": "Selects and plots all four supplementary marker figures.",
+          "label": "selection plot",
+          "module": "benchmarks.marker_extension_20260905.prepare_supplement_selection",
+          "script_sha256": "62ebae47736b549ffe814cabb0e960979df45b582ff2990f60bdf823a98181dc",
+          "snapshot": "workflows/benchmarks/marker_extension_20260905/prepare_supplement_selection.py"
+        },
+        {
+          "name": "reflow",
+          "role": "layout",
+          "script": "benchmarks/reflow_supplementary_figures_20260905.py",
+          "args": [],
+          "scope": "Reflows all four marker figures and the MOSTA spatial figure.",
+          "label": "reflow",
+          "module": "benchmarks.reflow_supplementary_figures_20260905",
+          "script_sha256": "e6504d0e15f361733b22ed56b130fef3b9036b571fbe7758637d9daec4009842",
+          "snapshot": "workflows/benchmarks/reflow_supplementary_figures_20260905.py"
+        },
+        {
+          "name": "reuse",
+          "role": "verify_copy",
+          "script": "benchmarks/revision_consistency_20261208/biology_representation_figures.py",
+          "args": [
+            "--stages",
+            "reuse"
+          ],
+          "scope": "Verifies and copies all four marker figures and the DLPFC marker figure.",
+          "label": "reuse",
+          "module": "benchmarks.revision_consistency_20261208.biology_representation_figures",
+          "script_sha256": "14ea319c075e05f1076326736a32ff9b5976de8a7137378a6712b05a1b11ad3a",
+          "snapshot": "workflows/benchmarks/revision_consistency_20261208/biology_representation_figures.py"
+        },
+        {
+          "name": "gene_format",
+          "role": "format",
+          "script": "benchmarks/revision_consistency_20261208/format_gene_labels_comment_2_3.py",
+          "args": [
+            "--only",
+            "mba"
+          ],
+          "scope": "Changes gene-title font and color in the specified figure.",
+          "label": "gene format",
+          "module": "benchmarks.revision_consistency_20261208.format_gene_labels_comment_2_3",
+          "script_sha256": "efe12ce43ffcf16a1aef49744d63c6683431693ef2198721783ce722340afd24",
+          "snapshot": "workflows/benchmarks/revision_consistency_20261208/format_gene_labels_comment_2_3.py"
+        },
+        {
+          "name": "gene_titles_black",
+          "role": "format",
+          "script": "benchmarks/revision_consistency_20261208/blacken_figure_gene_titles_20261210.py",
+          "args": [],
+          "scope": "Changes 16 titles from blue to black across all four supplementary marker figures; does not rerun experiments or redraw plots.",
+          "label": "gene titles black",
+          "module": "benchmarks.revision_consistency_20261208.blacken_figure_gene_titles_20261210",
+          "script_sha256": "dbb6800c6b740824672487db5c7701c2c344465901b96b1eb9a8d1e2f0007f94",
+          "snapshot": "workflows/benchmarks/revision_consistency_20261208/blacken_figure_gene_titles_20261210.py"
+        }
+      ],
+      "entry_file": "entries/FS09.py",
+      "outputs": [
+        "figures/revision_figure_font_black_20261210/mba_supplementary_marker_svg.pdf"
+      ]
+    }
+  ],
+  "manuscript_tex": "HGB-ST Bioinformatics/paper/latex/main_revised.tex",
+  "manuscript_tex_sha256": "688651a5924d7e47db4afa1403f59fad59a9ac88321e02660f9d807d27612425",
+  "upstream_catalog": "paper_experiment_scripts/catalog.json",
+  "upstream_catalog_sha256": "9904e03c05d56b6316b882501d7948da458dec376b4af8391b581e3f2268cc3c",
+  "archive_stage_note": "Entry scripts are under entries/; workflow snapshots retain their original project-relative paths under workflows/. Recorded stages may write outputs when executed."
+}

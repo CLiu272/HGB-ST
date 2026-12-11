@@ -1,0 +1,61 @@
+{
+  "purpose": "L1-only label-coloured review figure without metric annotations",
+  "removed_text": [
+    "number of balls",
+    "median label purity",
+    "other metric annotations"
+  ],
+  "retained": [
+    "dataset names",
+    "L1 title",
+    "reference-label legends"
+  ],
+  "overview": "C:\\Users\\pavel\\Desktop\\当前研究\\HGB-ST\\results\\L1_granular_ball_visualization_by_label_no_metrics_20260902\\selected_sections_L1_granular_balls_by_label_no_metrics.png",
+  "review_overview": "C:\\Users\\pavel\\Desktop\\当前研究\\HGB-ST\\results\\L1_granular_ball_visualization_by_label_no_metrics_20260902\\review\\selected_sections_L1_granular_balls_by_label_no_metrics_review.png",
+  "horizontal_overview": "C:\\Users\\pavel\\Desktop\\当前研究\\HGB-ST\\results\\L1_granular_ball_visualization_by_label_no_metrics_20260902\\selected_sections_L1_granular_balls_by_label_horizontal.png",
+  "review_horizontal_overview": "C:\\Users\\pavel\\Desktop\\当前研究\\HGB-ST\\results\\L1_granular_ball_visualization_by_label_no_metrics_20260902\\review\\selected_sections_L1_granular_balls_by_label_horizontal_review.png",
+  "horizontal_datasets": [
+    "DLPFC 151673",
+    "Human Breast Cancer",
+    "Mouse Brain Anterior",
+    "HPR MERFISH Bregma -0.04 mm"
+  ],
+  "horizontal_excluded": [
+    "mPFC STARmap BZ5"
+  ],
+  "publication_maps_only_png": "C:\\Users\\pavel\\Desktop\\当前研究\\HGB-ST\\results\\L1_granular_ball_visualization_by_label_no_metrics_20260902\\selected_sections_L1_granular_balls_horizontal_no_reference_labels.png",
+  "publication_maps_only_pdf": "C:\\Users\\pavel\\Desktop\\当前研究\\HGB-ST\\results\\L1_granular_ball_visualization_by_label_no_metrics_20260902\\selected_sections_L1_granular_balls_horizontal_no_reference_labels.pdf",
+  "review_publication_maps_only": "C:\\Users\\pavel\\Desktop\\当前研究\\HGB-ST\\results\\L1_granular_ball_visualization_by_label_no_metrics_20260902\\review\\selected_sections_L1_granular_balls_horizontal_no_reference_labels_review.png",
+  "publication_removed": [
+    "Reference labels heading",
+    "all label keys",
+    "all metric annotations"
+  ],
+  "individual": [
+    {
+      "dataset": "DLPFC 151673",
+      "high_resolution": "C:\\Users\\pavel\\Desktop\\当前研究\\HGB-ST\\results\\L1_granular_ball_visualization_by_label_no_metrics_20260902\\individual\\DLPFC_151673_L1_by_label_no_metrics.png",
+      "review": "C:\\Users\\pavel\\Desktop\\当前研究\\HGB-ST\\results\\L1_granular_ball_visualization_by_label_no_metrics_20260902\\review\\DLPFC_151673_L1_by_label_no_metrics_review.png"
+    },
+    {
+      "dataset": "Human Breast Cancer",
+      "high_resolution": "C:\\Users\\pavel\\Desktop\\当前研究\\HGB-ST\\results\\L1_granular_ball_visualization_by_label_no_metrics_20260902\\individual\\Human_Breast_Cancer_L1_by_label_no_metrics.png",
+      "review": "C:\\Users\\pavel\\Desktop\\当前研究\\HGB-ST\\results\\L1_granular_ball_visualization_by_label_no_metrics_20260902\\review\\Human_Breast_Cancer_L1_by_label_no_metrics_review.png"
+    },
+    {
+      "dataset": "Mouse Brain Anterior",
+      "high_resolution": "C:\\Users\\pavel\\Desktop\\当前研究\\HGB-ST\\results\\L1_granular_ball_visualization_by_label_no_metrics_20260902\\individual\\Mouse_Brain_Anterior_L1_by_label_no_metrics.png",
+      "review": "C:\\Users\\pavel\\Desktop\\当前研究\\HGB-ST\\results\\L1_granular_ball_visualization_by_label_no_metrics_20260902\\review\\Mouse_Brain_Anterior_L1_by_label_no_metrics_review.png"
+    },
+    {
+      "dataset": "mPFC STARmap BZ5",
+      "high_resolution": "C:\\Users\\pavel\\Desktop\\当前研究\\HGB-ST\\results\\L1_granular_ball_visualization_by_label_no_metrics_20260902\\individual\\BZ5_L1_by_label_no_metrics.png",
+      "review": "C:\\Users\\pavel\\Desktop\\当前研究\\HGB-ST\\results\\L1_granular_ball_visualization_by_label_no_metrics_20260902\\review\\BZ5_L1_by_label_no_metrics_review.png"
+    },
+    {
+      "dataset": "HPR MERFISH Bregma -0.04 mm",
+      "high_resolution": "C:\\Users\\pavel\\Desktop\\当前研究\\HGB-ST\\results\\L1_granular_ball_visualization_by_label_no_metrics_20260902\\individual\\MERFISH_0.04_L1_by_label_no_metrics.png",
+      "review": "C:\\Users\\pavel\\Desktop\\当前研究\\HGB-ST\\results\\L1_granular_ball_visualization_by_label_no_metrics_20260902\\review\\MERFISH_0.04_L1_by_label_no_metrics_review.png"
+    }
+  ]
+}

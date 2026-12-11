@@ -1,0 +1,52 @@
+{
+  "method": "BayesSpace",
+  "dataset": "MOSTA_E9.5_E1S1",
+  "seed": 1,
+  "input_dir": "results/bayesspace_nonvisium_20261204/inputs/MOSTA_E9.5_E1S1",
+  "input_files": {
+    "metadata.csv": {
+      "path": "results/bayesspace_nonvisium_20261204/inputs/MOSTA_E9.5_E1S1/metadata.csv",
+      "sha256": "2868ef97f0efa3b93692c6a31a45886d36a0f1d6dc4c73ab64d92e88d392d3ca"
+    },
+    "pca50.csv.gz": {
+      "path": "results/bayesspace_nonvisium_20261204/inputs/MOSTA_E9.5_E1S1/pca50.csv.gz",
+      "sha256": "402cfbbbf79c5d4dc213a5fa2470b6e29186c6302ca99dc23aeec2bcb3af7cbc"
+    },
+    "neighbors_zero_based.csv": {
+      "path": "results/bayesspace_nonvisium_20261204/inputs/MOSTA_E9.5_E1S1/neighbors_zero_based.csv",
+      "sha256": "1132cb6f0171761a05dc329a2b06552a14804990a6e80d39939e8f5eb9193c9c"
+    },
+    "protocol.json": {
+      "path": "results/bayesspace_nonvisium_20261204/inputs/MOSTA_E9.5_E1S1/protocol.json",
+      "sha256": "ea3cfca69558fccd6252e03d1ccc5b4a1688a2708c2de2e75e951b240e4bf7ee"
+    }
+  },
+  "profile": {
+    "dimensions": 15,
+    "model": "t",
+    "precision": "equal",
+    "nrep": 2000,
+    "burn_in": 400,
+    "thin": 100,
+    "initialization": "mclust EEE",
+    "mode": "native_ST",
+    "platform_selector": "ST",
+    "gamma": 2,
+    "save_chain": true,
+    "graph": "Native ST four-neighbor square lattice on the actual integer coordinates; no rebinning."
+  },
+  "output_dir": "results/baseline_10seed_unified_20261208/r_methods/MOSTA_E9.5_E1S1/BayesSpace/seed1",
+  "shared_preprocessing": "Frozen original external-benchmark PCA/expression; not recomputed per seed or selected by labels",
+  "seed_position": "immediately before sampler",
+  "original_profile_script": {
+    "path": "benchmarks/bayesspace_nonvisium_20261204/run.R",
+    "sha256": "553801a9db7a1e928f191cb1ad65763c46e6faa73aafa73f1ed12b342145a646"
+  },
+  "runner": {
+    "path": "benchmarks/baseline_10seed_unified_20261208/r_run.R",
+    "sha256": "9d2a1ec5d2b5ddf0cf0f38f2043a7bb772753323791c2694877c78b1317ddc6d"
+  },
+  "legacy_seed0": null,
+  "threads_per_process": 1,
+  "requested_repetitions": 10
+}

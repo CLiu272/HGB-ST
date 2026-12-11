@@ -1,0 +1,17 @@
+{
+  "method": "Leiden",
+  "dataset": "Human_Breast_Cancer",
+  "platform": "Visium",
+  "seed": 0,
+  "n_spots": 3798,
+  "target_k": 20,
+  "predicted_k": 20,
+  "ARI": 0.31258943274755946,
+  "NMI": 0.5372554338343606,
+  "AMI": 0.5289387340629425,
+  "spatial_coherence": 0.6172985781990521,
+  "runtime_seconds": 5.636849900001835,
+  "input": "frozen_preprocessing_PCA50_expression_15NN",
+  "resolution": 2.6254816448209723,
+  "resolution_selection": "target_K_only"
+}

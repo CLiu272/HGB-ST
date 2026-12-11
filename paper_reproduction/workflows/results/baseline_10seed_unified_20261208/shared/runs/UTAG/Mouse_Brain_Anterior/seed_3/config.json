@@ -1,0 +1,45 @@
+{
+  "profile": {
+    "dataset": "Mouse_Brain_Anterior_K52",
+    "source_dataset": "Mouse_Brain_Anterior",
+    "method": "UTAG",
+    "implementation": "UTAG-compatible (same manuscript implementation)",
+    "parameters": {
+      "expression_graph_neighbors": 15,
+      "leiden_iterations": 2,
+      "max_dist": 151.72026891618668,
+      "resolution": 4.87698,
+      "pca_dims": 50,
+      "pca_solver": "randomized",
+      "radius_include_self": true
+    },
+    "original_parameter_record": "results/mouse_brain_anterior_52_20260812/predictions/UTAG/Mouse_Brain_Anterior.json",
+    "original_parameter_record_sha256": "ca3449a9c488f3c68ed54f31afb5da9a4848e867a704e77e25f146bd82c12d2c",
+    "original_seed0_prediction": "results/mouse_brain_anterior_52_20260812/predictions/UTAG/Mouse_Brain_Anterior.csv",
+    "original_seed0_prediction_sha256": "e993f25f37addf740762d32b0bf502b5349ff207d6f85347144c796f4fdae145",
+    "input_cache": "results/baseline_10seed_unified_20261208/shared/inputs/Mouse_Brain_Anterior/frozen_input.npz",
+    "input_cache_sha256": "3e0ee2917eaac4aa01b15413ca4a58d7a85a31a55d0cf095df00fac5cd91752e",
+    "shared_preprocessing_seed": 0,
+    "algorithm_seeds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "resolution_protocol": "Original seed-0-selected resolution frozen; no target-K resolution search for the new seeds.",
+    "target_K_protocol": "Known K is an input; actual predicted K is recorded without forced merging/splitting.",
+    "seed_usage": "Leiden and method-specific PCA/context generation use the algorithm seed; BANKSY native mclust uses that same seed.",
+    "python": "3.9.13 (main, Aug 25 2022, 23:51:50) [MSC v.1916 64 bit (AMD64)]",
+    "numpy": "1.24.4",
+    "scipy": "1.13.1",
+    "sklearn": "1.5.2",
+    "igraph": "1.0.0"
+  },
+  "algorithm_seed": 3
+}

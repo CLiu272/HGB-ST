@@ -1,0 +1,58 @@
+{
+  "method": "STAGATE",
+  "dataset": "Human_Breast_Cancer",
+  "training_seed": 1,
+  "decoder_seed": 1,
+  "fixed_profile": {
+    "backend": "official STAGATE_pyG full training then native R mclust EEE",
+    "device": "cuda:0",
+    "hidden_dimensions": [
+      512,
+      30
+    ],
+    "epochs": 1000,
+    "learning_rate": 0.001,
+    "weight_decay": 0.0001,
+    "gradient_clip": 5.0,
+    "radius": "exact original runner computation, 1.5*median(NearestNeighbors(n_neighbors=2).kneighbors()[0][:,1])",
+    "decoder": "native R mclust EEE; seed matches training seed",
+    "recording_only_changes": "loss snapshots plus initialization/final checkpoints; no optimizer/model changes",
+    "decoder_failure_policy": {
+      "first_attempt": "native default Mclust EEE",
+      "if_invalid": "retry identical seed, G and EEE with initialization=list(subset=seq_len(nrow(x)))",
+      "validity": "full finite classification and finite selected BIC",
+      "acceptance": "first valid fit; no ARI/NMI comparison; no seed search; no row/feature filtering; no forced occupied-K repair",
+      "default_hcModelName": "VVV",
+      "default_hcUse": "SVD",
+      "default_subset": 2000,
+      "warnings": "retained by attempt; initial failures preserved",
+      "runtime_note": "For retries of already recorded failed jobs, runtime excludes the unrecorded original failed-default duration."
+    }
+  },
+  "input_profile": {
+    "dataset": "Human_Breast_Cancer",
+    "source_pca": "results/external_official_benchmark_20260811/r_inputs/Human_Breast_Cancer/pca50.csv.gz",
+    "source_metadata": "results/external_official_benchmark_20260811/r_inputs/Human_Breast_Cancer/metadata.csv",
+    "platform": "Visium",
+    "graphst_datatype": "10X",
+    "target_k": 20,
+    "preprocessing": "archived shared PCA50; normalization auto; max_input_genes=3000; diffusion_steps=0; preprocessing seed=0; identical matrix for all training seeds",
+    "input_npz": "results/baseline_10seed_unified_20261208/neural/inputs/Human_Breast_Cancer.npz",
+    "pca_shape": [
+      3798,
+      50
+    ],
+    "pca_float32_sha256": "9706f039f27a44ca16780d6aaefa3b6313e9091aa6858bec87a0694a8901fd89",
+    "spatial_float32_sha256": "0b34d60596901738dd6b42ab3061e4970f732163bee1a03e4a330607e1a3c24d",
+    "source_sha256": {
+      "source_pca": "4d1840fc717574d062fc1686951f23fc082d3bcea51ea04f8cac38217c370314",
+      "source_metadata": "be2665b872bb7595cafad0dcdce2bf0da88ae48bf51e7309753601523daa9edd"
+    },
+    "input_npz_sha256": "4abe4efd29d4386e11c6f4ad8e688ffe150c48cb5ede4dadcd7d30c70ca5e73a"
+  },
+  "cpu_threads": 1,
+  "python": "3.11.15 | packaged by Anaconda, Inc. | (main, Jun 11 2026, 15:12:53) [MSC v.1942 64 bit (AMD64)]",
+  "torch": "2.6.0+cu124",
+  "cuda": "12.4",
+  "device": "NVIDIA GeForce RTX 4060 Laptop GPU"
+}

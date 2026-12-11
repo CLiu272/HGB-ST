@@ -1,0 +1,48 @@
+datasets:
+  - name: BZ5
+    path: data/stransfer_external/mPFC/20180417_BZ5_control.h5ad
+    label_key: region
+    platform: Other_SRT
+    graphst_datatype: Stereo
+
+  - name: BZ9
+    path: data/stransfer_external/mPFC/20180419_BZ9_control.h5ad
+    label_key: region
+    platform: Other_SRT
+    graphst_datatype: Stereo
+
+  - name: BZ14
+    path: data/stransfer_external/mPFC/20180424_BZ14_control.h5ad
+    label_key: region
+    platform: Other_SRT
+    graphst_datatype: Stereo
+
+  - name: MERFISH_0.04
+    path: data/stransfer_external/HPR/MERFISH_0.04.h5ad
+    label_key: domain
+    platform: Other_SRT
+    graphst_datatype: Stereo
+
+  - name: MERFISH_0.09
+    path: data/stransfer_external/HPR/MERFISH_0.09.h5ad
+    label_key: domain
+    platform: Other_SRT
+    graphst_datatype: Stereo
+
+  - name: MERFISH_0.14
+    path: data/stransfer_external/HPR/MERFISH_0.14.h5ad
+    label_key: domain
+    platform: Other_SRT
+    graphst_datatype: Stereo
+
+  - name: MERFISH_0.19
+    path: data/stransfer_external/HPR/MERFISH_0.19.h5ad
+    label_key: domain
+    platform: Other_SRT
+    graphst_datatype: Stereo
+
+  - name: MERFISH_0.24
+    path: data/stransfer_external/HPR/MERFISH_0.24.h5ad
+    label_key: domain
+    platform: Other_SRT
+    graphst_datatype: Stereo

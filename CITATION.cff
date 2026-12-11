@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use HGB-ST, please cite this software and the associated manuscript when its bibliographic record is available."
 type: software
 title: "HGB-ST: Hierarchical Granular-Ball Inference for Spatial Domain Identification"
-version: 0.2.0
+version: 0.2.1
 license: MIT
 authors:
   - family-names: Liu
@@ -26,3 +26,4 @@ authors:
   - family-names: Wong
     given-names: Hau-San
     orcid: https://orcid.org/0000-0002-1530-7529
+repository-code: https://github.com/CLiu272/HGB-ST

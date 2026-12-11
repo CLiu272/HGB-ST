@@ -1,0 +1,47 @@
+{
+  "profile": {
+    "dataset": "Human_Breast_Cancer",
+    "source_dataset": "Human_Breast_Cancer",
+    "method": "MENDER",
+    "implementation": "MENDER-compatible (same manuscript implementation)",
+    "parameters": {
+      "expression_graph_neighbors": 15,
+      "leiden_iterations": 2,
+      "cell_state_resolution": 2.0,
+      "final_resolution": 1.0424629667594423,
+      "n_scales": 3,
+      "nn_para": 6,
+      "context_pca_dimension_cap": 50,
+      "context_pca_solver": "auto",
+      "geometric_neighbors": "Original kneighbors(X=None,n_neighbors=7)[:,1:] rule retained exactly"
+    },
+    "original_parameter_record": "results/external_official_benchmark_20260811/predictions/MENDER/Human_Breast_Cancer.json",
+    "original_parameter_record_sha256": "b195aaaff027ef3e768ee389225658f7bdb68510e73d9cb36d18fb81d781f624",
+    "original_seed0_prediction": "results/external_official_benchmark_20260811/predictions/MENDER/Human_Breast_Cancer.csv",
+    "original_seed0_prediction_sha256": "1295c9e1f3b24702e5ca5dcbe04919bcdd52dd2a869d13656ac0fd1b0fe56494",
+    "input_cache": "results/baseline_10seed_unified_20261208/shared/inputs/Human_Breast_Cancer/frozen_input.npz",
+    "input_cache_sha256": "10b7168921e016e09bf48e0b9ba9bf08ba4052169b87d281921053cec1f27452",
+    "shared_preprocessing_seed": 0,
+    "algorithm_seeds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "resolution_protocol": "Original seed-0-selected resolution frozen; no target-K resolution search for the new seeds.",
+    "target_K_protocol": "Known K is an input; actual predicted K is recorded without forced merging/splitting.",
+    "seed_usage": "Leiden and method-specific PCA/context generation use the algorithm seed; BANKSY native mclust uses that same seed.",
+    "python": "3.9.13 (main, Aug 25 2022, 23:51:50) [MSC v.1916 64 bit (AMD64)]",
+    "numpy": "1.24.4",
+    "scipy": "1.13.1",
+    "sklearn": "1.5.2",
+    "igraph": "1.0.0"
+  },
+  "algorithm_seed": 7
+}

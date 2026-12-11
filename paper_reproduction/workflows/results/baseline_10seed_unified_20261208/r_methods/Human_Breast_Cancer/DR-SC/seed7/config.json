@@ -1,0 +1,42 @@
+{
+  "method": "DR-SC",
+  "dataset": "Human_Breast_Cancer",
+  "seed": 7,
+  "input_dir": "results/external_official_benchmark_20260811/r_inputs/Human_Breast_Cancer",
+  "input_files": {
+    "metadata.csv": {
+      "path": "results/external_official_benchmark_20260811/r_inputs/Human_Breast_Cancer/metadata.csv",
+      "sha256": "be2665b872bb7595cafad0dcdce2bf0da88ae48bf51e7309753601523daa9edd"
+    },
+    "pca50.csv.gz": {
+      "path": "results/external_official_benchmark_20260811/r_inputs/Human_Breast_Cancer/pca50.csv.gz",
+      "sha256": "4d1840fc717574d062fc1686951f23fc082d3bcea51ea04f8cac38217c370314"
+    },
+    "expression_genes_by_spots.mtx.gz": {
+      "path": "results/external_official_benchmark_20260811/r_inputs/Human_Breast_Cancer/expression_genes_by_spots.mtx.gz",
+      "sha256": "ce2a3d0796f65ec74374d553d42e16bfe80800a79e1447dd6852b6f40efc6a4b"
+    }
+  },
+  "profile": {
+    "n_features": 500,
+    "gene_selection": "largest variance in fixed shared expression",
+    "dimensions": 15,
+    "approxPCA": true,
+    "coreNum": 1,
+    "adjacency": "getAdj_reg(Visium)"
+  },
+  "output_dir": "results/baseline_10seed_unified_20261208/r_methods/Human_Breast_Cancer/DR-SC/seed7",
+  "shared_preprocessing": "Frozen original external-benchmark PCA/expression; not recomputed per seed or selected by labels",
+  "seed_position": "before method package loading, as original script",
+  "original_profile_script": {
+    "path": "benchmarks/external_official_20260811/run_r_method.R",
+    "sha256": "e2279501fe87d16da19666000f98e4960638464f10e2b209a84f44ab6f07f232"
+  },
+  "runner": {
+    "path": "benchmarks/baseline_10seed_unified_20261208/r_run.R",
+    "sha256": "9d2a1ec5d2b5ddf0cf0f38f2043a7bb772753323791c2694877c78b1317ddc6d"
+  },
+  "legacy_seed0": null,
+  "threads_per_process": 1,
+  "requested_repetitions": 10
+}

@@ -1,0 +1,2209 @@
+{
+  "created": "2026-12-08",
+  "workspace_root": "C:\\Users\\pavel\\Desktop\\当前研究\\HGB-ST",
+  "purpose": "One fixed direct-mean/lambda=0.025 configuration per dataset; saved seed-0 maps and ten-seed statistics share that configuration.",
+  "inference_rerun": false,
+  "reporting": {
+    "display_predictions": "Prespecified clustering seed 0; preprocessing seed 42.",
+    "ablation_summary": "Arithmetic mean and sample standard deviation (ddof=1), seeds 0--9.",
+    "uncertainty_unit": "Clustering initialization, not biological replicates.",
+    "ARI_NMI_scale": "Original, unmultiplied scale; retain full precision until display."
+  },
+  "cohort_configuration_checks": [
+    {
+      "cohort": "DLPFC",
+      "n_sections": 12,
+      "varying_config_fields": [
+        "data.path",
+        "output_dir"
+      ],
+      "all_model_hyperparameters_identical": true
+    },
+    {
+      "cohort": "mPFC",
+      "n_sections": 3,
+      "varying_config_fields": [
+        "data.path",
+        "output_dir"
+      ],
+      "all_model_hyperparameters_identical": true
+    },
+    {
+      "cohort": "HPR",
+      "n_sections": 5,
+      "varying_config_fields": [
+        "data.path",
+        "output_dir"
+      ],
+      "all_model_hyperparameters_identical": true
+    }
+  ],
+  "runs": [
+    {
+      "canonical_id": "DLPFC/151507",
+      "cohort": "DLPFC",
+      "dataset": "151507",
+      "seed": 0,
+      "n_spots": 4221,
+      "target_k": 7,
+      "predicted_k": 7,
+      "ARI": 0.394054196946216,
+      "NMI": 0.6179442331576837,
+      "source_run_dir": "results/dlpfc_shared_parameter_tuning_20260823/final_shared_config/151507",
+      "config_path": "results/dlpfc_shared_parameter_tuning_20260823/final_shared_config/151507/run_config.yaml",
+      "prediction_path": "results/dlpfc_shared_parameter_tuning_20260823/final_shared_config/151507/spot_clusters.csv",
+      "metrics_path": "results/dlpfc_shared_parameter_tuning_20260823/final_shared_config/151507/metrics.json",
+      "frozen_config_path": "results/revision_unified_20261208/configs/DLPFC__151507__seed0.yaml",
+      "sha256": {
+        "config": "ebae4604313f2f399fe3feea816719fd15616e185038c5fdb2bf67953bd61348",
+        "prediction": "6912d26e98189e485506fdf3b4959e63a043dad5ebd185c414746ed806345e69",
+        "metrics": "ce0c6953c42b5309f573d34d8bd2a81a3f0aa0e1b51d84afdd6f3ac8a2557bde"
+      },
+      "truth_source": {
+        "path": "E:\\研究数据\\单细胞-空转源码\\Spatial-MGCN-master\\Spatial-MGCN-master\\generate_data\\DLPFC\\151507\\Spatial_MGCN.h5ad",
+        "label_key": "ground",
+        "aligned_labels_sha256": "256654e48ba7c89dd294ebef8da682253c98a5eedcf5eb4b4a8e53b0d658f342"
+      },
+      "metrics_recomputed_from_saved_prediction": true,
+      "model": {
+        "preprocessing_seed": 42,
+        "clustering_seed": 0,
+        "known_K": 7,
+        "n_clusters_config_value": "auto",
+        "pipeline_mode": "hierarchical_expression",
+        "representation": {
+          "mode": "mean",
+          "input": "features"
+        },
+        "preprocessing": {
+          "n_components": 40,
+          "max_input_genes": 3000,
+          "spatial_neighbors": 6,
+          "diffusion_steps": 2,
+          "normalize_counts": "auto",
+          "pca_whiten_power": 1.0
+        },
+        "hierarchy": {
+          "target_counts": [
+            300,
+            150,
+            75
+          ],
+          "spatial_neighbors": 8,
+          "expression_weight": 0.03
+        },
+        "clustering": {
+          "n_clusters": "auto",
+          "seed": 0,
+          "dec_iterations": 0,
+          "dec_learning_rate": 0.01,
+          "dec_spatial_weight": 0.05,
+          "potts_iterations": 0,
+          "use_ball_size_weights": false,
+          "spatial_feature_weight": 0.0
+        },
+        "hierarchical_consensus": {
+          "enabled": true,
+          "hierarchy_weight": 0.025
+        },
+        "propagation": {
+          "n_candidates": 5,
+          "temperature": 0.2,
+          "diffusion_iterations": 6,
+          "restart_probability": 0.25,
+          "diffusion_mode": "isotropic"
+        }
+      },
+      "saved_array_paths": {
+        "level_1_ball_representation.npy": "results/dlpfc_shared_parameter_tuning_20260823/final_shared_config/151507/level_1_ball_representation.npy",
+        "level_1_clusters.npy": "results/dlpfc_shared_parameter_tuning_20260823/final_shared_config/151507/level_1_clusters.npy",
+        "spot_probabilities.npy": "results/dlpfc_shared_parameter_tuning_20260823/final_shared_config/151507/spot_probabilities.npy",
+        "hierarchy.json": "results/dlpfc_shared_parameter_tuning_20260823/final_shared_config/151507/hierarchy.json"
+      }
+    },
+    {
+      "canonical_id": "DLPFC/151508",
+      "cohort": "DLPFC",
+      "dataset": "151508",
+      "seed": 0,
+      "n_spots": 4381,
+      "target_k": 7,
+      "predicted_k": 7,
+      "ARI": 0.4528741259468643,
+      "NMI": 0.6460447249833126,
+      "source_run_dir": "results/dlpfc_shared_parameter_tuning_20260823/final_shared_config/151508",
+      "config_path": "results/dlpfc_shared_parameter_tuning_20260823/final_shared_config/151508/run_config.yaml",
+      "prediction_path": "results/dlpfc_shared_parameter_tuning_20260823/final_shared_config/151508/spot_clusters.csv",
+      "metrics_path": "results/dlpfc_shared_parameter_tuning_20260823/final_shared_config/151508/metrics.json",
+      "frozen_config_path": "results/revision_unified_20261208/configs/DLPFC__151508__seed0.yaml",
+      "sha256": {
+        "config": "aa66eb6ecea4b97c156851103d9e4237a2438de2168eee0a401cc7a733e20322",
+        "prediction": "79a0d9c2885745738ae7c3bfc1e410cc315978dab034d2dbd7f4093f297fd66d",
+        "metrics": "a802ea68388e7bbeedb55dd163a1de42102fc30491f08ab6ccfa6dbe884fe531"
+      },
+      "truth_source": {
+        "path": "E:\\研究数据\\单细胞-空转源码\\Spatial-MGCN-master\\Spatial-MGCN-master\\generate_data\\DLPFC\\151508\\Spatial_MGCN.h5ad",
+        "label_key": "ground",
+        "aligned_labels_sha256": "fa7ea242adc496fee6fbcc55647da022415c9c646f502851450d7d52236c3726"
+      },
+      "metrics_recomputed_from_saved_prediction": true,
+      "model": {
+        "preprocessing_seed": 42,
+        "clustering_seed": 0,
+        "known_K": 7,
+        "n_clusters_config_value": "auto",
+        "pipeline_mode": "hierarchical_expression",
+        "representation": {
+          "mode": "mean",
+          "input": "features"
+        },
+        "preprocessing": {
+          "n_components": 40,
+          "max_input_genes": 3000,
+          "spatial_neighbors": 6,
+          "diffusion_steps": 2,
+          "normalize_counts": "auto",
+          "pca_whiten_power": 1.0
+        },
+        "hierarchy": {
+          "target_counts": [
+            300,
+            150,
+            75
+          ],
+          "spatial_neighbors": 8,
+          "expression_weight": 0.03
+        },
+        "clustering": {
+          "n_clusters": "auto",
+          "seed": 0,
+          "dec_iterations": 0,
+          "dec_learning_rate": 0.01,
+          "dec_spatial_weight": 0.05,
+          "potts_iterations": 0,
+          "use_ball_size_weights": false,
+          "spatial_feature_weight": 0.0
+        },
+        "hierarchical_consensus": {
+          "enabled": true,
+          "hierarchy_weight": 0.025
+        },
+        "propagation": {
+          "n_candidates": 5,
+          "temperature": 0.2,
+          "diffusion_iterations": 6,
+          "restart_probability": 0.25,
+          "diffusion_mode": "isotropic"
+        }
+      },
+      "saved_array_paths": {
+        "level_1_ball_representation.npy": "results/dlpfc_shared_parameter_tuning_20260823/final_shared_config/151508/level_1_ball_representation.npy",
+        "level_1_clusters.npy": "results/dlpfc_shared_parameter_tuning_20260823/final_shared_config/151508/level_1_clusters.npy",
+        "spot_probabilities.npy": "results/dlpfc_shared_parameter_tuning_20260823/final_shared_config/151508/spot_probabilities.npy",
+        "hierarchy.json": "results/dlpfc_shared_parameter_tuning_20260823/final_shared_config/151508/hierarchy.json"
+      }
+    },
+    {
+      "canonical_id": "DLPFC/151509",
+      "cohort": "DLPFC",
+      "dataset": "151509",
+      "seed": 0,
+      "n_spots": 4788,
+      "target_k": 7,
+      "predicted_k": 7,
+      "ARI": 0.39834235663043494,
+      "NMI": 0.6312254480806846,
+      "source_run_dir": "results/dlpfc_shared_parameter_tuning_20260823/final_shared_config/151509",
+      "config_path": "results/dlpfc_shared_parameter_tuning_20260823/final_shared_config/151509/run_config.yaml",
+      "prediction_path": "results/dlpfc_shared_parameter_tuning_20260823/final_shared_config/151509/spot_clusters.csv",
+      "metrics_path": "results/dlpfc_shared_parameter_tuning_20260823/final_shared_config/151509/metrics.json",
+      "frozen_config_path": "results/revision_unified_20261208/configs/DLPFC__151509__seed0.yaml",
+      "sha256": {
+        "config": "4a9a96e082af78e592df59c9784de2fdfb318f8d26cf1e192ef4ca172411ea7a",
+        "prediction": "d144e348a77317be0dc8acbffe07ef1e63a25de02fe6613e5d75423e1aab2bf0",
+        "metrics": "b88881d3b9045d29f094defd80af179670de5ce2eff416113e31e4c70a2363ad"
+      },
+      "truth_source": {
+        "path": "E:\\研究数据\\单细胞-空转源码\\Spatial-MGCN-master\\Spatial-MGCN-master\\generate_data\\DLPFC\\151509\\Spatial_MGCN.h5ad",
+        "label_key": "ground",
+        "aligned_labels_sha256": "14de1770eab6106ed879c3355ea51dc710dd2534507a98eda0d5013d6c25cd60"
+      },
+      "metrics_recomputed_from_saved_prediction": true,
+      "model": {
+        "preprocessing_seed": 42,
+        "clustering_seed": 0,
+        "known_K": 7,
+        "n_clusters_config_value": "auto",
+        "pipeline_mode": "hierarchical_expression",
+        "representation": {
+          "mode": "mean",
+          "input": "features"
+        },
+        "preprocessing": {
+          "n_components": 40,
+          "max_input_genes": 3000,
+          "spatial_neighbors": 6,
+          "diffusion_steps": 2,
+          "normalize_counts": "auto",
+          "pca_whiten_power": 1.0
+        },
+        "hierarchy": {
+          "target_counts": [
+            300,
+            150,
+            75
+          ],
+          "spatial_neighbors": 8,
+          "expression_weight": 0.03
+        },
+        "clustering": {
+          "n_clusters": "auto",
+          "seed": 0,
+          "dec_iterations": 0,
+          "dec_learning_rate": 0.01,
+          "dec_spatial_weight": 0.05,
+          "potts_iterations": 0,
+          "use_ball_size_weights": false,
+          "spatial_feature_weight": 0.0
+        },
+        "hierarchical_consensus": {
+          "enabled": true,
+          "hierarchy_weight": 0.025
+        },
+        "propagation": {
+          "n_candidates": 5,
+          "temperature": 0.2,
+          "diffusion_iterations": 6,
+          "restart_probability": 0.25,
+          "diffusion_mode": "isotropic"
+        }
+      },
+      "saved_array_paths": {
+        "level_1_ball_representation.npy": "results/dlpfc_shared_parameter_tuning_20260823/final_shared_config/151509/level_1_ball_representation.npy",
+        "level_1_clusters.npy": "results/dlpfc_shared_parameter_tuning_20260823/final_shared_config/151509/level_1_clusters.npy",
+        "spot_probabilities.npy": "results/dlpfc_shared_parameter_tuning_20260823/final_shared_config/151509/spot_probabilities.npy",
+        "hierarchy.json": "results/dlpfc_shared_parameter_tuning_20260823/final_shared_config/151509/hierarchy.json"
+      }
+    },
+    {
+      "canonical_id": "DLPFC/151510",
+      "cohort": "DLPFC",
+      "dataset": "151510",
+      "seed": 0,
+      "n_spots": 4595,
+      "target_k": 7,
+      "predicted_k": 7,
+      "ARI": 0.43682908885625554,
+      "NMI": 0.6229538571849141,
+      "source_run_dir": "results/dlpfc_shared_parameter_tuning_20260823/final_shared_config/151510",
+      "config_path": "results/dlpfc_shared_parameter_tuning_20260823/final_shared_config/151510/run_config.yaml",
+      "prediction_path": "results/dlpfc_shared_parameter_tuning_20260823/final_shared_config/151510/spot_clusters.csv",
+      "metrics_path": "results/dlpfc_shared_parameter_tuning_20260823/final_shared_config/151510/metrics.json",
+      "frozen_config_path": "results/revision_unified_20261208/configs/DLPFC__151510__seed0.yaml",
+      "sha256": {
+        "config": "db36aeedc346aa105fb84553c32717417e6683c0ceaf931283543ad629bcc6ca",
+        "prediction": "6bb3a21fc19caa4ab9c84b3ec845e61bd43cb052e1344cfbe7fef80e4ff54327",
+        "metrics": "a60bd5a5d11db98fdaa27910b1faa0a0d1bfb176811df5aff5f85c2536049b75"
+      },
+      "truth_source": {
+        "path": "E:\\研究数据\\单细胞-空转源码\\Spatial-MGCN-master\\Spatial-MGCN-master\\generate_data\\DLPFC\\151510\\Spatial_MGCN.h5ad",
+        "label_key": "ground",
+        "aligned_labels_sha256": "120f695e3f1ed04d660ab7bca166db6b5bb160f54e69db788e88a902bcd5c2d7"
+      },
+      "metrics_recomputed_from_saved_prediction": true,
+      "model": {
+        "preprocessing_seed": 42,
+        "clustering_seed": 0,
+        "known_K": 7,
+        "n_clusters_config_value": "auto",
+        "pipeline_mode": "hierarchical_expression",
+        "representation": {
+          "mode": "mean",
+          "input": "features"
+        },
+        "preprocessing": {
+          "n_components": 40,
+          "max_input_genes": 3000,
+          "spatial_neighbors": 6,
+          "diffusion_steps": 2,
+          "normalize_counts": "auto",
+          "pca_whiten_power": 1.0
+        },
+        "hierarchy": {
+          "target_counts": [
+            300,
+            150,
+            75
+          ],
+          "spatial_neighbors": 8,
+          "expression_weight": 0.03
+        },
+        "clustering": {
+          "n_clusters": "auto",
+          "seed": 0,
+          "dec_iterations": 0,
+          "dec_learning_rate": 0.01,
+          "dec_spatial_weight": 0.05,
+          "potts_iterations": 0,
+          "use_ball_size_weights": false,
+          "spatial_feature_weight": 0.0
+        },
+        "hierarchical_consensus": {
+          "enabled": true,
+          "hierarchy_weight": 0.025
+        },
+        "propagation": {
+          "n_candidates": 5,
+          "temperature": 0.2,
+          "diffusion_iterations": 6,
+          "restart_probability": 0.25,
+          "diffusion_mode": "isotropic"
+        }
+      },
+      "saved_array_paths": {
+        "level_1_ball_representation.npy": "results/dlpfc_shared_parameter_tuning_20260823/final_shared_config/151510/level_1_ball_representation.npy",
+        "level_1_clusters.npy": "results/dlpfc_shared_parameter_tuning_20260823/final_shared_config/151510/level_1_clusters.npy",
+        "spot_probabilities.npy": "results/dlpfc_shared_parameter_tuning_20260823/final_shared_config/151510/spot_probabilities.npy",
+        "hierarchy.json": "results/dlpfc_shared_parameter_tuning_20260823/final_shared_config/151510/hierarchy.json"
+      }
+    },
+    {
+      "canonical_id": "DLPFC/151669",
+      "cohort": "DLPFC",
+      "dataset": "151669",
+      "seed": 0,
+      "n_spots": 3636,
+      "target_k": 5,
+      "predicted_k": 5,
+      "ARI": 0.41293040886215165,
+      "NMI": 0.5971840223796728,
+      "source_run_dir": "results/dlpfc_shared_parameter_tuning_20260823/final_shared_config/151669",
+      "config_path": "results/dlpfc_shared_parameter_tuning_20260823/final_shared_config/151669/run_config.yaml",
+      "prediction_path": "results/dlpfc_shared_parameter_tuning_20260823/final_shared_config/151669/spot_clusters.csv",
+      "metrics_path": "results/dlpfc_shared_parameter_tuning_20260823/final_shared_config/151669/metrics.json",
+      "frozen_config_path": "results/revision_unified_20261208/configs/DLPFC__151669__seed0.yaml",
+      "sha256": {
+        "config": "53cb65fe6fd210e8ba2f72c48a1ef4c01a0f7d809a4f647eaa28226661527d45",
+        "prediction": "0412fd0619b490ddd61c3d214e832dcb0c1b318f0447f314f0468dacc61154e3",
+        "metrics": "d6bc5fe7481b1e2c0d51cf78744fc619e45b14e91c2f1ca657f3ea7b8d1d2518"
+      },
+      "truth_source": {
+        "path": "E:\\研究数据\\单细胞-空转源码\\Spatial-MGCN-master\\Spatial-MGCN-master\\generate_data\\DLPFC\\151669\\Spatial_MGCN.h5ad",
+        "label_key": "ground",
+        "aligned_labels_sha256": "a72e070713e398665754a0346e4d3019f6620aecdf6f077558b6e5c142686480"
+      },
+      "metrics_recomputed_from_saved_prediction": true,
+      "model": {
+        "preprocessing_seed": 42,
+        "clustering_seed": 0,
+        "known_K": 5,
+        "n_clusters_config_value": "auto",
+        "pipeline_mode": "hierarchical_expression",
+        "representation": {
+          "mode": "mean",
+          "input": "features"
+        },
+        "preprocessing": {
+          "n_components": 40,
+          "max_input_genes": 3000,
+          "spatial_neighbors": 6,
+          "diffusion_steps": 2,
+          "normalize_counts": "auto",
+          "pca_whiten_power": 1.0
+        },
+        "hierarchy": {
+          "target_counts": [
+            300,
+            150,
+            75
+          ],
+          "spatial_neighbors": 8,
+          "expression_weight": 0.03
+        },
+        "clustering": {
+          "n_clusters": "auto",
+          "seed": 0,
+          "dec_iterations": 0,
+          "dec_learning_rate": 0.01,
+          "dec_spatial_weight": 0.05,
+          "potts_iterations": 0,
+          "use_ball_size_weights": false,
+          "spatial_feature_weight": 0.0
+        },
+        "hierarchical_consensus": {
+          "enabled": true,
+          "hierarchy_weight": 0.025
+        },
+        "propagation": {
+          "n_candidates": 5,
+          "temperature": 0.2,
+          "diffusion_iterations": 6,
+          "restart_probability": 0.25,
+          "diffusion_mode": "isotropic"
+        }
+      },
+      "saved_array_paths": {
+        "level_1_ball_representation.npy": "results/dlpfc_shared_parameter_tuning_20260823/final_shared_config/151669/level_1_ball_representation.npy",
+        "level_1_clusters.npy": "results/dlpfc_shared_parameter_tuning_20260823/final_shared_config/151669/level_1_clusters.npy",
+        "spot_probabilities.npy": "results/dlpfc_shared_parameter_tuning_20260823/final_shared_config/151669/spot_probabilities.npy",
+        "hierarchy.json": "results/dlpfc_shared_parameter_tuning_20260823/final_shared_config/151669/hierarchy.json"
+      }
+    },
+    {
+      "canonical_id": "DLPFC/151670",
+      "cohort": "DLPFC",
+      "dataset": "151670",
+      "seed": 0,
+      "n_spots": 3484,
+      "target_k": 5,
+      "predicted_k": 5,
+      "ARI": 0.32281916429008145,
+      "NMI": 0.5012403077001777,
+      "source_run_dir": "results/dlpfc_shared_parameter_tuning_20260823/final_shared_config/151670",
+      "config_path": "results/dlpfc_shared_parameter_tuning_20260823/final_shared_config/151670/run_config.yaml",
+      "prediction_path": "results/dlpfc_shared_parameter_tuning_20260823/final_shared_config/151670/spot_clusters.csv",
+      "metrics_path": "results/dlpfc_shared_parameter_tuning_20260823/final_shared_config/151670/metrics.json",
+      "frozen_config_path": "results/revision_unified_20261208/configs/DLPFC__151670__seed0.yaml",
+      "sha256": {
+        "config": "24a67cb9c372266a1bbc5aac75596e195e05efed47adefaca82d7995e94d219b",
+        "prediction": "33f3c0ffc8fa80d6224aa2772699f81b8d883ffd6978ec873551ab22bf809204",
+        "metrics": "7d74be2caf64559741351a66fa25ce46b33a3ba59bf892ba0c153738013c0b5e"
+      },
+      "truth_source": {
+        "path": "E:\\研究数据\\单细胞-空转源码\\Spatial-MGCN-master\\Spatial-MGCN-master\\generate_data\\DLPFC\\151670\\Spatial_MGCN.h5ad",
+        "label_key": "ground",
+        "aligned_labels_sha256": "aaf73ed9d9bd0ad305ac977fe97b40d79ef7e64358fa41b3528a3353d5d30cb5"
+      },
+      "metrics_recomputed_from_saved_prediction": true,
+      "model": {
+        "preprocessing_seed": 42,
+        "clustering_seed": 0,
+        "known_K": 5,
+        "n_clusters_config_value": "auto",
+        "pipeline_mode": "hierarchical_expression",
+        "representation": {
+          "mode": "mean",
+          "input": "features"
+        },
+        "preprocessing": {
+          "n_components": 40,
+          "max_input_genes": 3000,
+          "spatial_neighbors": 6,
+          "diffusion_steps": 2,
+          "normalize_counts": "auto",
+          "pca_whiten_power": 1.0
+        },
+        "hierarchy": {
+          "target_counts": [
+            300,
+            150,
+            75
+          ],
+          "spatial_neighbors": 8,
+          "expression_weight": 0.03
+        },
+        "clustering": {
+          "n_clusters": "auto",
+          "seed": 0,
+          "dec_iterations": 0,
+          "dec_learning_rate": 0.01,
+          "dec_spatial_weight": 0.05,
+          "potts_iterations": 0,
+          "use_ball_size_weights": false,
+          "spatial_feature_weight": 0.0
+        },
+        "hierarchical_consensus": {
+          "enabled": true,
+          "hierarchy_weight": 0.025
+        },
+        "propagation": {
+          "n_candidates": 5,
+          "temperature": 0.2,
+          "diffusion_iterations": 6,
+          "restart_probability": 0.25,
+          "diffusion_mode": "isotropic"
+        }
+      },
+      "saved_array_paths": {
+        "level_1_ball_representation.npy": "results/dlpfc_shared_parameter_tuning_20260823/final_shared_config/151670/level_1_ball_representation.npy",
+        "level_1_clusters.npy": "results/dlpfc_shared_parameter_tuning_20260823/final_shared_config/151670/level_1_clusters.npy",
+        "spot_probabilities.npy": "results/dlpfc_shared_parameter_tuning_20260823/final_shared_config/151670/spot_probabilities.npy",
+        "hierarchy.json": "results/dlpfc_shared_parameter_tuning_20260823/final_shared_config/151670/hierarchy.json"
+      }
+    },
+    {
+      "canonical_id": "DLPFC/151671",
+      "cohort": "DLPFC",
+      "dataset": "151671",
+      "seed": 0,
+      "n_spots": 4093,
+      "target_k": 5,
+      "predicted_k": 5,
+      "ARI": 0.5792252327766083,
+      "NMI": 0.680402331776534,
+      "source_run_dir": "results/dlpfc_shared_parameter_tuning_20260823/final_shared_config/151671",
+      "config_path": "results/dlpfc_shared_parameter_tuning_20260823/final_shared_config/151671/run_config.yaml",
+      "prediction_path": "results/dlpfc_shared_parameter_tuning_20260823/final_shared_config/151671/spot_clusters.csv",
+      "metrics_path": "results/dlpfc_shared_parameter_tuning_20260823/final_shared_config/151671/metrics.json",
+      "frozen_config_path": "results/revision_unified_20261208/configs/DLPFC__151671__seed0.yaml",
+      "sha256": {
+        "config": "0744af4373e9e1ef12d0b5f311232633120bb54ed13a57a1ffd4ab660b2a8d20",
+        "prediction": "e8266b7c17dc9d9d797583e8c5a0e1da4854f372434e738aebe50e83c193f443",
+        "metrics": "a065e60149be37c93c8aaab658d970d814f1fc9010a8e43125de19be3a130fdc"
+      },
+      "truth_source": {
+        "path": "E:\\研究数据\\单细胞-空转源码\\Spatial-MGCN-master\\Spatial-MGCN-master\\generate_data\\DLPFC\\151671\\Spatial_MGCN.h5ad",
+        "label_key": "ground",
+        "aligned_labels_sha256": "d445ce231c174af6c8df4abc87ff36c864e4a396a06c983758bcb64cc671d156"
+      },
+      "metrics_recomputed_from_saved_prediction": true,
+      "model": {
+        "preprocessing_seed": 42,
+        "clustering_seed": 0,
+        "known_K": 5,
+        "n_clusters_config_value": "auto",
+        "pipeline_mode": "hierarchical_expression",
+        "representation": {
+          "mode": "mean",
+          "input": "features"
+        },
+        "preprocessing": {
+          "n_components": 40,
+          "max_input_genes": 3000,
+          "spatial_neighbors": 6,
+          "diffusion_steps": 2,
+          "normalize_counts": "auto",
+          "pca_whiten_power": 1.0
+        },
+        "hierarchy": {
+          "target_counts": [
+            300,
+            150,
+            75
+          ],
+          "spatial_neighbors": 8,
+          "expression_weight": 0.03
+        },
+        "clustering": {
+          "n_clusters": "auto",
+          "seed": 0,
+          "dec_iterations": 0,
+          "dec_learning_rate": 0.01,
+          "dec_spatial_weight": 0.05,
+          "potts_iterations": 0,
+          "use_ball_size_weights": false,
+          "spatial_feature_weight": 0.0
+        },
+        "hierarchical_consensus": {
+          "enabled": true,
+          "hierarchy_weight": 0.025
+        },
+        "propagation": {
+          "n_candidates": 5,
+          "temperature": 0.2,
+          "diffusion_iterations": 6,
+          "restart_probability": 0.25,
+          "diffusion_mode": "isotropic"
+        }
+      },
+      "saved_array_paths": {
+        "level_1_ball_representation.npy": "results/dlpfc_shared_parameter_tuning_20260823/final_shared_config/151671/level_1_ball_representation.npy",
+        "level_1_clusters.npy": "results/dlpfc_shared_parameter_tuning_20260823/final_shared_config/151671/level_1_clusters.npy",
+        "spot_probabilities.npy": "results/dlpfc_shared_parameter_tuning_20260823/final_shared_config/151671/spot_probabilities.npy",
+        "hierarchy.json": "results/dlpfc_shared_parameter_tuning_20260823/final_shared_config/151671/hierarchy.json"
+      }
+    },
+    {
+      "canonical_id": "DLPFC/151672",
+      "cohort": "DLPFC",
+      "dataset": "151672",
+      "seed": 0,
+      "n_spots": 3888,
+      "target_k": 5,
+      "predicted_k": 5,
+      "ARI": 0.568375872255836,
+      "NMI": 0.6799943210566479,
+      "source_run_dir": "results/dlpfc_shared_parameter_tuning_20260823/final_shared_config/151672",
+      "config_path": "results/dlpfc_shared_parameter_tuning_20260823/final_shared_config/151672/run_config.yaml",
+      "prediction_path": "results/dlpfc_shared_parameter_tuning_20260823/final_shared_config/151672/spot_clusters.csv",
+      "metrics_path": "results/dlpfc_shared_parameter_tuning_20260823/final_shared_config/151672/metrics.json",
+      "frozen_config_path": "results/revision_unified_20261208/configs/DLPFC__151672__seed0.yaml",
+      "sha256": {
+        "config": "15360f11c82f61ef076c3d218b29fca614b7b2bc148cc93aac5a2c2eb5fee356",
+        "prediction": "a1b538670a6611ee3f5185e9bf617d6933029b71112f2db6da28260ce99d0c99",
+        "metrics": "19a0374466b420b1f0b9dda0857a2d6cb2ce32705d2b112fa97c8c811d25b9f5"
+      },
+      "truth_source": {
+        "path": "E:\\研究数据\\单细胞-空转源码\\Spatial-MGCN-master\\Spatial-MGCN-master\\generate_data\\DLPFC\\151672\\Spatial_MGCN.h5ad",
+        "label_key": "ground",
+        "aligned_labels_sha256": "5c4ee0f18d4e36982474d5fbb9e390800d273f354d89057fa081733f8d079658"
+      },
+      "metrics_recomputed_from_saved_prediction": true,
+      "model": {
+        "preprocessing_seed": 42,
+        "clustering_seed": 0,
+        "known_K": 5,
+        "n_clusters_config_value": "auto",
+        "pipeline_mode": "hierarchical_expression",
+        "representation": {
+          "mode": "mean",
+          "input": "features"
+        },
+        "preprocessing": {
+          "n_components": 40,
+          "max_input_genes": 3000,
+          "spatial_neighbors": 6,
+          "diffusion_steps": 2,
+          "normalize_counts": "auto",
+          "pca_whiten_power": 1.0
+        },
+        "hierarchy": {
+          "target_counts": [
+            300,
+            150,
+            75
+          ],
+          "spatial_neighbors": 8,
+          "expression_weight": 0.03
+        },
+        "clustering": {
+          "n_clusters": "auto",
+          "seed": 0,
+          "dec_iterations": 0,
+          "dec_learning_rate": 0.01,
+          "dec_spatial_weight": 0.05,
+          "potts_iterations": 0,
+          "use_ball_size_weights": false,
+          "spatial_feature_weight": 0.0
+        },
+        "hierarchical_consensus": {
+          "enabled": true,
+          "hierarchy_weight": 0.025
+        },
+        "propagation": {
+          "n_candidates": 5,
+          "temperature": 0.2,
+          "diffusion_iterations": 6,
+          "restart_probability": 0.25,
+          "diffusion_mode": "isotropic"
+        }
+      },
+      "saved_array_paths": {
+        "level_1_ball_representation.npy": "results/dlpfc_shared_parameter_tuning_20260823/final_shared_config/151672/level_1_ball_representation.npy",
+        "level_1_clusters.npy": "results/dlpfc_shared_parameter_tuning_20260823/final_shared_config/151672/level_1_clusters.npy",
+        "spot_probabilities.npy": "results/dlpfc_shared_parameter_tuning_20260823/final_shared_config/151672/spot_probabilities.npy",
+        "hierarchy.json": "results/dlpfc_shared_parameter_tuning_20260823/final_shared_config/151672/hierarchy.json"
+      }
+    },
+    {
+      "canonical_id": "DLPFC/151673",
+      "cohort": "DLPFC",
+      "dataset": "151673",
+      "seed": 0,
+      "n_spots": 3611,
+      "target_k": 7,
+      "predicted_k": 7,
+      "ARI": 0.6216210895718906,
+      "NMI": 0.7295279810805614,
+      "source_run_dir": "results/dlpfc_shared_parameter_tuning_20260823/final_shared_config/151673",
+      "config_path": "results/dlpfc_shared_parameter_tuning_20260823/final_shared_config/151673/run_config.yaml",
+      "prediction_path": "results/dlpfc_shared_parameter_tuning_20260823/final_shared_config/151673/spot_clusters.csv",
+      "metrics_path": "results/dlpfc_shared_parameter_tuning_20260823/final_shared_config/151673/metrics.json",
+      "frozen_config_path": "results/revision_unified_20261208/configs/DLPFC__151673__seed0.yaml",
+      "sha256": {
+        "config": "dbef3bdc87af766a8aaa96f97995aceabb890c39530c245f08ea4287e4edcbf5",
+        "prediction": "f8ade830962e881b5127d305207d1761161c9837fd162ad0e64bd769a5c08ead",
+        "metrics": "5356929d27868ecc403e1773c421d215f13a31fa3a9063835a5ff40bbfe8f4d2"
+      },
+      "truth_source": {
+        "path": "E:\\研究数据\\单细胞-空转源码\\Spatial-MGCN-master\\Spatial-MGCN-master\\generate_data\\DLPFC\\151673\\Spatial_MGCN.h5ad",
+        "label_key": "ground",
+        "aligned_labels_sha256": "4736409d4b144c4afc7ea53a2f054cb3425f6b4179919b8c92b440d7dd6b1c5e"
+      },
+      "metrics_recomputed_from_saved_prediction": true,
+      "model": {
+        "preprocessing_seed": 42,
+        "clustering_seed": 0,
+        "known_K": 7,
+        "n_clusters_config_value": "auto",
+        "pipeline_mode": "hierarchical_expression",
+        "representation": {
+          "mode": "mean",
+          "input": "features"
+        },
+        "preprocessing": {
+          "n_components": 40,
+          "max_input_genes": 3000,
+          "spatial_neighbors": 6,
+          "diffusion_steps": 2,
+          "normalize_counts": "auto",
+          "pca_whiten_power": 1.0
+        },
+        "hierarchy": {
+          "target_counts": [
+            300,
+            150,
+            75
+          ],
+          "spatial_neighbors": 8,
+          "expression_weight": 0.03
+        },
+        "clustering": {
+          "n_clusters": "auto",
+          "seed": 0,
+          "dec_iterations": 0,
+          "dec_learning_rate": 0.01,
+          "dec_spatial_weight": 0.05,
+          "potts_iterations": 0,
+          "use_ball_size_weights": false,
+          "spatial_feature_weight": 0.0
+        },
+        "hierarchical_consensus": {
+          "enabled": true,
+          "hierarchy_weight": 0.025
+        },
+        "propagation": {
+          "n_candidates": 5,
+          "temperature": 0.2,
+          "diffusion_iterations": 6,
+          "restart_probability": 0.25,
+          "diffusion_mode": "isotropic"
+        }
+      },
+      "saved_array_paths": {
+        "level_1_ball_representation.npy": "results/dlpfc_shared_parameter_tuning_20260823/final_shared_config/151673/level_1_ball_representation.npy",
+        "level_1_clusters.npy": "results/dlpfc_shared_parameter_tuning_20260823/final_shared_config/151673/level_1_clusters.npy",
+        "spot_probabilities.npy": "results/dlpfc_shared_parameter_tuning_20260823/final_shared_config/151673/spot_probabilities.npy",
+        "hierarchy.json": "results/dlpfc_shared_parameter_tuning_20260823/final_shared_config/151673/hierarchy.json"
+      }
+    },
+    {
+      "canonical_id": "DLPFC/151674",
+      "cohort": "DLPFC",
+      "dataset": "151674",
+      "seed": 0,
+      "n_spots": 3635,
+      "target_k": 7,
+      "predicted_k": 7,
+      "ARI": 0.563748948139944,
+      "NMI": 0.6951596303082217,
+      "source_run_dir": "results/dlpfc_shared_parameter_tuning_20260823/final_shared_config/151674",
+      "config_path": "results/dlpfc_shared_parameter_tuning_20260823/final_shared_config/151674/run_config.yaml",
+      "prediction_path": "results/dlpfc_shared_parameter_tuning_20260823/final_shared_config/151674/spot_clusters.csv",
+      "metrics_path": "results/dlpfc_shared_parameter_tuning_20260823/final_shared_config/151674/metrics.json",
+      "frozen_config_path": "results/revision_unified_20261208/configs/DLPFC__151674__seed0.yaml",
+      "sha256": {
+        "config": "238ac4edb37a459d6ee6a663cc1f43a879e6efa2bb56624dad8b50b1578d20d4",
+        "prediction": "28c35d8b1f97caebc7ce6f996e6c89643101b07c5c5e367797613d556184553d",
+        "metrics": "1fabf5c473af1bc235875e543af234146fa1a5490f5b4eb5e60ecfe9d5076a5d"
+      },
+      "truth_source": {
+        "path": "E:\\研究数据\\单细胞-空转源码\\Spatial-MGCN-master\\Spatial-MGCN-master\\generate_data\\DLPFC\\151674\\Spatial_MGCN.h5ad",
+        "label_key": "ground",
+        "aligned_labels_sha256": "c01d37948f42af7680c16a5a6cc85585a0d72ef0eca204ecc01c7d4f293e66cb"
+      },
+      "metrics_recomputed_from_saved_prediction": true,
+      "model": {
+        "preprocessing_seed": 42,
+        "clustering_seed": 0,
+        "known_K": 7,
+        "n_clusters_config_value": "auto",
+        "pipeline_mode": "hierarchical_expression",
+        "representation": {
+          "mode": "mean",
+          "input": "features"
+        },
+        "preprocessing": {
+          "n_components": 40,
+          "max_input_genes": 3000,
+          "spatial_neighbors": 6,
+          "diffusion_steps": 2,
+          "normalize_counts": "auto",
+          "pca_whiten_power": 1.0
+        },
+        "hierarchy": {
+          "target_counts": [
+            300,
+            150,
+            75
+          ],
+          "spatial_neighbors": 8,
+          "expression_weight": 0.03
+        },
+        "clustering": {
+          "n_clusters": "auto",
+          "seed": 0,
+          "dec_iterations": 0,
+          "dec_learning_rate": 0.01,
+          "dec_spatial_weight": 0.05,
+          "potts_iterations": 0,
+          "use_ball_size_weights": false,
+          "spatial_feature_weight": 0.0
+        },
+        "hierarchical_consensus": {
+          "enabled": true,
+          "hierarchy_weight": 0.025
+        },
+        "propagation": {
+          "n_candidates": 5,
+          "temperature": 0.2,
+          "diffusion_iterations": 6,
+          "restart_probability": 0.25,
+          "diffusion_mode": "isotropic"
+        }
+      },
+      "saved_array_paths": {
+        "level_1_ball_representation.npy": "results/dlpfc_shared_parameter_tuning_20260823/final_shared_config/151674/level_1_ball_representation.npy",
+        "level_1_clusters.npy": "results/dlpfc_shared_parameter_tuning_20260823/final_shared_config/151674/level_1_clusters.npy",
+        "spot_probabilities.npy": "results/dlpfc_shared_parameter_tuning_20260823/final_shared_config/151674/spot_probabilities.npy",
+        "hierarchy.json": "results/dlpfc_shared_parameter_tuning_20260823/final_shared_config/151674/hierarchy.json"
+      }
+    },
+    {
+      "canonical_id": "DLPFC/151675",
+      "cohort": "DLPFC",
+      "dataset": "151675",
+      "seed": 0,
+      "n_spots": 3566,
+      "target_k": 7,
+      "predicted_k": 7,
+      "ARI": 0.6058332870204621,
+      "NMI": 0.717889736254531,
+      "source_run_dir": "results/dlpfc_shared_parameter_tuning_20260823/final_shared_config/151675",
+      "config_path": "results/dlpfc_shared_parameter_tuning_20260823/final_shared_config/151675/run_config.yaml",
+      "prediction_path": "results/dlpfc_shared_parameter_tuning_20260823/final_shared_config/151675/spot_clusters.csv",
+      "metrics_path": "results/dlpfc_shared_parameter_tuning_20260823/final_shared_config/151675/metrics.json",
+      "frozen_config_path": "results/revision_unified_20261208/configs/DLPFC__151675__seed0.yaml",
+      "sha256": {
+        "config": "eae47bed4d1fc835b4a684dc077bc0f6292234c4095f772fac28a8f43a319b63",
+        "prediction": "3d3ebae7502c98cf4aea1d7d58e52bcd2444fdac1bdce892214985e0078b1479",
+        "metrics": "b85b27d52fe3d8528efd5db090ad295175d39113b6eef21424ddcddb83da8ed7"
+      },
+      "truth_source": {
+        "path": "E:\\研究数据\\单细胞-空转源码\\Spatial-MGCN-master\\Spatial-MGCN-master\\generate_data\\DLPFC\\151675\\Spatial_MGCN.h5ad",
+        "label_key": "ground",
+        "aligned_labels_sha256": "92236302f732251e2bc431f84c45a7ecbbda3d6bf53b019d03c5ac832ef053c7"
+      },
+      "metrics_recomputed_from_saved_prediction": true,
+      "model": {
+        "preprocessing_seed": 42,
+        "clustering_seed": 0,
+        "known_K": 7,
+        "n_clusters_config_value": "auto",
+        "pipeline_mode": "hierarchical_expression",
+        "representation": {
+          "mode": "mean",
+          "input": "features"
+        },
+        "preprocessing": {
+          "n_components": 40,
+          "max_input_genes": 3000,
+          "spatial_neighbors": 6,
+          "diffusion_steps": 2,
+          "normalize_counts": "auto",
+          "pca_whiten_power": 1.0
+        },
+        "hierarchy": {
+          "target_counts": [
+            300,
+            150,
+            75
+          ],
+          "spatial_neighbors": 8,
+          "expression_weight": 0.03
+        },
+        "clustering": {
+          "n_clusters": "auto",
+          "seed": 0,
+          "dec_iterations": 0,
+          "dec_learning_rate": 0.01,
+          "dec_spatial_weight": 0.05,
+          "potts_iterations": 0,
+          "use_ball_size_weights": false,
+          "spatial_feature_weight": 0.0
+        },
+        "hierarchical_consensus": {
+          "enabled": true,
+          "hierarchy_weight": 0.025
+        },
+        "propagation": {
+          "n_candidates": 5,
+          "temperature": 0.2,
+          "diffusion_iterations": 6,
+          "restart_probability": 0.25,
+          "diffusion_mode": "isotropic"
+        }
+      },
+      "saved_array_paths": {
+        "level_1_ball_representation.npy": "results/dlpfc_shared_parameter_tuning_20260823/final_shared_config/151675/level_1_ball_representation.npy",
+        "level_1_clusters.npy": "results/dlpfc_shared_parameter_tuning_20260823/final_shared_config/151675/level_1_clusters.npy",
+        "spot_probabilities.npy": "results/dlpfc_shared_parameter_tuning_20260823/final_shared_config/151675/spot_probabilities.npy",
+        "hierarchy.json": "results/dlpfc_shared_parameter_tuning_20260823/final_shared_config/151675/hierarchy.json"
+      }
+    },
+    {
+      "canonical_id": "DLPFC/151676",
+      "cohort": "DLPFC",
+      "dataset": "151676",
+      "seed": 0,
+      "n_spots": 3431,
+      "target_k": 7,
+      "predicted_k": 7,
+      "ARI": 0.5958775047713735,
+      "NMI": 0.6943215776202701,
+      "source_run_dir": "results/dlpfc_shared_parameter_tuning_20260823/final_shared_config/151676",
+      "config_path": "results/dlpfc_shared_parameter_tuning_20260823/final_shared_config/151676/run_config.yaml",
+      "prediction_path": "results/dlpfc_shared_parameter_tuning_20260823/final_shared_config/151676/spot_clusters.csv",
+      "metrics_path": "results/dlpfc_shared_parameter_tuning_20260823/final_shared_config/151676/metrics.json",
+      "frozen_config_path": "results/revision_unified_20261208/configs/DLPFC__151676__seed0.yaml",
+      "sha256": {
+        "config": "546d955bc321dbc6344c0329e9b316049dd545ee7d239523b8bb2d5150a5fd3c",
+        "prediction": "766d359aa4a8bb152767eee3be752ae4ad407c3ff4fe36ef1cf0bd1a19e6e217",
+        "metrics": "fd98e1f7a134f3528c2fdac152c4217bd47bca96949cff07d1a5e2a46e81962b"
+      },
+      "truth_source": {
+        "path": "E:\\研究数据\\单细胞-空转源码\\Spatial-MGCN-master\\Spatial-MGCN-master\\generate_data\\DLPFC\\151676\\Spatial_MGCN.h5ad",
+        "label_key": "ground",
+        "aligned_labels_sha256": "c001b427c62ca54f5c28d4349330cf8a4b09297e7f0da41105536d62c74455b3"
+      },
+      "metrics_recomputed_from_saved_prediction": true,
+      "model": {
+        "preprocessing_seed": 42,
+        "clustering_seed": 0,
+        "known_K": 7,
+        "n_clusters_config_value": "auto",
+        "pipeline_mode": "hierarchical_expression",
+        "representation": {
+          "mode": "mean",
+          "input": "features"
+        },
+        "preprocessing": {
+          "n_components": 40,
+          "max_input_genes": 3000,
+          "spatial_neighbors": 6,
+          "diffusion_steps": 2,
+          "normalize_counts": "auto",
+          "pca_whiten_power": 1.0
+        },
+        "hierarchy": {
+          "target_counts": [
+            300,
+            150,
+            75
+          ],
+          "spatial_neighbors": 8,
+          "expression_weight": 0.03
+        },
+        "clustering": {
+          "n_clusters": "auto",
+          "seed": 0,
+          "dec_iterations": 0,
+          "dec_learning_rate": 0.01,
+          "dec_spatial_weight": 0.05,
+          "potts_iterations": 0,
+          "use_ball_size_weights": false,
+          "spatial_feature_weight": 0.0
+        },
+        "hierarchical_consensus": {
+          "enabled": true,
+          "hierarchy_weight": 0.025
+        },
+        "propagation": {
+          "n_candidates": 5,
+          "temperature": 0.2,
+          "diffusion_iterations": 6,
+          "restart_probability": 0.25,
+          "diffusion_mode": "isotropic"
+        }
+      },
+      "saved_array_paths": {
+        "level_1_ball_representation.npy": "results/dlpfc_shared_parameter_tuning_20260823/final_shared_config/151676/level_1_ball_representation.npy",
+        "level_1_clusters.npy": "results/dlpfc_shared_parameter_tuning_20260823/final_shared_config/151676/level_1_clusters.npy",
+        "spot_probabilities.npy": "results/dlpfc_shared_parameter_tuning_20260823/final_shared_config/151676/spot_probabilities.npy",
+        "hierarchy.json": "results/dlpfc_shared_parameter_tuning_20260823/final_shared_config/151676/hierarchy.json"
+      }
+    },
+    {
+      "canonical_id": "HBC/Human_Breast_Cancer",
+      "cohort": "HBC",
+      "dataset": "Human_Breast_Cancer",
+      "seed": 0,
+      "n_spots": 3798,
+      "target_k": 20,
+      "predicted_k": 20,
+      "ARI": 0.6430476984384788,
+      "NMI": 0.7186600114232502,
+      "source_run_dir": "results/simple_hierarchical_fusion_full_benchmark_20260822/seed0/HBC/Human_Breast_Cancer",
+      "config_path": "results/simple_hierarchical_fusion_full_benchmark_20260822/seed0/HBC/Human_Breast_Cancer/run_config.yaml",
+      "prediction_path": "results/simple_hierarchical_fusion_full_benchmark_20260822/seed0/HBC/Human_Breast_Cancer/spot_clusters.csv",
+      "metrics_path": "results/simple_hierarchical_fusion_full_benchmark_20260822/seed0/HBC/Human_Breast_Cancer/metrics.json",
+      "frozen_config_path": "results/revision_unified_20261208/configs/HBC__Human_Breast_Cancer__seed0.yaml",
+      "sha256": {
+        "config": "4c293cc5a97cd564202ff7fbf1a6a9f4f481951fb5995e354c040c17b04dfa8e",
+        "prediction": "2582a2df1c5120629803f6a4e2aceeba3281380b08dcd3b15240787e12a0ea73",
+        "metrics": "bc2278a06d640e19d068e1729c4289dea2c2b0fcf9e740458ce64311d30387c6"
+      },
+      "truth_source": {
+        "path": "E:\\研究数据\\生信数据集\\STDatasets\\STCData\\STCData\\Human_Breast_Cancer\\metadata.tsv",
+        "label_key": "ground_truth",
+        "aligned_labels_sha256": "1c29e5890842c676f02461099e4dc69b7fa8bf1162f5bb2a9e5ba0c568d07b65"
+      },
+      "metrics_recomputed_from_saved_prediction": true,
+      "model": {
+        "preprocessing_seed": 42,
+        "clustering_seed": 0,
+        "known_K": 20,
+        "n_clusters_config_value": "auto",
+        "pipeline_mode": "hierarchical_expression",
+        "representation": {
+          "mode": "mean",
+          "input": "features"
+        },
+        "preprocessing": {
+          "n_components": 50,
+          "max_input_genes": 3000,
+          "spatial_neighbors": 4,
+          "diffusion_steps": 1,
+          "normalize_counts": "auto",
+          "pca_whiten_power": 0.75
+        },
+        "hierarchy": {
+          "target_counts": [
+            405,
+            202,
+            101
+          ],
+          "spatial_neighbors": 8,
+          "expression_weight": 0.1
+        },
+        "clustering": {
+          "n_clusters": "auto",
+          "seed": 0,
+          "dec_iterations": 0,
+          "dec_learning_rate": 0.01,
+          "dec_spatial_weight": 0.05,
+          "use_ball_size_weights": false,
+          "spatial_feature_weight": 0.0,
+          "potts_iterations": 0
+        },
+        "hierarchical_consensus": {
+          "enabled": true,
+          "hierarchy_weight": 0.025
+        },
+        "propagation": {
+          "n_candidates": 7,
+          "temperature": 0.2,
+          "diffusion_iterations": 6,
+          "restart_probability": 0.25,
+          "diffusion_mode": "isotropic"
+        }
+      },
+      "saved_array_paths": {
+        "level_1_ball_representation.npy": "results/simple_hierarchical_fusion_full_benchmark_20260822/seed0/HBC/Human_Breast_Cancer/level_1_ball_representation.npy",
+        "level_1_clusters.npy": "results/simple_hierarchical_fusion_full_benchmark_20260822/seed0/HBC/Human_Breast_Cancer/level_1_clusters.npy",
+        "spot_probabilities.npy": "results/simple_hierarchical_fusion_full_benchmark_20260822/seed0/HBC/Human_Breast_Cancer/spot_probabilities.npy",
+        "hierarchy.json": "results/simple_hierarchical_fusion_full_benchmark_20260822/seed0/HBC/Human_Breast_Cancer/hierarchy.json"
+      }
+    },
+    {
+      "canonical_id": "MBA/Mouse_Brain_Anterior_K52",
+      "cohort": "MBA",
+      "dataset": "Mouse_Brain_Anterior_K52",
+      "seed": 0,
+      "n_spots": 2695,
+      "target_k": 52,
+      "predicted_k": 52,
+      "ARI": 0.4762302233621171,
+      "NMI": 0.7414519192606187,
+      "source_run_dir": "results/simple_hierarchical_fusion_full_benchmark_20260822/seed0/MBA/Mouse_Brain_Anterior_K52",
+      "config_path": "results/simple_hierarchical_fusion_full_benchmark_20260822/seed0/MBA/Mouse_Brain_Anterior_K52/run_config.yaml",
+      "prediction_path": "results/simple_hierarchical_fusion_full_benchmark_20260822/seed0/MBA/Mouse_Brain_Anterior_K52/spot_clusters.csv",
+      "metrics_path": "results/simple_hierarchical_fusion_full_benchmark_20260822/seed0/MBA/Mouse_Brain_Anterior_K52/metrics.json",
+      "frozen_config_path": "results/revision_unified_20261208/configs/MBA__Mouse_Brain_Anterior_K52__seed0.yaml",
+      "sha256": {
+        "config": "99489396ad3ef7d4d6efc49ca3928c2de72535029b0c34197ed1afac0a6a4262",
+        "prediction": "457603088f8e059836ba293bd2519faef3180c3f7c8983218c403b860261c98b",
+        "metrics": "fcd18e7488e274dff6c9a5e4cd4bd1d2c4c684eba68c31202b58560e9b90e2cd"
+      },
+      "truth_source": {
+        "path": "E:\\研究数据\\生信数据集\\STDatasets\\STCData\\STCData\\Mouse_Brain_Anterior\\metadata.tsv",
+        "label_key": "ground_truth",
+        "aligned_labels_sha256": "0bffe07e1bd5272a30b3900fae6f7b66079a73ed2c28fa98a6cf8e8bb521dfe7"
+      },
+      "metrics_recomputed_from_saved_prediction": true,
+      "model": {
+        "preprocessing_seed": 42,
+        "clustering_seed": 0,
+        "known_K": 52,
+        "n_clusters_config_value": 52,
+        "pipeline_mode": "hierarchical_expression",
+        "representation": {
+          "mode": "mean",
+          "input": "features"
+        },
+        "preprocessing": {
+          "n_components": 50,
+          "max_input_genes": 3000,
+          "spatial_neighbors": 8,
+          "diffusion_steps": 2,
+          "normalize_counts": "auto",
+          "pca_whiten_power": 0.85
+        },
+        "hierarchy": {
+          "target_counts": [
+            220,
+            110,
+            60
+          ],
+          "spatial_neighbors": 8,
+          "expression_weight": 0.03
+        },
+        "clustering": {
+          "n_clusters": 52,
+          "seed": 0,
+          "dec_iterations": 0,
+          "dec_learning_rate": 0.01,
+          "dec_spatial_weight": 0.05,
+          "use_ball_size_weights": false,
+          "spatial_feature_weight": 0.0,
+          "potts_iterations": 0
+        },
+        "hierarchical_consensus": {
+          "enabled": true,
+          "hierarchy_weight": 0.025
+        },
+        "propagation": {
+          "n_candidates": 15,
+          "temperature": 0.2,
+          "diffusion_iterations": 3,
+          "restart_probability": 0.3,
+          "diffusion_mode": "isotropic"
+        }
+      },
+      "saved_array_paths": {
+        "level_1_ball_representation.npy": "results/simple_hierarchical_fusion_full_benchmark_20260822/seed0/MBA/Mouse_Brain_Anterior_K52/level_1_ball_representation.npy",
+        "level_1_clusters.npy": "results/simple_hierarchical_fusion_full_benchmark_20260822/seed0/MBA/Mouse_Brain_Anterior_K52/level_1_clusters.npy",
+        "spot_probabilities.npy": "results/simple_hierarchical_fusion_full_benchmark_20260822/seed0/MBA/Mouse_Brain_Anterior_K52/spot_probabilities.npy",
+        "hierarchy.json": "results/simple_hierarchical_fusion_full_benchmark_20260822/seed0/MBA/Mouse_Brain_Anterior_K52/hierarchy.json"
+      }
+    },
+    {
+      "canonical_id": "MOSTA/MOSTA_E9.5_E1S1",
+      "cohort": "MOSTA",
+      "dataset": "MOSTA_E9.5_E1S1",
+      "seed": 0,
+      "n_spots": 5913,
+      "target_k": 12,
+      "predicted_k": 12,
+      "ARI": 0.3444806265027042,
+      "NMI": 0.5712340215144939,
+      "source_run_dir": "results/simple_hierarchical_fusion_full_benchmark_20260822/seed0/MOSTA/MOSTA_E9.5_E1S1",
+      "config_path": "results/simple_hierarchical_fusion_full_benchmark_20260822/seed0/MOSTA/MOSTA_E9.5_E1S1/run_config.yaml",
+      "prediction_path": "results/simple_hierarchical_fusion_full_benchmark_20260822/seed0/MOSTA/MOSTA_E9.5_E1S1/spot_clusters.csv",
+      "metrics_path": "results/simple_hierarchical_fusion_full_benchmark_20260822/seed0/MOSTA/MOSTA_E9.5_E1S1/metrics.json",
+      "frozen_config_path": "results/revision_unified_20261208/configs/MOSTA__MOSTA_E9.5_E1S1__seed0.yaml",
+      "sha256": {
+        "config": "dc0e88027a18fbfac3814f10d4fda5bc1b7cd86dc859b77f3dac7eee35d7151b",
+        "prediction": "7bc9e217bd00fedb70c61f0cddc2d1eac4836948b1972faed4bfb4953a8d5765",
+        "metrics": "0bac3a4a72a500239c5a991d614c92da914e8563b7d9a0e1ded1bd3a303dcacc"
+      },
+      "truth_source": {
+        "path": "E:\\研究数据\\生信数据集\\STDatasets\\STCData\\STCData\\E9.5_E1S1.MOSTA.h5ad",
+        "label_key": "annotation",
+        "aligned_labels_sha256": "c4ee4f7c15b452f645fc1b65647bdb410cb08174592f25deb40e24240b0dd33c"
+      },
+      "metrics_recomputed_from_saved_prediction": true,
+      "model": {
+        "preprocessing_seed": 42,
+        "clustering_seed": 0,
+        "known_K": 12,
+        "n_clusters_config_value": "auto",
+        "pipeline_mode": "hierarchical_expression",
+        "representation": {
+          "mode": "mean",
+          "input": "features"
+        },
+        "preprocessing": {
+          "n_components": 50,
+          "max_input_genes": 3000,
+          "spatial_neighbors": 6,
+          "diffusion_steps": 2,
+          "normalize_counts": "auto",
+          "pca_whiten_power": 1.0
+        },
+        "hierarchy": {
+          "target_counts": [
+            400,
+            200,
+            100
+          ],
+          "spatial_neighbors": 8,
+          "expression_weight": 0.03
+        },
+        "clustering": {
+          "n_clusters": "auto",
+          "seed": 0,
+          "dec_iterations": 0,
+          "dec_learning_rate": 0.01,
+          "dec_spatial_weight": 0.05,
+          "use_ball_size_weights": false,
+          "spatial_feature_weight": 0.0,
+          "potts_iterations": 0
+        },
+        "hierarchical_consensus": {
+          "enabled": true,
+          "hierarchy_weight": 0.025
+        },
+        "propagation": {
+          "n_candidates": 5,
+          "temperature": 0.1,
+          "diffusion_iterations": 0,
+          "restart_probability": 0.3,
+          "diffusion_mode": "isotropic"
+        }
+      },
+      "saved_array_paths": {
+        "level_1_ball_representation.npy": "results/simple_hierarchical_fusion_full_benchmark_20260822/seed0/MOSTA/MOSTA_E9.5_E1S1/level_1_ball_representation.npy",
+        "level_1_clusters.npy": "results/simple_hierarchical_fusion_full_benchmark_20260822/seed0/MOSTA/MOSTA_E9.5_E1S1/level_1_clusters.npy",
+        "spot_probabilities.npy": "results/simple_hierarchical_fusion_full_benchmark_20260822/seed0/MOSTA/MOSTA_E9.5_E1S1/spot_probabilities.npy",
+        "hierarchy.json": "results/simple_hierarchical_fusion_full_benchmark_20260822/seed0/MOSTA/MOSTA_E9.5_E1S1/hierarchy.json"
+      }
+    },
+    {
+      "canonical_id": "STARmap/STARmap_visual_cortex",
+      "cohort": "STARmap",
+      "dataset": "STARmap_visual_cortex",
+      "seed": 0,
+      "n_spots": 1207,
+      "target_k": 7,
+      "predicted_k": 7,
+      "ARI": 0.62288662063126,
+      "NMI": 0.7154351227366278,
+      "source_run_dir": "results/simple_hierarchical_fusion_full_benchmark_20260822/seed0/STARmap/STARmap_visual_cortex",
+      "config_path": "results/simple_hierarchical_fusion_full_benchmark_20260822/seed0/STARmap/STARmap_visual_cortex/run_config.yaml",
+      "prediction_path": "results/simple_hierarchical_fusion_full_benchmark_20260822/seed0/STARmap/STARmap_visual_cortex/spot_clusters.csv",
+      "metrics_path": "results/simple_hierarchical_fusion_full_benchmark_20260822/seed0/STARmap/STARmap_visual_cortex/metrics.json",
+      "frozen_config_path": "results/revision_unified_20261208/configs/STARmap__STARmap_visual_cortex__seed0.yaml",
+      "sha256": {
+        "config": "7846666439f62e47f056cef5b4d7c27d2571c34b64f634bd2c2d4ab5f400c4f7",
+        "prediction": "3ac2b807cc78435bfaece1ebc9d08f50e3ae2984669c507490d1af8d19b29703",
+        "metrics": "d081f3063c8956df0a827f9d551e0659d195781df3562a5514b24389d26364eb"
+      },
+      "truth_source": {
+        "path": "E:\\研究数据\\生信数据集\\STDatasets\\STCData\\STCData\\STARmap_mouse_visual_cortex\\STARmap_20180505_BY3_1k.h5ad",
+        "label_key": "label",
+        "aligned_labels_sha256": "7489ddd315ed10ab71c0f53cee173e3f2eb244c024d40e695f2ce7cce646fd54"
+      },
+      "metrics_recomputed_from_saved_prediction": true,
+      "model": {
+        "preprocessing_seed": 42,
+        "clustering_seed": 0,
+        "known_K": 7,
+        "n_clusters_config_value": "auto",
+        "pipeline_mode": "hierarchical_expression",
+        "representation": {
+          "mode": "mean",
+          "input": "features"
+        },
+        "preprocessing": {
+          "n_components": 50,
+          "max_input_genes": 3000,
+          "spatial_neighbors": 6,
+          "diffusion_steps": 0,
+          "normalize_counts": "auto",
+          "pca_whiten_power": 1.0
+        },
+        "hierarchy": {
+          "target_counts": [
+            162,
+            81,
+            40
+          ],
+          "spatial_neighbors": 8,
+          "expression_weight": 0.03
+        },
+        "clustering": {
+          "n_clusters": "auto",
+          "seed": 0,
+          "dec_iterations": 0,
+          "dec_learning_rate": 0.01,
+          "dec_spatial_weight": 0.05,
+          "use_ball_size_weights": false,
+          "spatial_feature_weight": 0.0,
+          "potts_iterations": 0
+        },
+        "hierarchical_consensus": {
+          "enabled": true,
+          "hierarchy_weight": 0.025
+        },
+        "propagation": {
+          "n_candidates": 5,
+          "temperature": 0.35,
+          "diffusion_iterations": 8,
+          "restart_probability": 0.25,
+          "diffusion_mode": "isotropic"
+        }
+      },
+      "saved_array_paths": {
+        "level_1_ball_representation.npy": "results/simple_hierarchical_fusion_full_benchmark_20260822/seed0/STARmap/STARmap_visual_cortex/level_1_ball_representation.npy",
+        "level_1_clusters.npy": "results/simple_hierarchical_fusion_full_benchmark_20260822/seed0/STARmap/STARmap_visual_cortex/level_1_clusters.npy",
+        "spot_probabilities.npy": "results/simple_hierarchical_fusion_full_benchmark_20260822/seed0/STARmap/STARmap_visual_cortex/spot_probabilities.npy",
+        "hierarchy.json": "results/simple_hierarchical_fusion_full_benchmark_20260822/seed0/STARmap/STARmap_visual_cortex/hierarchy.json"
+      }
+    },
+    {
+      "canonical_id": "mPFC/BZ14",
+      "cohort": "mPFC",
+      "dataset": "BZ14",
+      "seed": 0,
+      "n_spots": 1088,
+      "target_k": 4,
+      "predicted_k": 4,
+      "ARI": 0.8426831726032104,
+      "NMI": 0.7742620884365752,
+      "source_run_dir": "results/simple_hierarchical_fusion_full_benchmark_20260822/seed0/mPFC/BZ14",
+      "config_path": "results/simple_hierarchical_fusion_full_benchmark_20260822/seed0/mPFC/BZ14/run_config.yaml",
+      "prediction_path": "results/simple_hierarchical_fusion_full_benchmark_20260822/seed0/mPFC/BZ14/spot_clusters.csv",
+      "metrics_path": "results/simple_hierarchical_fusion_full_benchmark_20260822/seed0/mPFC/BZ14/metrics.json",
+      "frozen_config_path": "results/revision_unified_20261208/configs/mPFC__BZ14__seed0.yaml",
+      "sha256": {
+        "config": "f1d887ce8602ad8b0258435c1c769b44e5a42d06601f035f7c82c32779994fa2",
+        "prediction": "7f5c0890a260874a723e1e9085fb3ab7c5b97c7ddb68fecac5cbe98ea696b3b8",
+        "metrics": "5c41a59645a43fa6106250d8163c973fc1b4bd3d8f54c26c3e11afeacd2c7457"
+      },
+      "truth_source": {
+        "path": "C:\\Users\\pavel\\Desktop\\当前研究\\HGB-ST\\data\\stransfer_external\\mPFC\\20180424_BZ14_control.h5ad",
+        "label_key": "region",
+        "aligned_labels_sha256": "d37621371a2ed318d937d4437564c73ff0a4534fc8fa1622ec41582bcabdf57a"
+      },
+      "metrics_recomputed_from_saved_prediction": true,
+      "model": {
+        "preprocessing_seed": 42,
+        "clustering_seed": 0,
+        "known_K": 4,
+        "n_clusters_config_value": 4,
+        "pipeline_mode": "hierarchical_expression",
+        "representation": {
+          "mode": "mean",
+          "input": "features"
+        },
+        "preprocessing": {
+          "n_components": 50,
+          "max_input_genes": 166,
+          "spatial_neighbors": 6,
+          "diffusion_steps": 0,
+          "normalize_counts": "auto",
+          "pca_whiten_power": 1.0
+        },
+        "hierarchy": {
+          "target_counts": [
+            160,
+            80,
+            40
+          ],
+          "spatial_neighbors": 8,
+          "expression_weight": 0.03
+        },
+        "clustering": {
+          "n_clusters": 4,
+          "seed": 0,
+          "dec_iterations": 0,
+          "dec_learning_rate": 0.01,
+          "dec_spatial_weight": 0.05,
+          "potts_iterations": 0,
+          "use_ball_size_weights": false,
+          "spatial_feature_weight": 0.0
+        },
+        "hierarchical_consensus": {
+          "enabled": true,
+          "hierarchy_weight": 0.025
+        },
+        "propagation": {
+          "n_candidates": 5,
+          "temperature": 0.35,
+          "diffusion_iterations": 8,
+          "restart_probability": 0.25,
+          "diffusion_mode": "isotropic"
+        }
+      },
+      "saved_array_paths": {
+        "level_1_ball_representation.npy": "results/simple_hierarchical_fusion_full_benchmark_20260822/seed0/mPFC/BZ14/level_1_ball_representation.npy",
+        "level_1_clusters.npy": "results/simple_hierarchical_fusion_full_benchmark_20260822/seed0/mPFC/BZ14/level_1_clusters.npy",
+        "spot_probabilities.npy": "results/simple_hierarchical_fusion_full_benchmark_20260822/seed0/mPFC/BZ14/spot_probabilities.npy",
+        "hierarchy.json": "results/simple_hierarchical_fusion_full_benchmark_20260822/seed0/mPFC/BZ14/hierarchy.json"
+      }
+    },
+    {
+      "canonical_id": "mPFC/BZ5",
+      "cohort": "mPFC",
+      "dataset": "BZ5",
+      "seed": 0,
+      "n_spots": 1049,
+      "target_k": 4,
+      "predicted_k": 4,
+      "ARI": 0.8750133417520644,
+      "NMI": 0.8494153567692607,
+      "source_run_dir": "results/simple_hierarchical_fusion_full_benchmark_20260822/seed0/mPFC/BZ5",
+      "config_path": "results/simple_hierarchical_fusion_full_benchmark_20260822/seed0/mPFC/BZ5/run_config.yaml",
+      "prediction_path": "results/simple_hierarchical_fusion_full_benchmark_20260822/seed0/mPFC/BZ5/spot_clusters.csv",
+      "metrics_path": "results/simple_hierarchical_fusion_full_benchmark_20260822/seed0/mPFC/BZ5/metrics.json",
+      "frozen_config_path": "results/revision_unified_20261208/configs/mPFC__BZ5__seed0.yaml",
+      "sha256": {
+        "config": "322b21e61815ee22c391201b925c00f1944fb5450f769f78c8ceb445c5aa3df4",
+        "prediction": "23c7029ebf557041ac46b28768b457dc8cbfd913c316e07f7747f2f0eeb75a54",
+        "metrics": "9072035d606dd770176650c726f74b962b60604806a110e809d77172a5c7fa6a"
+      },
+      "truth_source": {
+        "path": "C:\\Users\\pavel\\Desktop\\当前研究\\HGB-ST\\data\\stransfer_external\\mPFC\\20180417_BZ5_control.h5ad",
+        "label_key": "region",
+        "aligned_labels_sha256": "9c83e97a226af5c0a921f4a4a09e970ab0675d3f6eb60ca9329cfe532501d303"
+      },
+      "metrics_recomputed_from_saved_prediction": true,
+      "model": {
+        "preprocessing_seed": 42,
+        "clustering_seed": 0,
+        "known_K": 4,
+        "n_clusters_config_value": 4,
+        "pipeline_mode": "hierarchical_expression",
+        "representation": {
+          "mode": "mean",
+          "input": "features"
+        },
+        "preprocessing": {
+          "n_components": 50,
+          "max_input_genes": 166,
+          "spatial_neighbors": 6,
+          "diffusion_steps": 0,
+          "normalize_counts": "auto",
+          "pca_whiten_power": 1.0
+        },
+        "hierarchy": {
+          "target_counts": [
+            160,
+            80,
+            40
+          ],
+          "spatial_neighbors": 8,
+          "expression_weight": 0.03
+        },
+        "clustering": {
+          "n_clusters": 4,
+          "seed": 0,
+          "dec_iterations": 0,
+          "dec_learning_rate": 0.01,
+          "dec_spatial_weight": 0.05,
+          "potts_iterations": 0,
+          "use_ball_size_weights": false,
+          "spatial_feature_weight": 0.0
+        },
+        "hierarchical_consensus": {
+          "enabled": true,
+          "hierarchy_weight": 0.025
+        },
+        "propagation": {
+          "n_candidates": 5,
+          "temperature": 0.35,
+          "diffusion_iterations": 8,
+          "restart_probability": 0.25,
+          "diffusion_mode": "isotropic"
+        }
+      },
+      "saved_array_paths": {
+        "level_1_ball_representation.npy": "results/simple_hierarchical_fusion_full_benchmark_20260822/seed0/mPFC/BZ5/level_1_ball_representation.npy",
+        "level_1_clusters.npy": "results/simple_hierarchical_fusion_full_benchmark_20260822/seed0/mPFC/BZ5/level_1_clusters.npy",
+        "spot_probabilities.npy": "results/simple_hierarchical_fusion_full_benchmark_20260822/seed0/mPFC/BZ5/spot_probabilities.npy",
+        "hierarchy.json": "results/simple_hierarchical_fusion_full_benchmark_20260822/seed0/mPFC/BZ5/hierarchy.json"
+      }
+    },
+    {
+      "canonical_id": "mPFC/BZ9",
+      "cohort": "mPFC",
+      "dataset": "BZ9",
+      "seed": 0,
+      "n_spots": 1053,
+      "target_k": 4,
+      "predicted_k": 4,
+      "ARI": 0.5305992355348472,
+      "NMI": 0.6129877369212061,
+      "source_run_dir": "results/simple_hierarchical_fusion_full_benchmark_20260822/seed0/mPFC/BZ9",
+      "config_path": "results/simple_hierarchical_fusion_full_benchmark_20260822/seed0/mPFC/BZ9/run_config.yaml",
+      "prediction_path": "results/simple_hierarchical_fusion_full_benchmark_20260822/seed0/mPFC/BZ9/spot_clusters.csv",
+      "metrics_path": "results/simple_hierarchical_fusion_full_benchmark_20260822/seed0/mPFC/BZ9/metrics.json",
+      "frozen_config_path": "results/revision_unified_20261208/configs/mPFC__BZ9__seed0.yaml",
+      "sha256": {
+        "config": "a0a1cf80807ce80fdfcec962dc3c0a03c4d119d8615befa76d8fb849831c0a5b",
+        "prediction": "0bdb89b93647ef78dccc805c08334876fa39f669f3c80d95587cea21dd92696f",
+        "metrics": "a806f00e3930d9d7f52f3cb43fc5a0e6d8f8dd64d5359a9ca960ec6311f5f8d4"
+      },
+      "truth_source": {
+        "path": "C:\\Users\\pavel\\Desktop\\当前研究\\HGB-ST\\data\\stransfer_external\\mPFC\\20180419_BZ9_control.h5ad",
+        "label_key": "region",
+        "aligned_labels_sha256": "7d5abfcae70daed9d3a1b8c08591516de9d7ee4f580079143ec4e8c0723330ff"
+      },
+      "metrics_recomputed_from_saved_prediction": true,
+      "model": {
+        "preprocessing_seed": 42,
+        "clustering_seed": 0,
+        "known_K": 4,
+        "n_clusters_config_value": 4,
+        "pipeline_mode": "hierarchical_expression",
+        "representation": {
+          "mode": "mean",
+          "input": "features"
+        },
+        "preprocessing": {
+          "n_components": 50,
+          "max_input_genes": 166,
+          "spatial_neighbors": 6,
+          "diffusion_steps": 0,
+          "normalize_counts": "auto",
+          "pca_whiten_power": 1.0
+        },
+        "hierarchy": {
+          "target_counts": [
+            160,
+            80,
+            40
+          ],
+          "spatial_neighbors": 8,
+          "expression_weight": 0.03
+        },
+        "clustering": {
+          "n_clusters": 4,
+          "seed": 0,
+          "dec_iterations": 0,
+          "dec_learning_rate": 0.01,
+          "dec_spatial_weight": 0.05,
+          "potts_iterations": 0,
+          "use_ball_size_weights": false,
+          "spatial_feature_weight": 0.0
+        },
+        "hierarchical_consensus": {
+          "enabled": true,
+          "hierarchy_weight": 0.025
+        },
+        "propagation": {
+          "n_candidates": 5,
+          "temperature": 0.35,
+          "diffusion_iterations": 8,
+          "restart_probability": 0.25,
+          "diffusion_mode": "isotropic"
+        }
+      },
+      "saved_array_paths": {
+        "level_1_ball_representation.npy": "results/simple_hierarchical_fusion_full_benchmark_20260822/seed0/mPFC/BZ9/level_1_ball_representation.npy",
+        "level_1_clusters.npy": "results/simple_hierarchical_fusion_full_benchmark_20260822/seed0/mPFC/BZ9/level_1_clusters.npy",
+        "spot_probabilities.npy": "results/simple_hierarchical_fusion_full_benchmark_20260822/seed0/mPFC/BZ9/spot_probabilities.npy",
+        "hierarchy.json": "results/simple_hierarchical_fusion_full_benchmark_20260822/seed0/mPFC/BZ9/hierarchy.json"
+      }
+    },
+    {
+      "canonical_id": "HPR/MERFISH_0.04",
+      "cohort": "HPR",
+      "dataset": "MERFISH_0.04",
+      "seed": 0,
+      "n_spots": 5488,
+      "target_k": 8,
+      "predicted_k": 8,
+      "ARI": 0.5108763786368535,
+      "NMI": 0.5938726566548425,
+      "source_run_dir": "results/simple_hierarchical_fusion_full_benchmark_20260822/seed0/HPR/MERFISH_0.04",
+      "config_path": "results/simple_hierarchical_fusion_full_benchmark_20260822/seed0/HPR/MERFISH_0.04/run_config.yaml",
+      "prediction_path": "results/simple_hierarchical_fusion_full_benchmark_20260822/seed0/HPR/MERFISH_0.04/spot_clusters.csv",
+      "metrics_path": "results/simple_hierarchical_fusion_full_benchmark_20260822/seed0/HPR/MERFISH_0.04/metrics.json",
+      "frozen_config_path": "results/revision_unified_20261208/configs/HPR__MERFISH_0.04__seed0.yaml",
+      "sha256": {
+        "config": "457ba28f30cb82b0efad2696a30f786f89086b9492b0f79d39c58ea6fa8692e9",
+        "prediction": "ad63c50bc22f24971cc8eb0181f7225c6a927b96e9e98db37f9e918cab65cc79",
+        "metrics": "35ddba96a28a4e4e61b60dcd46bf10e77e2b346fc8e7fbc95fffd3357350e6aa"
+      },
+      "truth_source": {
+        "path": "C:\\Users\\pavel\\Desktop\\当前研究\\HGB-ST\\data\\stransfer_external\\HPR\\MERFISH_0.04.h5ad",
+        "label_key": "domain",
+        "aligned_labels_sha256": "267fc4743574477a844e0b382d5e4bde42b88ced11672f05ca17acacf0681c7e"
+      },
+      "metrics_recomputed_from_saved_prediction": true,
+      "model": {
+        "preprocessing_seed": 42,
+        "clustering_seed": 0,
+        "known_K": 8,
+        "n_clusters_config_value": 8,
+        "pipeline_mode": "hierarchical_expression",
+        "representation": {
+          "mode": "mean",
+          "input": "features"
+        },
+        "preprocessing": {
+          "n_components": 50,
+          "max_input_genes": 155,
+          "spatial_neighbors": 6,
+          "diffusion_steps": 0,
+          "normalize_counts": "auto",
+          "pca_whiten_power": 1.0
+        },
+        "hierarchy": {
+          "target_counts": [
+            450,
+            225,
+            110
+          ],
+          "spatial_neighbors": 8,
+          "expression_weight": 0.03
+        },
+        "clustering": {
+          "n_clusters": 8,
+          "seed": 0,
+          "dec_iterations": 0,
+          "dec_learning_rate": 0.01,
+          "dec_spatial_weight": 0.05,
+          "potts_iterations": 0,
+          "use_ball_size_weights": false,
+          "spatial_feature_weight": 0.0
+        },
+        "hierarchical_consensus": {
+          "enabled": true,
+          "hierarchy_weight": 0.025
+        },
+        "propagation": {
+          "n_candidates": 5,
+          "temperature": 0.25,
+          "diffusion_iterations": 6,
+          "restart_probability": 0.25,
+          "diffusion_mode": "isotropic"
+        }
+      },
+      "saved_array_paths": {
+        "level_1_ball_representation.npy": "results/simple_hierarchical_fusion_full_benchmark_20260822/seed0/HPR/MERFISH_0.04/level_1_ball_representation.npy",
+        "level_1_clusters.npy": "results/simple_hierarchical_fusion_full_benchmark_20260822/seed0/HPR/MERFISH_0.04/level_1_clusters.npy",
+        "spot_probabilities.npy": "results/simple_hierarchical_fusion_full_benchmark_20260822/seed0/HPR/MERFISH_0.04/spot_probabilities.npy",
+        "hierarchy.json": "results/simple_hierarchical_fusion_full_benchmark_20260822/seed0/HPR/MERFISH_0.04/hierarchy.json"
+      }
+    },
+    {
+      "canonical_id": "HPR/MERFISH_0.09",
+      "cohort": "HPR",
+      "dataset": "MERFISH_0.09",
+      "seed": 0,
+      "n_spots": 5557,
+      "target_k": 8,
+      "predicted_k": 8,
+      "ARI": 0.4720681097685398,
+      "NMI": 0.5751585883684164,
+      "source_run_dir": "results/simple_hierarchical_fusion_full_benchmark_20260822/seed0/HPR/MERFISH_0.09",
+      "config_path": "results/simple_hierarchical_fusion_full_benchmark_20260822/seed0/HPR/MERFISH_0.09/run_config.yaml",
+      "prediction_path": "results/simple_hierarchical_fusion_full_benchmark_20260822/seed0/HPR/MERFISH_0.09/spot_clusters.csv",
+      "metrics_path": "results/simple_hierarchical_fusion_full_benchmark_20260822/seed0/HPR/MERFISH_0.09/metrics.json",
+      "frozen_config_path": "results/revision_unified_20261208/configs/HPR__MERFISH_0.09__seed0.yaml",
+      "sha256": {
+        "config": "0f1341f3106ca3923509aca9c8f4d8019e2b2a3320fde48c49de9dba9867b7c4",
+        "prediction": "ae1de37135e2c145b16d9b1d546222cc7df3aa8263eef1ca7fb0deb515a70f1a",
+        "metrics": "cbf31630a645ba4dc750f7e51f40dc9ac51d0bc637d90f58d1a4a839352a2ec1"
+      },
+      "truth_source": {
+        "path": "C:\\Users\\pavel\\Desktop\\当前研究\\HGB-ST\\data\\stransfer_external\\HPR\\MERFISH_0.09.h5ad",
+        "label_key": "domain",
+        "aligned_labels_sha256": "657d873d7609ba72617c868ec9519f24381bfbcc99a365863d8ca3e768bc9610"
+      },
+      "metrics_recomputed_from_saved_prediction": true,
+      "model": {
+        "preprocessing_seed": 42,
+        "clustering_seed": 0,
+        "known_K": 8,
+        "n_clusters_config_value": 8,
+        "pipeline_mode": "hierarchical_expression",
+        "representation": {
+          "mode": "mean",
+          "input": "features"
+        },
+        "preprocessing": {
+          "n_components": 50,
+          "max_input_genes": 155,
+          "spatial_neighbors": 6,
+          "diffusion_steps": 0,
+          "normalize_counts": "auto",
+          "pca_whiten_power": 1.0
+        },
+        "hierarchy": {
+          "target_counts": [
+            450,
+            225,
+            110
+          ],
+          "spatial_neighbors": 8,
+          "expression_weight": 0.03
+        },
+        "clustering": {
+          "n_clusters": 8,
+          "seed": 0,
+          "dec_iterations": 0,
+          "dec_learning_rate": 0.01,
+          "dec_spatial_weight": 0.05,
+          "potts_iterations": 0,
+          "use_ball_size_weights": false,
+          "spatial_feature_weight": 0.0
+        },
+        "hierarchical_consensus": {
+          "enabled": true,
+          "hierarchy_weight": 0.025
+        },
+        "propagation": {
+          "n_candidates": 5,
+          "temperature": 0.25,
+          "diffusion_iterations": 6,
+          "restart_probability": 0.25,
+          "diffusion_mode": "isotropic"
+        }
+      },
+      "saved_array_paths": {
+        "level_1_ball_representation.npy": "results/simple_hierarchical_fusion_full_benchmark_20260822/seed0/HPR/MERFISH_0.09/level_1_ball_representation.npy",
+        "level_1_clusters.npy": "results/simple_hierarchical_fusion_full_benchmark_20260822/seed0/HPR/MERFISH_0.09/level_1_clusters.npy",
+        "spot_probabilities.npy": "results/simple_hierarchical_fusion_full_benchmark_20260822/seed0/HPR/MERFISH_0.09/spot_probabilities.npy",
+        "hierarchy.json": "results/simple_hierarchical_fusion_full_benchmark_20260822/seed0/HPR/MERFISH_0.09/hierarchy.json"
+      }
+    },
+    {
+      "canonical_id": "HPR/MERFISH_0.14",
+      "cohort": "HPR",
+      "dataset": "MERFISH_0.14",
+      "seed": 0,
+      "n_spots": 5926,
+      "target_k": 8,
+      "predicted_k": 8,
+      "ARI": 0.4438443946493239,
+      "NMI": 0.5456673306890499,
+      "source_run_dir": "results/simple_hierarchical_fusion_full_benchmark_20260822/seed0/HPR/MERFISH_0.14",
+      "config_path": "results/simple_hierarchical_fusion_full_benchmark_20260822/seed0/HPR/MERFISH_0.14/run_config.yaml",
+      "prediction_path": "results/simple_hierarchical_fusion_full_benchmark_20260822/seed0/HPR/MERFISH_0.14/spot_clusters.csv",
+      "metrics_path": "results/simple_hierarchical_fusion_full_benchmark_20260822/seed0/HPR/MERFISH_0.14/metrics.json",
+      "frozen_config_path": "results/revision_unified_20261208/configs/HPR__MERFISH_0.14__seed0.yaml",
+      "sha256": {
+        "config": "aa79b1b934efb3dee67c53200a935366826fc7c750960d7986f78b7a4700a0e9",
+        "prediction": "72177f9feb5be25966d77f5f6c9504c1e01b8eb96b9c10043cb9d1707d1dcb7a",
+        "metrics": "e3baa0cff9e3e8500f461211f6b8b51f672d8138467f3252fab4ab5015b64d8f"
+      },
+      "truth_source": {
+        "path": "C:\\Users\\pavel\\Desktop\\当前研究\\HGB-ST\\data\\stransfer_external\\HPR\\MERFISH_0.14.h5ad",
+        "label_key": "domain",
+        "aligned_labels_sha256": "8565502a6fb17ad7eec63e1f27323d8c7081907f2799ae80c90edc45b0bdd20c"
+      },
+      "metrics_recomputed_from_saved_prediction": true,
+      "model": {
+        "preprocessing_seed": 42,
+        "clustering_seed": 0,
+        "known_K": 8,
+        "n_clusters_config_value": 8,
+        "pipeline_mode": "hierarchical_expression",
+        "representation": {
+          "mode": "mean",
+          "input": "features"
+        },
+        "preprocessing": {
+          "n_components": 50,
+          "max_input_genes": 155,
+          "spatial_neighbors": 6,
+          "diffusion_steps": 0,
+          "normalize_counts": "auto",
+          "pca_whiten_power": 1.0
+        },
+        "hierarchy": {
+          "target_counts": [
+            450,
+            225,
+            110
+          ],
+          "spatial_neighbors": 8,
+          "expression_weight": 0.03
+        },
+        "clustering": {
+          "n_clusters": 8,
+          "seed": 0,
+          "dec_iterations": 0,
+          "dec_learning_rate": 0.01,
+          "dec_spatial_weight": 0.05,
+          "potts_iterations": 0,
+          "use_ball_size_weights": false,
+          "spatial_feature_weight": 0.0
+        },
+        "hierarchical_consensus": {
+          "enabled": true,
+          "hierarchy_weight": 0.025
+        },
+        "propagation": {
+          "n_candidates": 5,
+          "temperature": 0.25,
+          "diffusion_iterations": 6,
+          "restart_probability": 0.25,
+          "diffusion_mode": "isotropic"
+        }
+      },
+      "saved_array_paths": {
+        "level_1_ball_representation.npy": "results/simple_hierarchical_fusion_full_benchmark_20260822/seed0/HPR/MERFISH_0.14/level_1_ball_representation.npy",
+        "level_1_clusters.npy": "results/simple_hierarchical_fusion_full_benchmark_20260822/seed0/HPR/MERFISH_0.14/level_1_clusters.npy",
+        "spot_probabilities.npy": "results/simple_hierarchical_fusion_full_benchmark_20260822/seed0/HPR/MERFISH_0.14/spot_probabilities.npy",
+        "hierarchy.json": "results/simple_hierarchical_fusion_full_benchmark_20260822/seed0/HPR/MERFISH_0.14/hierarchy.json"
+      }
+    },
+    {
+      "canonical_id": "HPR/MERFISH_0.19",
+      "cohort": "HPR",
+      "dataset": "MERFISH_0.19",
+      "seed": 0,
+      "n_spots": 5803,
+      "target_k": 8,
+      "predicted_k": 8,
+      "ARI": 0.6252206717320371,
+      "NMI": 0.6678163765406303,
+      "source_run_dir": "results/simple_hierarchical_fusion_full_benchmark_20260822/seed0/HPR/MERFISH_0.19",
+      "config_path": "results/simple_hierarchical_fusion_full_benchmark_20260822/seed0/HPR/MERFISH_0.19/run_config.yaml",
+      "prediction_path": "results/simple_hierarchical_fusion_full_benchmark_20260822/seed0/HPR/MERFISH_0.19/spot_clusters.csv",
+      "metrics_path": "results/simple_hierarchical_fusion_full_benchmark_20260822/seed0/HPR/MERFISH_0.19/metrics.json",
+      "frozen_config_path": "results/revision_unified_20261208/configs/HPR__MERFISH_0.19__seed0.yaml",
+      "sha256": {
+        "config": "60cd07eed27169e047a7fb7f42955dcdd21d310d9084c4ce581263210e6bbaa3",
+        "prediction": "d474d6523b34c5c93c5af6ac8b717cef1f161a3aca242eeea04aefa15bd33f31",
+        "metrics": "b7b52bbc2d1510dcf308ca9ab234f933f7edf3a6a77961cdcd2ca9df75ea5923"
+      },
+      "truth_source": {
+        "path": "C:\\Users\\pavel\\Desktop\\当前研究\\HGB-ST\\data\\stransfer_external\\HPR\\MERFISH_0.19.h5ad",
+        "label_key": "domain",
+        "aligned_labels_sha256": "ed5ce8ccef257576659dae5a1fe81b7555c96dd5f927631d272e9d58f6f845b3"
+      },
+      "metrics_recomputed_from_saved_prediction": true,
+      "model": {
+        "preprocessing_seed": 42,
+        "clustering_seed": 0,
+        "known_K": 8,
+        "n_clusters_config_value": 8,
+        "pipeline_mode": "hierarchical_expression",
+        "representation": {
+          "mode": "mean",
+          "input": "features"
+        },
+        "preprocessing": {
+          "n_components": 50,
+          "max_input_genes": 155,
+          "spatial_neighbors": 6,
+          "diffusion_steps": 0,
+          "normalize_counts": "auto",
+          "pca_whiten_power": 1.0
+        },
+        "hierarchy": {
+          "target_counts": [
+            450,
+            225,
+            110
+          ],
+          "spatial_neighbors": 8,
+          "expression_weight": 0.03
+        },
+        "clustering": {
+          "n_clusters": 8,
+          "seed": 0,
+          "dec_iterations": 0,
+          "dec_learning_rate": 0.01,
+          "dec_spatial_weight": 0.05,
+          "potts_iterations": 0,
+          "use_ball_size_weights": false,
+          "spatial_feature_weight": 0.0
+        },
+        "hierarchical_consensus": {
+          "enabled": true,
+          "hierarchy_weight": 0.025
+        },
+        "propagation": {
+          "n_candidates": 5,
+          "temperature": 0.25,
+          "diffusion_iterations": 6,
+          "restart_probability": 0.25,
+          "diffusion_mode": "isotropic"
+        }
+      },
+      "saved_array_paths": {
+        "level_1_ball_representation.npy": "results/simple_hierarchical_fusion_full_benchmark_20260822/seed0/HPR/MERFISH_0.19/level_1_ball_representation.npy",
+        "level_1_clusters.npy": "results/simple_hierarchical_fusion_full_benchmark_20260822/seed0/HPR/MERFISH_0.19/level_1_clusters.npy",
+        "spot_probabilities.npy": "results/simple_hierarchical_fusion_full_benchmark_20260822/seed0/HPR/MERFISH_0.19/spot_probabilities.npy",
+        "hierarchy.json": "results/simple_hierarchical_fusion_full_benchmark_20260822/seed0/HPR/MERFISH_0.19/hierarchy.json"
+      }
+    },
+    {
+      "canonical_id": "HPR/MERFISH_0.24",
+      "cohort": "HPR",
+      "dataset": "MERFISH_0.24",
+      "seed": 0,
+      "n_spots": 5543,
+      "target_k": 8,
+      "predicted_k": 8,
+      "ARI": 0.47026627379699104,
+      "NMI": 0.6171058177736247,
+      "source_run_dir": "results/simple_hierarchical_fusion_full_benchmark_20260822/seed0/HPR/MERFISH_0.24",
+      "config_path": "results/simple_hierarchical_fusion_full_benchmark_20260822/seed0/HPR/MERFISH_0.24/run_config.yaml",
+      "prediction_path": "results/simple_hierarchical_fusion_full_benchmark_20260822/seed0/HPR/MERFISH_0.24/spot_clusters.csv",
+      "metrics_path": "results/simple_hierarchical_fusion_full_benchmark_20260822/seed0/HPR/MERFISH_0.24/metrics.json",
+      "frozen_config_path": "results/revision_unified_20261208/configs/HPR__MERFISH_0.24__seed0.yaml",
+      "sha256": {
+        "config": "2a7293263465d060a7577eea72f52ea0fa3b1102840b31a19ead3a70489036a1",
+        "prediction": "28d081e21ee98fbab6116aa932c4eb6f71887d3611405533232c7eef2371453c",
+        "metrics": "f9f26279f4290856a37b6d0d53bba4ecd6f47c9d5e72efc9dabe964f45ee97aa"
+      },
+      "truth_source": {
+        "path": "C:\\Users\\pavel\\Desktop\\当前研究\\HGB-ST\\data\\stransfer_external\\HPR\\MERFISH_0.24.h5ad",
+        "label_key": "domain",
+        "aligned_labels_sha256": "df3bce2bcae36cd48f714ad93533e6fdbd6873ed37f04797114d40ffce866e11"
+      },
+      "metrics_recomputed_from_saved_prediction": true,
+      "model": {
+        "preprocessing_seed": 42,
+        "clustering_seed": 0,
+        "known_K": 8,
+        "n_clusters_config_value": 8,
+        "pipeline_mode": "hierarchical_expression",
+        "representation": {
+          "mode": "mean",
+          "input": "features"
+        },
+        "preprocessing": {
+          "n_components": 50,
+          "max_input_genes": 155,
+          "spatial_neighbors": 6,
+          "diffusion_steps": 0,
+          "normalize_counts": "auto",
+          "pca_whiten_power": 1.0
+        },
+        "hierarchy": {
+          "target_counts": [
+            450,
+            225,
+            110
+          ],
+          "spatial_neighbors": 8,
+          "expression_weight": 0.03
+        },
+        "clustering": {
+          "n_clusters": 8,
+          "seed": 0,
+          "dec_iterations": 0,
+          "dec_learning_rate": 0.01,
+          "dec_spatial_weight": 0.05,
+          "potts_iterations": 0,
+          "use_ball_size_weights": false,
+          "spatial_feature_weight": 0.0
+        },
+        "hierarchical_consensus": {
+          "enabled": true,
+          "hierarchy_weight": 0.025
+        },
+        "propagation": {
+          "n_candidates": 5,
+          "temperature": 0.25,
+          "diffusion_iterations": 6,
+          "restart_probability": 0.25,
+          "diffusion_mode": "isotropic"
+        }
+      },
+      "saved_array_paths": {
+        "level_1_ball_representation.npy": "results/simple_hierarchical_fusion_full_benchmark_20260822/seed0/HPR/MERFISH_0.24/level_1_ball_representation.npy",
+        "level_1_clusters.npy": "results/simple_hierarchical_fusion_full_benchmark_20260822/seed0/HPR/MERFISH_0.24/level_1_clusters.npy",
+        "spot_probabilities.npy": "results/simple_hierarchical_fusion_full_benchmark_20260822/seed0/HPR/MERFISH_0.24/spot_probabilities.npy",
+        "hierarchy.json": "results/simple_hierarchical_fusion_full_benchmark_20260822/seed0/HPR/MERFISH_0.24/hierarchy.json"
+      }
+    }
+  ],
+  "ablation": {
+    "source_paths": {
+      "per_run": "results/ablation_validation_20260831_py314/per_run.csv",
+      "config_audit": "results/ablation_validation_20260831_py314/config_audit.csv",
+      "variant_summary": "results/ablation_validation_20260831_py314/variant_summary.csv",
+      "metadata": "results/ablation_validation_20260831_py314/metadata.json"
+    },
+    "source_sha256": {
+      "per_run": "b4c8515e6e2461d1652cf94f0bc540e6ef63e1f73959c793d1e446b217b1d34e",
+      "config_audit": "9da4a015e21407b16c734268179a9f695db885532a5adeea3721d77671220c73",
+      "variant_summary": "0296769ee53494b73c31e926f47b148f309601a0546a06a955c950c98872d042",
+      "metadata": "08da14f278621f56b8ea6d88ffd47a04fa2ed81c1bb276f103730b87a7048827"
+    },
+    "selected_variants": [
+      "direct_spot_clustering",
+      "spatial_only_balls",
+      "full"
+    ],
+    "selected_run_count": 150,
+    "summary_path": "results/revision_unified_20261208/authoritative_ablation_10seed.csv",
+    "selected_per_run_path": "results/revision_unified_20261208/ablation_selected_150_runs.csv",
+    "checks": [
+      {
+        "dataset": "DLPFC_151673",
+        "variant": "direct_spot_clustering",
+        "n_seeds": 10,
+        "varying_config_audit_fields": [
+          "clustering_seed"
+        ],
+        "audit_fields_match_canonical_source_configuration": true,
+        "full_seed0_metrics_equal_canonical_saved_prediction": true,
+        "individual_seed_predictions_retained": false
+      },
+      {
+        "dataset": "DLPFC_151673",
+        "variant": "spatial_only_balls",
+        "n_seeds": 10,
+        "varying_config_audit_fields": [
+          "clustering_seed"
+        ],
+        "audit_fields_match_canonical_source_configuration": true,
+        "full_seed0_metrics_equal_canonical_saved_prediction": true,
+        "individual_seed_predictions_retained": false
+      },
+      {
+        "dataset": "DLPFC_151673",
+        "variant": "full",
+        "n_seeds": 10,
+        "varying_config_audit_fields": [
+          "clustering_seed"
+        ],
+        "audit_fields_match_canonical_source_configuration": true,
+        "full_seed0_metrics_equal_canonical_saved_prediction": true,
+        "individual_seed_predictions_retained": false
+      },
+      {
+        "dataset": "Human_Breast_Cancer",
+        "variant": "direct_spot_clustering",
+        "n_seeds": 10,
+        "varying_config_audit_fields": [
+          "clustering_seed"
+        ],
+        "audit_fields_match_canonical_source_configuration": true,
+        "full_seed0_metrics_equal_canonical_saved_prediction": true,
+        "individual_seed_predictions_retained": false
+      },
+      {
+        "dataset": "Human_Breast_Cancer",
+        "variant": "spatial_only_balls",
+        "n_seeds": 10,
+        "varying_config_audit_fields": [
+          "clustering_seed"
+        ],
+        "audit_fields_match_canonical_source_configuration": true,
+        "full_seed0_metrics_equal_canonical_saved_prediction": true,
+        "individual_seed_predictions_retained": false
+      },
+      {
+        "dataset": "Human_Breast_Cancer",
+        "variant": "full",
+        "n_seeds": 10,
+        "varying_config_audit_fields": [
+          "clustering_seed"
+        ],
+        "audit_fields_match_canonical_source_configuration": true,
+        "full_seed0_metrics_equal_canonical_saved_prediction": true,
+        "individual_seed_predictions_retained": false
+      },
+      {
+        "dataset": "Mouse_Brain_Anterior_K52",
+        "variant": "direct_spot_clustering",
+        "n_seeds": 10,
+        "varying_config_audit_fields": [
+          "clustering_seed"
+        ],
+        "audit_fields_match_canonical_source_configuration": true,
+        "full_seed0_metrics_equal_canonical_saved_prediction": true,
+        "individual_seed_predictions_retained": false
+      },
+      {
+        "dataset": "Mouse_Brain_Anterior_K52",
+        "variant": "spatial_only_balls",
+        "n_seeds": 10,
+        "varying_config_audit_fields": [
+          "clustering_seed"
+        ],
+        "audit_fields_match_canonical_source_configuration": true,
+        "full_seed0_metrics_equal_canonical_saved_prediction": true,
+        "individual_seed_predictions_retained": false
+      },
+      {
+        "dataset": "Mouse_Brain_Anterior_K52",
+        "variant": "full",
+        "n_seeds": 10,
+        "varying_config_audit_fields": [
+          "clustering_seed"
+        ],
+        "audit_fields_match_canonical_source_configuration": true,
+        "full_seed0_metrics_equal_canonical_saved_prediction": true,
+        "individual_seed_predictions_retained": false
+      },
+      {
+        "dataset": "MOSTA_E9.5_E1S1",
+        "variant": "direct_spot_clustering",
+        "n_seeds": 10,
+        "varying_config_audit_fields": [
+          "clustering_seed"
+        ],
+        "audit_fields_match_canonical_source_configuration": true,
+        "full_seed0_metrics_equal_canonical_saved_prediction": true,
+        "individual_seed_predictions_retained": false
+      },
+      {
+        "dataset": "MOSTA_E9.5_E1S1",
+        "variant": "spatial_only_balls",
+        "n_seeds": 10,
+        "varying_config_audit_fields": [
+          "clustering_seed"
+        ],
+        "audit_fields_match_canonical_source_configuration": true,
+        "full_seed0_metrics_equal_canonical_saved_prediction": true,
+        "individual_seed_predictions_retained": false
+      },
+      {
+        "dataset": "MOSTA_E9.5_E1S1",
+        "variant": "full",
+        "n_seeds": 10,
+        "varying_config_audit_fields": [
+          "clustering_seed"
+        ],
+        "audit_fields_match_canonical_source_configuration": true,
+        "full_seed0_metrics_equal_canonical_saved_prediction": true,
+        "individual_seed_predictions_retained": false
+      },
+      {
+        "dataset": "STARmap_visual_cortex",
+        "variant": "direct_spot_clustering",
+        "n_seeds": 10,
+        "varying_config_audit_fields": [
+          "clustering_seed"
+        ],
+        "audit_fields_match_canonical_source_configuration": true,
+        "full_seed0_metrics_equal_canonical_saved_prediction": true,
+        "individual_seed_predictions_retained": false
+      },
+      {
+        "dataset": "STARmap_visual_cortex",
+        "variant": "spatial_only_balls",
+        "n_seeds": 10,
+        "varying_config_audit_fields": [
+          "clustering_seed"
+        ],
+        "audit_fields_match_canonical_source_configuration": true,
+        "full_seed0_metrics_equal_canonical_saved_prediction": true,
+        "individual_seed_predictions_retained": false
+      },
+      {
+        "dataset": "STARmap_visual_cortex",
+        "variant": "full",
+        "n_seeds": 10,
+        "varying_config_audit_fields": [
+          "clustering_seed"
+        ],
+        "audit_fields_match_canonical_source_configuration": true,
+        "full_seed0_metrics_equal_canonical_saved_prediction": true,
+        "individual_seed_predictions_retained": false
+      }
+    ],
+    "limitations": [
+      "Original ablation run folders and individual spot predictions are not retained.",
+      "Configuration agreement is supported by the generation code and retained config_audit fields, not a bytewise comparison of 150 missing YAML files.",
+      "Equality of seed-0 ARI/NMI does not prove labelwise identity to missing ablation predictions."
+    ]
+  },
+  "source_script_sha256": {
+    "experiments/model_analysis_current_20260824/run_ablation_validation_20260831.py": "5330a6a0749551cd947b2266f385205a39f6eec2eebd5a9a1e5867e650f4d618",
+    "experiments/model_analysis_current_20260824/run_multidataset_component_ablation.py": "b944ad293b8b1f2ec74b80dcb32b2b99427da49a1e156e5c1a882dd5936b613a"
+  }
+}

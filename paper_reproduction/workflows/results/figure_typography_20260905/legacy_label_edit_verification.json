@@ -1,0 +1,18 @@
+[
+  {
+    "file": "figures/model_analysis/formula3_representation_umap.pdf",
+    "action": "Arial labels replaced with Times New Roman Bold",
+    "labels_replaced": 8,
+    "texts_unchanged": true,
+    "embedded_images_unchanged": true,
+    "changed_pixels_outside_text_regions": 0
+  },
+  {
+    "file": "figures/model_analysis/l1_granular_ball_cross_dataset.pdf",
+    "action": "Arial labels replaced with Times New Roman Bold",
+    "labels_replaced": 4,
+    "texts_unchanged": true,
+    "embedded_images_unchanged": true,
+    "changed_pixels_outside_text_regions": 0
+  }
+]

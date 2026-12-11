@@ -1,0 +1,47 @@
+{
+  "profile": {
+    "dataset": "MOSTA_E9.5_E1S1",
+    "source_dataset": "MOSTA_E9.5_E1S1",
+    "method": "MENDER",
+    "implementation": "MENDER-compatible (same manuscript implementation)",
+    "parameters": {
+      "expression_graph_neighbors": 15,
+      "leiden_iterations": 2,
+      "cell_state_resolution": 2.0,
+      "final_resolution": 0.24348376258293156,
+      "n_scales": 3,
+      "nn_para": 6,
+      "context_pca_dimension_cap": 50,
+      "context_pca_solver": "auto",
+      "geometric_neighbors": "Original kneighbors(X=None,n_neighbors=7)[:,1:] rule retained exactly"
+    },
+    "original_parameter_record": "results/external_official_benchmark_20260811/predictions/MENDER/MOSTA_E9.5_E1S1.json",
+    "original_parameter_record_sha256": "e53347501a8c0f60785869a6f6344455e53085c35567b6caff3de2bf2fb93e7b",
+    "original_seed0_prediction": "results/external_official_benchmark_20260811/predictions/MENDER/MOSTA_E9.5_E1S1.csv",
+    "original_seed0_prediction_sha256": "bfa41ac52d2f0433c42c4ffd065c660a7c7dfc5146f2c9e9bd8420a9447278f4",
+    "input_cache": "results/baseline_10seed_unified_20261208/shared/inputs/MOSTA_E9.5_E1S1/frozen_input.npz",
+    "input_cache_sha256": "df4a92bb7a8b7d1fa2c786db32ef7ac0a287542a3959999d3904e5a00c87bd24",
+    "shared_preprocessing_seed": 0,
+    "algorithm_seeds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "resolution_protocol": "Original seed-0-selected resolution frozen; no target-K resolution search for the new seeds.",
+    "target_K_protocol": "Known K is an input; actual predicted K is recorded without forced merging/splitting.",
+    "seed_usage": "Leiden and method-specific PCA/context generation use the algorithm seed; BANKSY native mclust uses that same seed.",
+    "python": "3.9.13 (main, Aug 25 2022, 23:51:50) [MSC v.1916 64 bit (AMD64)]",
+    "numpy": "1.24.4",
+    "scipy": "1.13.1",
+    "sklearn": "1.5.2",
+    "igraph": "1.0.0"
+  },
+  "algorithm_seed": 6
+}

@@ -1,0 +1,58 @@
+{
+  "method": "STAGATE",
+  "dataset": "MOSTA_E9.5_E1S1",
+  "training_seed": 6,
+  "decoder_seed": 6,
+  "fixed_profile": {
+    "backend": "official STAGATE_pyG full training then native R mclust EEE",
+    "device": "cuda:0",
+    "hidden_dimensions": [
+      512,
+      30
+    ],
+    "epochs": 1000,
+    "learning_rate": 0.001,
+    "weight_decay": 0.0001,
+    "gradient_clip": 5.0,
+    "radius": "exact original runner computation, 1.5*median(NearestNeighbors(n_neighbors=2).kneighbors()[0][:,1])",
+    "decoder": "native R mclust EEE; seed matches training seed",
+    "recording_only_changes": "loss snapshots plus initialization/final checkpoints; no optimizer/model changes",
+    "decoder_failure_policy": {
+      "first_attempt": "native default Mclust EEE",
+      "if_invalid": "retry identical seed, G and EEE with initialization=list(subset=seq_len(nrow(x)))",
+      "validity": "full finite classification and finite selected BIC",
+      "acceptance": "first valid fit; no ARI/NMI comparison; no seed search; no row/feature filtering; no forced occupied-K repair",
+      "default_hcModelName": "VVV",
+      "default_hcUse": "SVD",
+      "default_subset": 2000,
+      "warnings": "retained by attempt; initial failures preserved",
+      "runtime_note": "For retries of already recorded failed jobs, runtime excludes the unrecorded original failed-default duration."
+    }
+  },
+  "input_profile": {
+    "dataset": "MOSTA_E9.5_E1S1",
+    "source_pca": "results/external_official_benchmark_20260811/r_inputs/MOSTA_E9.5_E1S1/pca50.csv.gz",
+    "source_metadata": "results/external_official_benchmark_20260811/r_inputs/MOSTA_E9.5_E1S1/metadata.csv",
+    "platform": "Other_SRT",
+    "graphst_datatype": "Stereo",
+    "target_k": 12,
+    "preprocessing": "archived shared PCA50; normalization auto; max_input_genes=3000; diffusion_steps=0; preprocessing seed=0; identical matrix for all training seeds",
+    "input_npz": "results/baseline_10seed_unified_20261208/neural/inputs/MOSTA_E9.5_E1S1.npz",
+    "pca_shape": [
+      5913,
+      50
+    ],
+    "pca_float32_sha256": "c5db636f6918ad9794ead9c16252950d3e746f99a539e30fe9cdaa1c8772fcdb",
+    "spatial_float32_sha256": "5e9431a44c50101c821136a438964e813ddbb6eb8601d5d0afcc14d046644b0a",
+    "source_sha256": {
+      "source_pca": "402cfbbbf79c5d4dc213a5fa2470b6e29186c6302ca99dc23aeec2bcb3af7cbc",
+      "source_metadata": "5c7c1e5a02ead13f3b5afd063c90807f357e63808504772d14265e90db79630d"
+    },
+    "input_npz_sha256": "8514f38f82e09def2b4a10165ab3161ddc2996e8d255f39535d1f6652228e292"
+  },
+  "cpu_threads": 1,
+  "python": "3.11.15 | packaged by Anaconda, Inc. | (main, Jun 11 2026, 15:12:53) [MSC v.1942 64 bit (AMD64)]",
+  "torch": "2.6.0+cu124",
+  "cuda": "12.4",
+  "device": "NVIDIA GeForce RTX 4060 Laptop GPU"
+}

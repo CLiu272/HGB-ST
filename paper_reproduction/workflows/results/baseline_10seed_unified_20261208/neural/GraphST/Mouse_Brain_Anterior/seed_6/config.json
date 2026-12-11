@@ -1,0 +1,45 @@
+{
+  "method": "GraphST",
+  "dataset": "Mouse_Brain_Anterior",
+  "training_seed": 6,
+  "decoder_seed": 6,
+  "fixed_profile": {
+    "backend": "existing compute-bounded sparse encoder",
+    "device": "cpu",
+    "graph_neighbors": 3,
+    "hidden_dimensions": 64,
+    "output_embedding": "reconstructed PCA50 features",
+    "learning_rate": 0.001,
+    "reconstruction_weight": 10.0,
+    "contrastive_weight": 1.0,
+    "epochs_rule": "N<=1500:240; N<=3000:180; N<=4500:150; otherwise:120",
+    "decoder": "PCA20 then GaussianMixture tied covariance n_init10 max_iter500 reg_covar1e-6",
+    "refinement": "original 50NN majority; skip only if target K lost"
+  },
+  "input_profile": {
+    "dataset": "Mouse_Brain_Anterior",
+    "source_pca": "results/mouse_brain_anterior_52_20260812/r_inputs/Mouse_Brain_Anterior/pca50.csv.gz",
+    "source_metadata": "results/mouse_brain_anterior_52_20260812/r_inputs/Mouse_Brain_Anterior/metadata.csv",
+    "platform": "Visium",
+    "graphst_datatype": "10X",
+    "target_k": 52,
+    "preprocessing": "archived shared PCA50; normalization auto; max_input_genes=3000; diffusion_steps=0; preprocessing seed=0; identical matrix for all training seeds",
+    "input_npz": "results/baseline_10seed_unified_20261208/neural/inputs/Mouse_Brain_Anterior.npz",
+    "pca_shape": [
+      2695,
+      50
+    ],
+    "pca_float32_sha256": "b6654678329f7a00bcbd2c4941e8aa178c80ee8a28185b87d5ce4a4290937e43",
+    "spatial_float32_sha256": "dbdacf699def4fd3e5f244f53e9d458427873a5f5b32cef998277e1e3030ccbb",
+    "source_sha256": {
+      "source_pca": "d4d8a9c3aa2b489e3bc07dc49613f6a0e81468efcb9a1a4206b16f5055666d13",
+      "source_metadata": "9c791f8026fd200d87660236218f7e9fb51bc94c8ed4fd110a8a3d8ce3c3c8e2"
+    },
+    "input_npz_sha256": "c1f24d3430bf011484d5e20b65ef963fd41b0a20e753562ea277d6bc63746a7d"
+  },
+  "cpu_threads": 4,
+  "python": "3.11.15 | packaged by Anaconda, Inc. | (main, Jun 11 2026, 15:12:53) [MSC v.1942 64 bit (AMD64)]",
+  "torch": "2.6.0+cu124",
+  "cuda": "12.4",
+  "device": "cpu"
+}

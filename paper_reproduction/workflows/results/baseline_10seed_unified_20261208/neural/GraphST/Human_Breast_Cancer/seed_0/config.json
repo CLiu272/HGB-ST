@@ -1,0 +1,45 @@
+{
+  "method": "GraphST",
+  "dataset": "Human_Breast_Cancer",
+  "training_seed": 0,
+  "decoder_seed": 0,
+  "fixed_profile": {
+    "backend": "existing compute-bounded sparse encoder",
+    "device": "cpu",
+    "graph_neighbors": 3,
+    "hidden_dimensions": 64,
+    "output_embedding": "reconstructed PCA50 features",
+    "learning_rate": 0.001,
+    "reconstruction_weight": 10.0,
+    "contrastive_weight": 1.0,
+    "epochs_rule": "N<=1500:240; N<=3000:180; N<=4500:150; otherwise:120",
+    "decoder": "PCA20 then GaussianMixture tied covariance n_init10 max_iter500 reg_covar1e-6",
+    "refinement": "original 50NN majority; skip only if target K lost"
+  },
+  "input_profile": {
+    "dataset": "Human_Breast_Cancer",
+    "source_pca": "results/external_official_benchmark_20260811/r_inputs/Human_Breast_Cancer/pca50.csv.gz",
+    "source_metadata": "results/external_official_benchmark_20260811/r_inputs/Human_Breast_Cancer/metadata.csv",
+    "platform": "Visium",
+    "graphst_datatype": "10X",
+    "target_k": 20,
+    "preprocessing": "archived shared PCA50; normalization auto; max_input_genes=3000; diffusion_steps=0; preprocessing seed=0; identical matrix for all training seeds",
+    "input_npz": "results/baseline_10seed_unified_20261208/neural/inputs/Human_Breast_Cancer.npz",
+    "pca_shape": [
+      3798,
+      50
+    ],
+    "pca_float32_sha256": "9706f039f27a44ca16780d6aaefa3b6313e9091aa6858bec87a0694a8901fd89",
+    "spatial_float32_sha256": "0b34d60596901738dd6b42ab3061e4970f732163bee1a03e4a330607e1a3c24d",
+    "source_sha256": {
+      "source_pca": "4d1840fc717574d062fc1686951f23fc082d3bcea51ea04f8cac38217c370314",
+      "source_metadata": "be2665b872bb7595cafad0dcdce2bf0da88ae48bf51e7309753601523daa9edd"
+    },
+    "input_npz_sha256": "4abe4efd29d4386e11c6f4ad8e688ffe150c48cb5ede4dadcd7d30c70ca5e73a"
+  },
+  "cpu_threads": 4,
+  "python": "3.11.15 | packaged by Anaconda, Inc. | (main, Jun 11 2026, 15:12:53) [MSC v.1942 64 bit (AMD64)]",
+  "torch": "2.6.0+cu124",
+  "cuda": "12.4",
+  "device": "cpu"
+}

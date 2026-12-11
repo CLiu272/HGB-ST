@@ -1,0 +1,41 @@
+{
+  "method": "BASS",
+  "dataset": "MOSTA_E9.5_E1S1",
+  "seed": 3,
+  "input_dir": "results/external_official_benchmark_20260811/r_inputs/MOSTA_E9.5_E1S1",
+  "input_files": {
+    "metadata.csv": {
+      "path": "results/external_official_benchmark_20260811/r_inputs/MOSTA_E9.5_E1S1/metadata.csv",
+      "sha256": "5c7c1e5a02ead13f3b5afd063c90807f357e63808504772d14265e90db79630d"
+    },
+    "pca50.csv.gz": {
+      "path": "results/external_official_benchmark_20260811/r_inputs/MOSTA_E9.5_E1S1/pca50.csv.gz",
+      "sha256": "402cfbbbf79c5d4dc213a5fa2470b6e29186c6302ca99dc23aeec2bcb3af7cbc"
+    }
+  },
+  "profile": {
+    "dimensions": 20,
+    "k": 6,
+    "burn_in": 2000,
+    "nsample": 5000,
+    "beta_method": "SW",
+    "initialization": "mclust",
+    "adjustLS": false,
+    "mba_mclust_fallback": false,
+    "fallback_rule": null
+  },
+  "output_dir": "results/baseline_10seed_unified_20261208/r_methods/MOSTA_E9.5_E1S1/BASS/seed3",
+  "shared_preprocessing": "Frozen original external-benchmark PCA/expression; not recomputed per seed or selected by labels",
+  "seed_position": "before method package loading, as original script",
+  "original_profile_script": {
+    "path": "benchmarks/external_official_20260811/run_r_method.R",
+    "sha256": "e2279501fe87d16da19666000f98e4960638464f10e2b209a84f44ab6f07f232"
+  },
+  "runner": {
+    "path": "benchmarks/baseline_10seed_unified_20261208/r_run.R",
+    "sha256": "9d2a1ec5d2b5ddf0cf0f38f2043a7bb772753323791c2694877c78b1317ddc6d"
+  },
+  "legacy_seed0": null,
+  "threads_per_process": 1,
+  "requested_repetitions": 10
+}

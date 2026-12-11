@@ -1,0 +1,17 @@
+{
+  "method": "Leiden",
+  "dataset": "MOSTA_E9.5_E1S1",
+  "platform": "Other_SRT",
+  "seed": 0,
+  "n_spots": 5913,
+  "target_k": 12,
+  "predicted_k": 12,
+  "ARI": 0.316825801231425,
+  "NMI": 0.5353090444202515,
+  "AMI": 0.5331950967289818,
+  "spatial_coherence": 0.7661367608095158,
+  "runtime_seconds": 9.291648000005807,
+  "input": "frozen_preprocessing_PCA50_expression_15NN",
+  "resolution": 0.8727914930923147,
+  "resolution_selection": "target_K_only"
+}

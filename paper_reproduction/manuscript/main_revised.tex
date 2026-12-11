@@ -1,0 +1,967 @@
+\documentclass[namedate,webpdf,modern,large]{oup-authoring-template}
+\pdfminorversion=5
+
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+
+% Use Times-family captions and in-LaTeX panel labels only inside figures.
+% The OUP body, headings, tables and mathematics retain their original style.
+\makeatletter
+\g@addto@macro\@floatboxreset{%
+  \def\HGBfiguretype{figure}%
+  \ifx\@captype\HGBfiguretype\fontfamily{ptm}\selectfont\fi}
+% \caption invokes \normalsize, which resets the modern OUP family.
+\let\HGBoriginalfigurecaption\@figurecaption
+\long\def\@figurecaption#1#2{%
+  \begingroup\fontfamily{ptm}\selectfont
+  \HGBoriginalfigurecaption{#1}{#2}\endgroup}
+\makeatother
+
+\newcommand{\methodname}{HGB-ST}
+\newcommand{\R}{\mathbb{R}}
+% Red text marks revisions made in response to reviewer comments.
+\newcommand{\HGBrevision}[1]{\textcolor{red}{#1}}
+% Required by the current OUP template when no society logo is supplied.
+\newcommand{\societylogo}{}
+
+\begin{document}
+
+\journaltitle{Bioinformatics}
+\DOI{To be assigned}
+\copyrightyear{2026}
+\pubyear{2026}
+\vol{XX}
+\issue{X}
+\access{Advance Access Publication Date: To be assigned}
+\appnotes{Original Paper}
+\firstpage{1}
+
+\title[HGB-ST]{Hierarchical Granular-Ball Inference for Spatial Domain Identification}
+
+\author[1]{Cheng Liu\ORCID{0000-0002-7204-7030}}
+\author[2]{Xindian Wei}
+\author[1]{Hang Gao}
+\author[3]{Wenjun Shen}
+\author[4]{Man-Fai Leung\ORCID{0000-0002-7753-0136}}
+\author[5]{Hangjun Che\ORCID{0000-0002-8930-0039}}
+\author[6]{Si Wu\ORCID{0000-0003-4022-0852}}
+\author[2]{Hau-San Wong\ORCID{0000-0002-1530-7529}}
+\address[1]{\orgdiv{College of Computer Science and Technology}, \orgname{Huaqiao University}, \orgaddress{Xiamen Campus, China}}
+\address[2]{\orgdiv{Department of Computer Science}, \orgname{City University of Hong Kong}, \orgaddress{Hong Kong}}
+\address[3]{\orgdiv{Department of Bioinformatics}, \orgname{Shantou University Medical College}, \orgaddress{Shantou, China}}
+\address[4]{\orgdiv{School of Computing and Information Science, Faculty of Science and Engineering}, \orgname{Anglia Ruskin University}, \orgaddress{Cambridge, UK}}
+\address[5]{\orgdiv{Chongqing Key Laboratory of Nonlinear Circuits and Intelligent Information Processing, College of Electronic and Information Engineering}, \orgname{Southwest University}, \orgaddress{Chongqing, China}}
+\address[6]{\orgdiv{School of Computer Science and Engineering}, \orgname{South China University of Technology}, \orgaddress{Guangzhou, China}}
+
+
+%\corresp[$\ast$]{Corresponding author. %\href{mailto:chengliu10@gmail.com}{chengliu10@gmail.com}}
+
+% Submission dates will be inserted when the complete manuscript is ready.
+
+\abstract{%
+\textbf{Motivation:} Identifying spatial domains is a fundamental task in spatial transcriptomics analysis. A key challenge is to effectively integrate gene-expression profiles with spatial information to identify functionally coherent tissue regions. Most existing methods construct spot-level graphs based on physical proximity, implicitly assuming that neighboring spots share similar biological states. However, this assumption may not hold near histological boundaries, where spatially adjacent spots can belong to distinct tissue compartments. Consequently, proximity-based graphs may introduce cross-boundary connections that blur biologically meaningful transitions and reduce the accuracy of spatial-domain identification. 
+\\
+\textbf{Results:} To address these limitations, we propose HGB-ST, a hierarchical granular-ball framework that, rather than directly performing domain inference on individual spots, organizes spatially and transcriptionally coherent spots into granular ball at multiple resolutions. HGB-ST learns compact granular-ball representations and independently performs clustering at different hierarchy levels, allowing complementary spatial structures to be captured across scales. The resulting multiscale clustering evidence is then integrated through hierarchical consensus, and the refined fine-level domain information is propagated to individual spots through explicit spot--ball associations, followed by spatial refinement to obtain the final domain assignments. Extensive experiments across diverse spatial transcriptomics platforms and tissue types demonstrate that HGB-ST provides accurate and robust spatial-domain identification while preserving biologically meaningful tissue boundaries. \\
+\textbf{Availability and implementation:} The source code and processed data are available on GitHub at \url{https://github.com/CLiu272/HGB-ST}. \\ %and archived on Zenodo (DOI: 10.5281/zenodo.xxxxx). \\
+%\textbf{Availability and Implementation:} The source code and processed data are available on GitHub at \url{https://github.com/cindyway/stRole} and archived on Zenodo (DOI: 10.5281/zenodo.xxxxx).  }
+\textbf{Contact:} \href{mailto:chengliu10@gmail.com}{chengliu10@gmail.com}}
+
+\keywords{spatial transcriptomics, granular-ball computing, spatial domain identification.}
+
+\maketitle
+
+% BEGIN INLINED: introduction.tex
+\section{Introduction}
+\label{sec:introduction}
+
+Spatial transcriptomics technologies enable gene-expression profiling while preserving the spatial coordinates of spots or cells within tissues. By integrating molecular and spatial information, these technologies facilitate the characterization of anatomical layers, tumour–stroma organization, developmental compartments, and other tissue structures that cannot be recovered from dissociated transcriptomic data alone. A central analytical task is spatial domain identification, which partitions tissue locations into transcriptionally coherent and spatially organized regions. Accurate identification of spatial domains provides a foundation for downstream spatial transcriptomics analyses, including the identification of spatially variable genes, characterization of tissue architecture, detection of disease-associated niches, and inference of local cellular interactions \citep{hu2021spagcn,dong2022stagate,yuan2024mender}.
+
+Spatial coordinates provide valuable complementary information for spatial-domain identification, as neighboring locations often share similar biological contexts. Accordingly, a central challenge is to effectively integrate gene-expression profiles with spatial information to delineate functionally coherent tissue regions. To address this challenge, a variety of methods have been developed from diverse computational perspectives. 
+%Expression-driven community detection, such as Leiden, offers a simple baseline but does not explicitly model tissue coordinates \citep{traag2019}. 
+%Existing methods for spatial-domain identification can be broadly categorized according to their underlying computational principles. 
+One major class comprises Bayesian spatial statistical models, which incorporate neighbourhood-dependent priors or latent spatial states to promote spatially coherent domain assignments. BayesSpace \citep{zhao2021bayesspace} employs a fully Bayesian clustering model with a Markov random field prior that encourages neighbouring spots to share the same domain label. BASS \citep{li2022bass} adopts a hierarchical Bayesian framework that supports multiscale and multisample analyses of single-cell-resolution spatial transcriptomics data. DR-SC \citep{liu2022drsc} jointly performs dimensionality reduction and spatial clustering within a probabilistic framework based on a hidden Markov random field. BISON \citep{zhu2025bison} further extends the Bayesian paradigm through a latent block model that simultaneously selects discriminating genes and clusters spatial locations.
+
+Another prominent class consists of graph neural network-based methods, which propagate molecular information over spatial neighbourhood graphs to learn spatially informed representations. SpaGCN \citep{hu2021spagcn} integrates gene-expression profiles, spatial coordinates, and optional histological information through graph convolution. STAGATE \citep{dong2022stagate} employs a graph-attention autoencoder to adaptively aggregate information from neighbouring spots and learn low-dimensional spatial embeddings. GraphST \citep{long2023graphst} combines graph representation learning with self-supervised contrastive objectives to obtain informative and discriminative spot representations. GRAPHDeep \citep{liu2024graphdeep} systematically evaluates combinations of graph representation-learning modules and neural architectures to identify dataset-adaptive configurations for spatial clustering. stDGCC \citep{zhang2024stdgcc} contrasts representations learned from positive and corrupted negative graphs while jointly optimizing contrastive, reconstruction, and clustering objectives. spaMMCL \citep{liang2024spammcl} integrates gene-expression and histological information through multimodal collaborative graph learning and employs self-supervised objectives to refine the fused representation.
+Furthermore, some other computational paradigms have also been developed. NichePCA \citep{schaub2025nichepca} aggregates gene expression within spatial neighbourhoods before applying principal component analysis and Leiden community detection. SECTOR \citep{huang2026sector} formulates spatial-domain identification as an information-theoretic graph-partitioning problem and uses structural-entropy minimization with spatial regularization to recover coherent tissue regions and infer pseudotemporal organization.
+
+
+Most existing approaches construct spot-level graphs primarily on the basis of physical proximity, implicitly assuming that neighbouring locations share similar biological states. However, this assumption may fail at sharp anatomical interfaces, where spatially adjacent spots can belong to distinct tissue domains. Moreover, the reliability of individual graph edges may vary with tissue geometry, capture resolution, and local transcriptional heterogeneity. Although information propagation over these graphs can suppress local noise and promote spatial coherence, unconstrained propagation may also blur anatomical boundaries and mix biologically distinct regions. Consequently, proximity-based graphs can introduce spurious cross-boundary connections, obscure biologically meaningful transitions, and compromise the accuracy of spatial-domain identification.
+
+
+To address these limitations, rather than directly modeling a graph over individual spots, we propose a hierarchical granular-ball framework that recursively organizes spatially and transcriptionally coherent spots into nested granular units at fine, intermediate, and coarse resolutions. This hierarchical organization captures local transcriptional heterogeneity at lower levels while progressively incorporating broader tissue context at higher levels. Explicit parent–child relationships between granular balls enable cross-scale information exchange and consistency-aware refinement: coarse-level balls provide contextual guidance for ambiguous fine-level units, whereas fine-level balls preserve local structures and sharp anatomical boundaries. Consequently, the framework reduces spurious cross-boundary connections and suppresses local noise without over-smoothing biologically distinct regions. Each granular ball serves as a compact local tissue unit, and evidence from different hierarchical levels is integrated to infer robust ball-level domain labels. These labels are subsequently propagated to individual spots through explicit spot–ball associations, enabling fine-grained spatial-domain assignment that remains consistent with the multiscale organization of the tissue. Extensive experiments across diverse spatial transcriptomics platforms and tissue types demonstrate that HGB-ST achieves accurate and robust spatial-domain identification while effectively preserving biologically meaningful tissue boundaries.
+
+%The hierarchy also participates directly in inference. HGB-ST clusters each granular level independently, aligns the arbitrary cluster identifiers through the known parent--child maps, and measures the agreement of the upper levels with the fine partition. Reliability-weighted coarse evidence is then transferred to uncertain fine balls through a conflict-gated top-down prior. Finally, an analytic spot--ball relation assigns every spot to a small set of spatially eligible balls according to expression similarity, after which restart diffusion produces the spot posterior. This design separates three roles that are often conflated in a single spot graph: local expression pooling, multi-scale domain consensus, and final spatial regularization.
+
+%The main contributions of this work are as follows:
+%\begin{itemize}
+%    \item We formulate spatial domain identification as inference over an explicit three-level granular-ball hierarchy, moving the principal representation and clustering operations from spots to compact, traceable tissue units.
+%    \item We develop reliability-gated hierarchical consensus and an analytic spot--ball propagation mechanism that make the medium and coarse levels affect the final spot posterior without a trainable encoder or contrastive loss.
+%    \item We evaluate HGB-ST against ten representative methods on four external datasets, 12 DLPFC sections, three low-plex mPFC STARmap sections, and five HPR MERFISH sections. The imaging cohorts use a fixed profile and a single-run head-to-head comparison, complemented by five-run stability analysis; we state explicitly which earlier scores are same-slice development upper bounds.
+%\end{itemize}
+% END INLINED: introduction.tex
+
+% BEGIN INLINED: methodology.tex
+\section{Methods}
+\label{sec:system_methods}
+\begin{figure*}[!h]
+	\centering
+	\includegraphics[width=\textwidth]{framework.jpg}
+	\caption{Overview of the HGB-ST framework. HGB-ST performs hierarchical granular-ball representation learning and clustering, followed by spot--ball association for spot-level domain inference. The learned representations and spatial domains further support downstream analyses, including domain identification, marker-gene analysis, visualization, and representation analysis. }
+	\label{fig:framework}
+\end{figure*}
+
+In this section, we will introduce the proposed HGB-ST framework in detail.
+Figure~\ref{fig:framework} summarizes the HGB-ST framework, from hierarchical
+granular-ball construction and clustering to spot-level domain identification
+and downstream analysis.
+
+
+
+\subsection{Problem Formulation}
+\label{subsec:overview}
+
+Let $\mathbf{X}\in\R^{N\times G}$ denote the spot-by-gene expression matrix, where $N$ and $G$ are the numbers of spots and genes, respectively, and let $\mathbf{S}\in\R^{N\times 2}$ denote the corresponding spatial coordinates. 
+%Given a predefined number of spatial domains $K$, the objective is to infer a domain-assignment vector
+%\[
+%\widehat{\mathbf{y}}
+%=
+%(\widehat{y}_1,\ldots,\widehat{y}_N)^\top,
+%\qquad
+%\widehat{y}_i\in\{1,\ldots,K\},
+%\]
+%such that spots assigned to the same domain are transcriptionally coherent and spatially organized.
+The proposed method represents the tissue using a nested hierarchy of granular balls and performs spatial-domain inference at three complementary resolutions. Specifically, the hierarchy comprises fine-, medium-, and coarse-level granular-ball sets, denoted by $\mathcal{B}^{(1)}$, $\mathcal{B}^{(2)}$, and $\mathcal{B}^{(3)}$, respectively. At each level $\ell\in\{1,2,3\}$,
+$
+\mathcal{B}^{(\ell)}
+=
+\left\{
+B_{1}^{(\ell)},\ldots,B_{M_{\ell}}^{(\ell)}
+\right\}
+$
+forms a partition of the $N$ spots, where $M_{\ell}$ denotes the number of granular balls at resolution $\ell$. %The partitions are nested across successive levels, such that each fine-level granular ball is contained in a unique parent ball at the next coarser level. This hierarchical organization captures local transcriptional patterns at fine resolutions while progressively incorporating broader tissue context at coarser resolutions.
+To obtain a compact transcriptional representation, we first apply principal component analysis (PCA) to the expression matrix: 
+$
+\mathbf{P}
+=
+\operatorname{PCA}(\mathbf{X})
+\in\R^{N\times d}
+$,
+where $d$ is the number of retained principal components. We then construct an initial spatial graph from the physical coordinates $\mathbf{S}$, where each node represents a spot and edges connect spatially proximal spots. Let $\mathbf{A}\in\mathbb{R}^{N\times N}$ denote the resulting adjacency matrix and let
+$
+\mathbf{D}
+=
+\operatorname{diag}(\mathbf{A}\mathbf{1})
+$
+be the corresponding degree matrix. To incorporate local spatial context into the transcriptional features, we apply a simple non-parametric graph filter:
+\begin{equation}
+	\mathbf{F}
+	=
+	\mathbf{D}^{-1}\mathbf{A}\mathbf{P},
+	\label{eq:spatial_filtering}
+\end{equation}
+where $\mathbf{D}^{-1}\mathbf{A}$ is the row-normalized graph filter associated with the spatial graph. %This operation aggregates the PCA representations of spatially neighbouring spots, providing mild spatial denoising without introducing trainable graph-network parameters. 
+Rather than directly clustering the spot-level feature matrix $\mathbf{F}$, we use it to construct a hierarchical granular-ball representation, perform clustering at multiple granular resolutions, and integrate the resulting cross-scale evidence for subsequent spot-level domain assignment.
+
+\subsection{Spatially Granular-Ball Hierarchy}
+\label{subsec:hierarchy}
+The granular-ball hierarchy is constructed in a bottom-up manner using connectivity-constrained Ward agglomerative clustering \citep{ward1963}. In detail, at level $0$, each spot is treated as a singleton entity. At each subsequent level, an entity $u$, which may correspond to a granular ball inherited from the preceding level, is characterized by its standardized spatial centroid $\mathbf{c}_u$ and mean expression representation $\bar{\mathbf{f}}_u$. To jointly account for spatial proximity and transcriptional similarity, we define the concatenation representation of entity $u$ as
+\begin{equation}
+	\mathbf{v}_u
+	=
+	\left[
+	\mathbf{c}_u, 
+	\frac{\xi}{\sqrt{d}}\bar{\mathbf{f}}_u
+	\right],
+	\label{eq:merge_vector}
+\end{equation}
+where $d$ is the dimensionality of the expression representation and $\xi$ controls the relative contribution of transcriptional information to the Ward objective. The factor $1/\sqrt{d}$ normalizes the scale of the expression component and prevents its contribution from increasing solely with feature dimensionality.
+Ward agglomeration is performed in the resulting joint spatial--transcriptional space. 
+%At each resolution $\ell$, agglomeration terminates when the predefined number of groups $M_{\ell}$ is reached.
+The resulting groups form the granular-ball set $\mathcal{B}^{(\ell)}$ and
+become the entities from which level $\ell+1$ is constructed. For
+each ball $b$, let $\mathcal{I}_b$ denote the set of original spots that it
+contains. Every coarser partition is obtained by merging balls from the
+preceding level, each $b\in\mathcal{B}^{(\ell)}$ is contained in exactly one
+parent ball $b_{\mathrm{par}}\in\mathcal{B}^{(\ell+1)}$ and $\mathcal{I}_b \subseteq\mathcal{I}_{b_{\mathrm{par}}}$. 
+%Let $b_i^{(1)}$
+%denote the fine-level ball indexed by $i$. 
+%The parent and ancestor maps are
+%defined jointly as
+%\begin{subequations}
+%\label{eq:hierarchy_maps}
+%\begin{equation}
+%\begin{alignedat}{2}
+%\pi_{\ell}:\ \mathcal{B}^{(\ell)}
+%&\longrightarrow \mathcal{B}^{(\ell+1)},\qquad
+%&\ell&\in\{1,2\},\\
+%b&\longmapsto b_{\mathrm{par}},
+%&\mathcal{I}_b&\subseteq\mathcal{I}_{b_{\mathrm{par}}}.
+%\end{alignedat}
+%\label{eq:parent_map}
+%\end{equation}
+%\begin{equation}
+%\phi_{\ell}(i):=
+%\begin{cases}
+%b_i^{(1)}, & \ell=1,\\[2pt]
+%\pi_{\ell-1}\!\left(\phi_{\ell-1}(i)\right),
+%& \ell\in\{2,3\}.
+%\end{cases}
+%\label{eq:ancestor_recursion}
+%\end{equation}
+%\end{subequations}
+%Equation~\eqref{eq:parent_map} writes the unique parent relation as a function
+%between adjacent partitions; its second row gives the containment criterion
+%that determines $b_{\mathrm{par}}$. Equation~\eqref{eq:ancestor_recursion}
+%then recursively identifies the ancestor of each fine ball at all three levels.
+%These maps operate only on ball identities and memberships.
+%They neither transform features nor introduce trainable parameters, and they
+%are used in Section~\ref{subsec:consensus} to align and lift the level-specific
+%clustering posteriors. 
+After constructing the hierarchy, we represent every
+granular ball directly from the processed spot features. The related granular ball expression
+representation is
+\begin{equation}
+\mathbf{Z}_b^{(\ell)}
+=
+\frac{1}{|\mathcal{I}_b|}
+\sum_{i\in\mathcal{I}_b}\mathbf{F}_i.
+\label{eq:ball_mean_representation}
+\end{equation}
+Equation~\eqref{eq:ball_mean_representation} is evaluated independently at
+each hierarchy level from the original spot membership.
+
+\subsection{Hierarchical Granular-Ball Clustering}
+\label{subsec:clustering}
+
+At each hierarchy level $\ell$, we independently perform clustering on
+the granular-ball representations
+$\{\mathbf{Z}_b^{(\ell)}:b\in\mathcal{B}^{(\ell)}\}$. Specifically,
+$K$-means is applied to partition the granular balls into $K$ candidate
+spatial domains. Let
+$\boldsymbol{\theta}_k^{(\ell)}$ denote the centroid of cluster $k$ at
+level $\ell$. Although $K$-means provides a hard partition, such discrete
+assignments do not quantify clustering uncertainty and are therefore
+less suitable for cross-level hierarchical fusion. We consequently
+convert the fixed $K$-means solution into a soft assignment matrix
+$\mathbf{Q}^{(\ell)}\in\mathbb{R}^{M_\ell\times K}$ using a
+Student-$t$ kernel:
+\begin{equation}
+	[\mathbf{Q}^{(\ell)}]_{bk}
+	=
+	\frac{
+		\left(
+		1+
+		\left\|
+		\mathbf{Z}_b^{(\ell)}
+		-
+		\boldsymbol{\theta}_k^{(\ell)}
+		\right\|_2^2
+		\right)^{-1}
+	}{
+		\displaystyle
+		\sum_{k'=1}^{K}
+		\left(
+		1+
+		\left\|
+		\mathbf{Z}_b^{(\ell)}
+		-
+		\boldsymbol{\theta}_{k'}^{(\ell)}
+		\right\|_2^2
+		\right)^{-1}
+	}.
+	\label{eq:student_assignment}
+\end{equation}
+%Thus, highly confident granular balls yield concentrated assignment distributions, whereas ambiguous balls retain probability mass across multiple candidate domains. 
+These soft assignments retain the uncertainty of the level-specific clustering results and serve as probabilistic metric for subsequent cross-level alignment and hierarchical consensus.
+
+The matrices $\mathbf{Q}^{(1)},\mathbf{Q}^{(2)}$, and
+$\mathbf{Q}^{(3)}$ describe the same $K$ candidate domains at different
+granular resolutions. However, because $K$-means is performed independently at each hierarchy level, the cluster labels are permutation-invariant, and the corresponding column indices are not directly comparable across levels.
+Thus, we first establish a common label order using the nested ball memberships.
+\HGBrevision{Cross-level alignment uses only predicted cluster labels and nested ball memberships, without reference annotations.}
+Specifically, for $i\in\{1,\ldots,M_1\}$, let $\phi_{\ell}(i)$ denote the index of the
+unique level-$\ell$ ball that contains fine ball $B_i^{(1)}$, with
+$\phi_1(i)=i$. Define the hard label of ball $b$ at level $\ell$ by
+$y_b^{(\ell)}=\operatorname*{arg\,max}_k
+[\mathbf{Q}^{(\ell)}]_{bk}$, and let
+$n_i=|\mathcal{I}_{B_i^{(1)}}|$ be the number of spots in fine ball $i$.
+For each coarser level $\ell\in\{2,3\}$, the weighted overlap between its
+labels and the fine-level labels can be defined as:
+\begin{equation}
+[\mathbf{C}^{(\ell)}]_{ab}=\sum_{i=1}^{M_1} n_i
+\mathbf{1}\!\left[y_{\phi_{\ell}(i)}^{(\ell)}=a\right]
+\mathbf{1}\!\left[y_i^{(1)}=b\right].
+\label{eq:contingency}
+\end{equation}
+Here, row $a$ corresponds to a level-$\ell$ label and column $b$ to a
+fine-level label. The Hungarian
+algorithm \citep{kuhn1955} returns the permutation $\sigma_{\ell}$ that
+maximizes $\sum_{k=1}^{K}
+[\mathbf{C}^{(\ell)}]_{\sigma_{\ell}(k),k}$, where $\sigma_{\ell}(k)$ is the
+level-$\ell$ label matched to fine-level label $k$. We leave
+$\mathbf{Q}^{(1)}$ unchanged and simultaneously permute the columns of each
+coarser matrix according to
+$[\mathbf{Q}^{(\ell)}]_{uk}\leftarrow
+[\mathbf{Q}^{(\ell)}]_{u,\sigma_{\ell}(k)}$. For notational simplicity, the
+aligned matrix retains the symbol $\mathbf{Q}^{(\ell)}$. %Thus, every $\mathbf{Q}^{(\ell)}$ uses the fine-level domain order.
+
+Label alignment gives the matrices a common column interpretation, but their
+rows still refer to balls at different resolutions. Let
+$\mathcal{L}_c:=\{\ell\in\{2,3\}:M_{\ell}\geq K\}$ be the eligible coarser
+levels and let $m=|\mathcal{L}_c|$. For each $\ell\in\mathcal{L}_c$, define the
+binary ancestor matrix
+$\mathbf{H}^{(\ell)}\in\{0,1\}^{M_1\times M_{\ell}}$ by
+\begin{equation}
+[\mathbf{H}^{(\ell)}]_{ib}
+=\mathbf{1}\!\left[\phi_{\ell}(i)=b\right].
+\label{eq:ancestor_matrix}
+\end{equation}
+Each row of $\mathbf{H}^{(\ell)}$ contains exactly one nonzero entry. Hence,
+$\mathbf{H}^{(\ell)}\mathbf{Q}^{(\ell)}\in\mathbb{R}^{M_1\times K}$ assigns
+every fine ball the aligned evidence of its unique level-$\ell$ ancestor. Thus, we can obtain the fused fine-level posterior by solving:
+\begin{equation}
+\mathbf{P}^{(1)}=\operatorname*{arg\,min}_{\mathbf{P}}
+(1-\lambda)\lVert\mathbf{P}-\mathbf{Q}^{(1)}\rVert_F^2
++\frac{\lambda}{m}\sum_{\ell\in\mathcal{L}_c}
+\lVert\mathbf{P}-\mathbf{H}^{(\ell)}\mathbf{Q}^{(\ell)}\rVert_F^2,
+\label{eq:hierarchical_objective}
+\end{equation}
+where $0\leq\lambda\leq1$ controls the total weight assigned to the coarser
+levels. Setting its
+gradient to zero gives the unique closed-form solution:
+\begin{equation}
+\mathbf{P}^{(1)}=(1-\lambda)\mathbf{Q}^{(1)}
++\frac{\lambda}{m}\sum_{\ell\in\mathcal{L}_c}
+\mathbf{H}^{(\ell)}\mathbf{Q}^{(\ell)}.
+\label{eq:hierarchical_fusion}
+\end{equation}
+\HGBrevision{When $\lambda=0$, $\mathbf{P}^{(1)}=\mathbf{Q}^{(1)}$, while subsequent spot transfer and diffusion are retained.}
+%\begin{equation}
+%\begin{aligned}
+%\mathbf{P}^{(1)}&=(1-\lambda)\mathbf{Q}^{(1)}
+%+\frac{\lambda}{m}\sum_{\ell\in\mathcal{L}_c}
+%\mathbf{H}^{(\ell)}\mathbf{Q}^{(\ell)},\\
+%\widehat{y}_i^{(1)}&=\operatorname*{arg\,max}_k
+%[\mathbf{P}^{(1)}]_{ik}.
+%\end{aligned}
+%\label{eq:hierarchical_fusion}
+%\end{equation}
+
+
+\subsection{Spot Domain Identification}
+\label{subsec:spot_ball}
+
+After hierarchical consensus, each fine-level granular ball is associated
+with the consensus assignment matrix $\mathbf{P}^{(1)}$. To recover
+spatial-domain assignments at the original spot resolution, we propagate
+the fine-level consensus information to individual spots through a sparse
+spot--ball relation matrix
+$\mathbf{R}\in\mathbb{R}^{N\times M_1}$.
+\HGBrevision{For spot $i$, we form $\mathcal{C}_i$ from the $k_{\mathrm{cand}}$ nearest fine-level ball centres in standardized spatial coordinates, replacing the farthest candidate with the containing ball if absent.} Within this local
+candidate set, the compatibility between spot $i$ and granular ball $b$ is
+measured by the cosine similarity between the spot representation
+$\mathbf{F}_{i}$ and the fine-level granular-ball representation
+$\mathbf{Z}_b^{(1)}$:
+\begin{equation}
+	s_{ib}
+	=
+	\frac{
+		\cos\!\left(
+		\mathbf{F}_{i},
+		\mathbf{Z}_b^{(1)}
+		\right)
+	}{
+		\tau_p
+	},
+	\qquad
+	b\in\mathcal{C}_i,
+	\label{eq:spot_ball_score}
+\end{equation}
+where $\tau_p>0$ is a temperature parameter controlling the sharpness of
+the spot--ball association.
+The corresponding relation coefficients are obtained by normalizing the
+compatibility scores over the candidate granular balls:
+\begin{equation}
+	[\mathbf{R}]_{ib}
+	=
+	\frac{
+		\exp(s_{ib})
+	}{
+		\displaystyle
+		\sum_{b'\in\mathcal{C}_i}
+		\exp(s_{ib'})
+	},
+	\qquad
+	b\in\mathcal{C}_i,
+	\label{eq:spot_ball_relation}
+\end{equation}
+with $[\mathbf{R}]_{ib}=0$ for $b\notin\mathcal{C}_i$. Each row of $\mathbf{R}$ therefore defines a sparse soft association between a spot and its nearby fine-level granular balls. The fine-level consensus assignments are then propagated to the spot level as
+\begin{equation}
+	\mathbf{P}^{\mathrm{spot}}(0)
+	=
+	\mathbf{R}\mathbf{P}^{(1)},
+	\label{eq:spot_posterior}
+\end{equation}
+where $\mathbf{P}^{\mathrm{spot}}(0)\in\mathbb{R}^{N\times K}$ denotes the initial domain-assignment evidence for the original spots. To further enhance local spatial coherence while preserving the spot--ball-derived information, we refine the initial spot-level assignments through diffusion over the original spatial graph:
+\begin{equation}
+	\mathbf{P}^{\mathrm{spot}}(t+1)
+	=
+	r\,\mathbf{P}^{\mathrm{spot}}(0)
+	+
+	(1-r)\mathbf{D}^{-1}\mathbf{A}
+	\mathbf{P}^{\mathrm{spot}}(t),
+	\label{eq:restart_diffusion}
+\end{equation}
+where $\mathbf{A}$ and $\mathbf{D}$ are the spatial adjacency and degree
+matrices defined in Section~\ref{subsec:overview}, respectively.
+\HGBrevision{For restart probability $r\in[0,1]$, $r=1$ preserves the initial posterior; $r=0$ gives a random walk without restart.}\enlargethispage{2\baselineskip}
+After \HGBrevision{a finite number $T$ of diffusion updates}, the final spatial-domain label for spot $i$ is obtained as
+\begin{equation}
+	\widehat{y}_i
+	=
+	\operatorname*{arg\,max}_{k\in\{1,\ldots,K\}}
+	[\mathbf{P}^{\mathrm{spot}}]_{ik}.
+	\label{eq:final_spot_label}
+\end{equation}
+
+Overall, this procedure transfers the multiscale granular-ball consensus back to the original spot resolution while preserving local spatial coherence and the hierarchical organization of the inferred domains.
+% END INLINED: methodology.tex
+
+% BEGIN INLINED: results_submission.tex
+\section{Results}
+\label{sec:results}
+To evaluate HGB-ST, we conduct experiments on several spatial transcriptomics benchmark datasets: dorsolateral prefrontal cortex (DLPFC), human breast cancer (HBC), mouse brain anterior (MBA), MOSTA E9.5 E1S1, STARmap visual cortex, medial prefrontal cortex (mPFC), and hypothalamic preoptic region (HPR) \citep{maynard2021dlpfc,long2023graphst,chen2022mosta,wang2018starmap,moffitt2018merfish,wang2026stransfer}. %These datasets span human and mouse tissues, sequencing- and imaging-based platforms, transcriptome-wide and targeted low-plex assays, as well as single- and multi-section experimental designs. 
+Detailed information on these datasets is provided in Supplementary Table~\ref{tab:dataset_overview}.
+
+% Unified HGB-ST evaluation protocol.
+% BEGIN ALL-METHOD MAIN REPORTING
+%\HGBrevision{For the four external datasets in Tables~\ref{tab:hbc_mba_summary} and~\ref{tab:mosta_starmap_summary}, we perform 10 independent runs for each of the eleven methods using fixed method-specific profiles and preprocessed inputs. Tables report arithmetic means and sample standard deviations; the spatial comparisons in Supplementary Figures~\ref{fig:complex_visium_integrated} and~\ref{fig:external_nonvisium_spatial} show predictions from one prespecified run of each method. HGB-ST and the baselines retain their respective fixed preprocessing profiles, including the archived common PCA representation used by the baselines where applicable. Sections of each multisection dataset are processed independently under a shared HGB-ST profile; section-level boxplots summarize single-run scores for individual sections.}
+% END ALL-METHOD MAIN REPORTING
+
+For comparison, we include ten representative spatial-domain identification
+methods: Leiden \citep{traag2019}, UTAG \citep{kim2022utag}, BANKSY
+\citep{singhal2024banksy}, BayesSpace \citep{zhao2021bayesspace}, SpaGCN
+\citep{hu2021spagcn}, STAGATE \citep{dong2022stagate}, GraphST
+\citep{long2023graphst}, MENDER \citep{yuan2024mender}, BASS
+\citep{li2022bass}, and DR-SC \citep{liu2022drsc}. These baselines cover graph
+partitioning, spatial feature augmentation, Bayesian spatial modeling, graph
+neural networks, multiscale representation learning, and joint dimension
+reduction and clustering. 
+% We assessed HGB-ST through quantitative ARI and NMI comparisons, spatial agreement with known tissue architecture, fixed-profile multi-section robustness, and sensitivity analyses.
+
+
+
+
+\subsection{Performance evaluation on DLPFC}
+\label{subsec:dlpfc_multisection}
+
+We first evaluated HGB-ST on the human dorsolateral prefrontal cortex (DLPFC) dataset, which comprises multiple tissue sections with manually annotated cortical layers. Figure~\ref{fig:dlpfc_integrated}b compares the clustering performance of HGB-ST with that of the baseline methods across the evaluated DLPFC sections. HGB-ST consistently achieved superior performance and obtained the best overall results, demonstrating its robustness in recovering cortical spatial organization across multiple sections.
+
+Figure~\ref{fig:dlpfc_integrated}a further illustrates the spatial-domain identification results for representative slice 151673. The first panel shows the ground-truth anatomical annotations, whereas the remaining panels display the spatial domains inferred by HGB-ST and the competing methods. Compared with the baselines, HGB-ST more accurately recovers the layered cortical architecture and produces domain boundaries that are more consistent with the anatomical annotations. These results highlight the ability of HGB-ST to distinguish spatially adjacent cortical layers while maintaining accurate and spatially coherent domain assignments.
+\HGBrevision{For post-hoc molecular characterization, Figure~\ref{fig:dlpfc_integrated}c presents representative marker spatially variable genes (SVGs) for slice 151673.} The selected genes exhibit a clear domain-specific diagonal pattern, indicating strong correspondence between the inferred spatial domains and their transcriptional signatures. For example, \textit{ENC1} and \textit{HPCAL1} show the highest expression in the L2-aligned domain, \textit{NEFL} and \textit{NEFM} are enriched in the L3-aligned domain, and \textit{S100B} and \textit{TF} are most highly expressed in the white-matter-aligned domain. These domain-specific expression patterns further support the molecular coherence and biological relevance of the cortical structures recovered by HGB-ST.
+
+\begin{figure*}[!h]
+\centering
+\begin{minipage}{\textwidth}
+\raggedright\textbf{(a)}\par\vspace{2pt}
+\centering
+\includegraphics[width=\linewidth]{figures/revision_unified_20261208/spatial/dlpfc_151673_histology_all_methods.pdf}
+\end{minipage}
+\vspace{5pt}
+
+\begin{minipage}[t]{0.44\textwidth}
+\raggedright\textbf{(b)}\par\vspace{2pt}
+\centering
+\includegraphics[width=\linewidth]{figures/revision_unified_20261208/spatial/dlpfc_12_slice_ari_nmi_boxplots.pdf}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.54\textwidth}
+\raggedright\textbf{(c)}\par\vspace{2pt}
+\centering
+\includegraphics[width=\linewidth]{figures/revision_unified_20261208/biology_representation/dlpfc_151673_current_marker_svg.pdf}
+\end{minipage}
+\caption{Performance evaluation of HGB-ST on DLPFC identification. (a)  Visualization of spatial domain identification for slice 151673 identified by various ST clustering methods. (b) Boxplots showing NMI, ARI scores for the all ST clustering methods across the 12 DLPFC slices.  (c) Top marker spatially variable genes (SVGs) for each predicted domain in slice \HGBrevision{151673}. \HGBrevision{Each jittered point in (b) represents one section-level score ($n=12$ per method). Center lines denote medians.}}
+\label{fig:dlpfc_integrated}
+\label{fig:dlpfc_multisection_boxplots}
+\label{fig:dlpfc_histology_all_methods}
+\label{fig:dlpfc_current_marker_svg}
+\figalttext[Integrated DLPFC validation]{Panel a is a two-by-six comparison of
+the seven-domain reference annotation with HGB-ST and ten baselines over the
+same histology image. Panel b contains NMI and ARI boxplots across 12 DLPFC
+sections. Panel c is a blue heatmap of scaled marker-SVG expression across
+HGB-ST domains aligned after inference to cortical layers L1 through L6 and
+white matter.}
+\end{figure*}
+
+\begin{table*}[!h]
+\caption{Comparison with all baselines on HBC and MBA. \HGBrevision{All values are means $\pm$ sample standard deviations from 10 random runs of each method. Bold and underlined entries indicate the largest and second-best mean scores, respectively.}}
+\label{tab:hbc_mba_summary}
+\centering
+\begingroup
+\setlength{\tabcolsep}{1.8pt}
+\renewcommand{\arraystretch}{1.30}
+\fontsize{6.0pt}{7.4pt}\selectfont
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}ll*{11}{c}@{}}
+\toprule
+		\textbf{Dataset} & \textbf{Metric} & \textbf{Leiden} & \textbf{UTAG} & \textbf{BANKSY} &
+		\textbf{BayesSpace} & \textbf{SpaGCN} & \textbf{STAGATE} & \textbf{GraphST} &
+		\textbf{MENDER} & \textbf{BASS} & \textbf{DR-SC} &
+		\shortstack{\textbf{HGB-ST}} \\
+\midrule
+\multirow{2}{*}{HBC} & NMI & \HGBrevision{0.541 {\tiny$\pm$ 0.004}} & \HGBrevision{\textbf{0.707 {\tiny\boldmath$\pm$ 0.005}}} & \HGBrevision{0.681 {\tiny$\pm$ 0.007}} & \HGBrevision{0.665 {\tiny$\pm$ 0.008}} & \HGBrevision{0.650 {\tiny$\pm$ 0.012}} & \HGBrevision{0.526 {\tiny$\pm$ 0.047}} & \HGBrevision{0.694 {\tiny$\pm$ 0.009}} & \HGBrevision{0.654 {\tiny$\pm$ 0.006}} & \HGBrevision{0.684 {\tiny$\pm$ 0.006}} & \HGBrevision{0.675 {\tiny$\pm$ 0.010}} & \HGBrevision{\underline{0.706 {\tiny$\pm$ 0.010}}} \\
+ & ARI & \HGBrevision{0.320 {\tiny$\pm$ 0.009}} & \HGBrevision{0.498 {\tiny$\pm$ 0.010}} & \HGBrevision{0.560 {\tiny$\pm$ 0.016}} & \HGBrevision{0.552 {\tiny$\pm$ 0.017}} & \HGBrevision{0.556 {\tiny$\pm$ 0.032}} & \HGBrevision{0.354 {\tiny$\pm$ 0.075}} & \HGBrevision{0.572 {\tiny$\pm$ 0.022}} & \HGBrevision{0.456 {\tiny$\pm$ 0.017}} & \HGBrevision{\underline{0.579 {\tiny$\pm$ 0.017}}} & \HGBrevision{0.528 {\tiny$\pm$ 0.038}} & \HGBrevision{\textbf{0.597 {\tiny\boldmath$\pm$ 0.032}}} \\
+\midrule
+\multirow{2}{*}{MBA} & NMI & \HGBrevision{0.654 {\tiny$\pm$ 0.002}} & \HGBrevision{\underline{0.736 {\tiny$\pm$ 0.004}}} & \HGBrevision{0.722 {\tiny$\pm$ 0.004}} & \HGBrevision{0.697 {\tiny$\pm$ 0.004}} & \HGBrevision{0.674 {\tiny$\pm$ 0.009}} & \HGBrevision{0.597 {\tiny$\pm$ 0.049}} & \HGBrevision{0.716 {\tiny$\pm$ 0.006}} & \HGBrevision{0.677 {\tiny$\pm$ 0.010}} & \HGBrevision{0.715 {\tiny$\pm$ 0.005}} & \HGBrevision{0.714 {\tiny$\pm$ 0.004}} & \HGBrevision{\textbf{0.740 {\tiny\boldmath$\pm$ 0.005}}} \\
+ & ARI & \HGBrevision{0.344 {\tiny$\pm$ 0.006}} & \HGBrevision{0.350 {\tiny$\pm$ 0.007}} & \HGBrevision{\underline{0.435 {\tiny$\pm$ 0.014}}} & \HGBrevision{0.352 {\tiny$\pm$ 0.022}} & \HGBrevision{0.325 {\tiny$\pm$ 0.016}} & \HGBrevision{0.233 {\tiny$\pm$ 0.094}} & \HGBrevision{0.392 {\tiny$\pm$ 0.026}} & \HGBrevision{0.266 {\tiny$\pm$ 0.010}} & \HGBrevision{0.414 {\tiny$\pm$ 0.013}} & \HGBrevision{0.370 {\tiny$\pm$ 0.012}} & \HGBrevision{\textbf{0.436 {\tiny\boldmath$\pm$ 0.024}}} \\
+\bottomrule
+\end{tabular*}
+\endgroup
+\vspace{2pt}
+\end{table*}
+
+\subsection{Validation on HBC and MBA}
+We next evaluate HGB-ST on two complex Visium datasets, human breast cancer (HBC) and mouse brain anterior (MBA), which exhibit distinct tissue architectures and spatial heterogeneity. Table~\ref{tab:hbc_mba_summary} summarizes the quantitative comparison with all baseline methods in terms of NMI and ARI. \HGBrevision{Overall, HGB-ST consistently outperforms competing baselines across both heterogeneous tissue types, demonstrating robust domain-identification accuracy under both tumor and fine-grained anatomical structures.}
+Figure~\ref{fig:complex_visium_integrated}a and b visualize the spatial-domain assignments produced by HGB-ST and the competing methods on HBC and MBA, respectively. On MBA, HGB-ST recovers the major anatomical compartments with clearer spatial organization and better agreement with the reference annotation than the baseline methods. In particular, the inferred domains preserve the layered and region-specific organization of the mouse brain while reducing fragmented assignments within anatomically coherent structures. A similar pattern is observed on HBC, where HGB-ST obtains the highest clustering performance and more faithfully reconstructs the heterogeneous tumour architecture, including distinct tumour, ductal carcinoma in situ/lobular carcinoma in situ (DCIS/LCIS), healthy, and invasive ductal carcinoma (IDC) regions. Compared with competing approaches, HGB-ST produces more coherent intraregional assignments and sharper transitions between adjacent tissue compartments. 
+
+The spatial expression patterns of representative marker genes further support the molecular coherence of the inferred domains. As shown in Figure~\ref{fig:complex_visium_integrated}c, each predicted domain exhibits a distinct and spatially localized transcriptional signature. \HGBrevision{\textit{CCL19}} (C0) and \HGBrevision{\textit{C1QA}} (C1) show moderate domain-specific enrichment, whereas \HGBrevision{\textit{CSTA}} (C2) and \HGBrevision{\textit{LINC00645}} (C3) display more pronounced spatial localization. Notably, \HGBrevision{\textit{CRISP3}} (C4) and \HGBrevision{\textit{CXCL14}} (C5) exhibit the strongest domain specificity. The spatial distributions of these marker genes closely correspond to the inferred tissue regions, indicating that the domains identified by HGB-ST are both spatially coherent and supported by distinct molecular expression programs.
+
+\subsection{Evaluation on MOSTA and STARmap}
+\label{subsec:mosta_starmap_generalization}
+
+In this subsection, we consider two non-Visium platforms with distinct measurement characteristics: the Stereo-seq MOSTA E9.5 E1S1 embryo and the imaging-based STARmap mouse visual cortex. Table~\ref{tab:mosta_starmap_summary} summarizes the quantitative comparison with all baseline methods. On STARmap, HGB-ST achieves the best performance in terms of both NMI and ARI. On MOSTA, HGB-ST achieves performance comparable to the strongest competing methods, indicating that the proposed framework remains effective on high-resolution Stereo-seq data.
+
+Figure~\ref{fig:external_nonvisium_spatial}a and b present the corresponding spatial-domain assignments on MOSTA and STARmap, respectively. On the MOSTA E9.5 E1S1 embryo, HGB-ST recovers the major anatomical compartments and preserves the overall spatial organization of the developing tissue, achieving performance comparable to the strongest competing methods. On the STARmap visual cortex, HGB-ST shows a substantially closer correspondence to the reference cortical organization, clearly recovering the major cortical layers and associated regions with fewer fragmented assignments than most baselines. In particular, the visually coherent layer structure obtained by HGB-ST is consistent with its superior quantitative performance on STARmap. Overall, these results indicate that HGB-ST can generalize across spatial transcriptomics technologies with markedly different spatial resolutions and measurement characteristics.
+
+
+\begin{table*}[!t]
+\caption{Comparison with all baselines on MOSTA and STARmap. \HGBrevision{All values are means $\pm$ sample standard deviations from 10 random runs of each method. Bold and underlined entries indicate the largest and second-best mean scores, respectively.}}
+\label{tab:mosta_starmap_summary}
+\centering
+\begingroup
+\setlength{\tabcolsep}{1.8pt}
+\renewcommand{\arraystretch}{1.30}
+\fontsize{6.0pt}{7.4pt}\selectfont
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}ll*{11}{c}@{}}
+\toprule
+\textbf{Dataset} & \textbf{Metric} & \textbf{Leiden} & \textbf{UTAG} & \textbf{BANKSY} &
+\textbf{BayesSpace} & \textbf{SpaGCN} & \textbf{STAGATE} & \textbf{GraphST} &
+\textbf{MENDER} & \textbf{BASS} & \textbf{DR-SC} &
+\shortstack{\textbf{HGB-ST}} \\
+\midrule
+\multirow{2}{*}{MOSTA} & NMI & \HGBrevision{0.536 {\tiny$\pm$ 0.016}} & \HGBrevision{0.561 {\tiny$\pm$ 0.014}} & \HGBrevision{0.577 {\tiny$\pm$ 0.010}} & \HGBrevision{\underline{0.579 {\tiny$\pm$ 0.013}}} & \HGBrevision{0.487 {\tiny$\pm$ 0.020}} & \HGBrevision{0.457 {\tiny$\pm$ 0.018}} & \HGBrevision{0.530 {\tiny$\pm$ 0.009}} & \HGBrevision{0.475 {\tiny$\pm$ 0.012}} & \HGBrevision{0.573 {\tiny$\pm$ 0.012}} & \HGBrevision{\textbf{0.585 {\tiny\boldmath$\pm$ 0.017}}} & \HGBrevision{0.564 {\tiny$\pm$ 0.010}} \\
+ & ARI & \HGBrevision{0.310 {\tiny$\pm$ 0.012}} & \HGBrevision{0.299 {\tiny$\pm$ 0.015}} & \HGBrevision{0.331 {\tiny$\pm$ 0.017}} & \HGBrevision{\underline{0.347 {\tiny$\pm$ 0.022}}} & \HGBrevision{0.265 {\tiny$\pm$ 0.030}} & \HGBrevision{0.220 {\tiny$\pm$ 0.045}} & \HGBrevision{0.303 {\tiny$\pm$ 0.016}} & \HGBrevision{0.238 {\tiny$\pm$ 0.011}} & \HGBrevision{0.346 {\tiny$\pm$ 0.028}} & \HGBrevision{\textbf{0.359 {\tiny\boldmath$\pm$ 0.030}}} & \HGBrevision{0.334 {\tiny$\pm$ 0.016}} \\
+\midrule
+\multirow{2}{*}{STARmap} & NMI & \HGBrevision{0.229 {\tiny$\pm$ 0.017}} & \HGBrevision{0.470 {\tiny$\pm$ 0.016}} & \HGBrevision{0.494 {\tiny$\pm$ 0.064}} & \HGBrevision{0.391 {\tiny$\pm$ 0.003}} & \HGBrevision{0.187 {\tiny$\pm$ 0.066}} & \HGBrevision{0.133 {\tiny$\pm$ 0.041}} & \HGBrevision{\underline{0.666 {\tiny$\pm$ 0.013}}} & \HGBrevision{0.642 {\tiny$\pm$ 0.017}} & \HGBrevision{0.613 {\tiny$\pm$ 0.012}} & \HGBrevision{0.364 {\tiny$\pm$ 0.003}} & \HGBrevision{\textbf{0.693 {\tiny\boldmath$\pm$ 0.017}}} \\
+ & ARI & \HGBrevision{0.201 {\tiny$\pm$ 0.020}} & \HGBrevision{0.425 {\tiny$\pm$ 0.017}} & \HGBrevision{0.400 {\tiny$\pm$ 0.070}} & \HGBrevision{0.384 {\tiny$\pm$ 0.004}} & \HGBrevision{0.135 {\tiny$\pm$ 0.056}} & \HGBrevision{0.050 {\tiny$\pm$ 0.025}} & \HGBrevision{0.562 {\tiny$\pm$ 0.010}} & \HGBrevision{0.507 {\tiny$\pm$ 0.027}} & \HGBrevision{\underline{0.566 {\tiny$\pm$ 0.010}}} & \HGBrevision{0.354 {\tiny$\pm$ 0.004}} & \HGBrevision{\textbf{0.596 {\tiny\boldmath$\pm$ 0.022}}} \\
+\bottomrule
+\end{tabular*}
+\endgroup
+\vspace{2pt}
+\end{table*}
+
+\subsection{Generalization of HGB-ST to Multiple Low-plex Imaging Sections}
+\label{subsec:main_lowplex_multislice}
+
+We further evaluate the robustness of HGB-ST across multiple sections from low-plex imaging-based spatial transcriptomics datasets, using mPFC and HPR as benchmarks. Figure~\ref{fig:lowplex_multisection_boxplots} summarizes the clustering performance across sections for all applicable spatial-domain identification methods. HGB-ST consistently achieves strong performance in terms of both NMI and ARI, with higher median scores than most competing methods, indicating its ability to recover spatial organization across heterogeneous tissue sections. Notably, the relatively compact score distributions of HGB-ST further suggest stable performance across sections despite the limited gene panels characteristic of low-plex imaging assays. Overall, these results demonstrate that HGB-ST generalizes effectively across multiple low-plex tissue sections and maintains robust spatial-domain identification under substantial inter-section variability.
+
+Figures~\ref{fig:mpfc_all_sections_spatial} and \ref{fig:hpr_all_sections_spatial} further illustrate the spatial-domain assignments across individual sections. On mPFC, HGB-ST closely recovers the reference laminar organization in all three sections (BZ5, BZ9, and BZ14), with particularly strong agreement on BZ5 and BZ14. Compared with MENDER and BASS, HGB-ST better preserves the ordered cortical-layer structure and produces fewer fragmented or misplaced assignments, achieving the highest ARI and NMI across all three sections. On HPR, where the anatomical organization is more complex and varies across Bregma positions, HGB-ST consistently captures the major spatial compartments and their bilateral organization. \HGBrevision{Although} performance varies across sections, HGB-ST achieves the best agreement on several Bregma positions while remaining competitive on the others, highlighting its robustness across anatomically heterogeneous low-plex imaging sections. 
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{figures/revision_unified_20261208/spatial/lowplex_multisection_ari_nmi_boxplots.pdf}
+\caption{Fixed-profile multi-section clustering performance on low-plex
+imaging data. Panels (a) and (b) report NMI and ARI, respectively, for three
+cross-individual mPFC STARmap sections. Panels (c) and (d) for five serial HPR MERFISH sections. \HGBrevision{Each jittered point represents one section-level score ($n=3$ for mPFC and $n=5$ for HPR, per method). Center lines denote medians.}}
+\label{fig:lowplex_multisection_boxplots}
+\end{figure*}
+
+
+
+
+
+\subsection{Model Analysis}
+\label{subsec:model_analysis}
+
+In this section, we analyze the proposed HGB-ST from multiple perspectives. 
+
+\paragraph{\textbf{Fine-Level Granular Balls Preserve Local Tissue Geometry.}}
+We evaluate the effectiveness of the granular-ball partition across representative spatial transcriptomics datasets. Figure~\ref{fig:l1_granular_ball_cross_dataset} visualizes the resulting granular-ball organization on four datasets with distinct tissue architectures and measurement characteristics. Spot colors indicate dataset-specific reference annotations, faint polygon fills denote the majority annotation within each granular ball for visualization, and dark contours delineate fine-level granular-ball boundaries. Across DLPFC, HBC, MBA, and HPR, the granular balls form compact local units that adapt to tissue geometry and sampling density. Notably, although reference annotations are not used during hierarchy construction, many granular-ball boundaries closely align with annotated tissue regions and exhibit limited mixing across major histological boundaries. %This behavior is particularly evident in layered or highly structured tissues, where the fine-level partition preserves local anatomical organization while decomposing larger tissue compartments into smaller, spatially coherent units. 
+These observations demonstrate that the granular-ball partition captures meaningful local tissue structure and provides a suitable foundation for subsequent hierarchical aggregation and multiscale domain inference.
+
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{figures/revision_unified_20261208/biology_representation/l1_granular_ball_cross_dataset.pdf}
+\caption{Fine-level granular-ball organization across representative spatial
+transcriptomics datasets. From left to right, the panels show DLPFC section
+151673, human breast cancer, mouse brain anterior, and HPR MERFISH at Bregma
+$-0.04$ mm.}
+\label{fig:l1_granular_ball_cross_dataset}
+\end{figure*}
+
+\paragraph{\textbf{Visualization of Granular Ball Representation}}
+We further evaluate the quality of the learned granular-ball representations across datasets with diverse tissue structures and measurement characteristics. As shown in Supplementary Figure~\ref{fig:formula3_representation_umap}, we compare the low-dimensional distributions of the raw expression features, the spatially informed spot representations, and the resulting granular-ball representations on HBC, MBA, MOSTA E9.5 E1S1, and two DLPFC sections. Compared with the raw expression space, incorporating spatial information produces more organized representations in which locations from the same annotated tissue region tend to exhibit greater local coherence. After aggregation into granular balls, the representation becomes substantially more compact, while preserving clear separation among major tissue domains. This effect is consistently observed across different type datasets and across tissues with markedly different spatial geometries. These results suggest that the granular-ball construction effectively compresses redundant spot-level variation while retaining domain-relevant transcriptional and spatial structure, thereby providing a more stable representation for subsequent multiscale clustering and hierarchical consensus.
+% END INLINED: results_submission.tex
+
+% BEGIN INLINED: conclusion.tex
+\section{Conclusion}
+\label{sec:conclusion}
+
+We present HGB-ST, a hierarchical granular-ball framework for spatial-domain identification. HGB-ST organizes spatially and transcriptionally coherent spots into multiscale granular units, performs clustering at each hierarchy level, and integrates cross-scale evidence through a closed-form hierarchical consensus mechanism. The resulting consensus is then propagated to individual spots for final domain assignment. Experiments on seven benchmark datasets spanning diverse tissues and spatial transcriptomics platforms demonstrate that HGB-ST achieves accurate and robust spatial-domain identification with strong generalization across sections and measurement technologies.
+% END INLINED: conclusion.tex
+
+
+% Continue the references directly after the conclusion.
+\bibliographystyle{oup-abbrvnat}
+\bibliography{references}
+
+% Supplementary experiments are appended to the same submission PDF.
+% BEGIN INLINED: supplementary_revised.tex
+\clearpage
+% Keep the main article two-column; use one column for the supplementary material.
+\onecolumn
+\begingroup
+\raggedbottom
+
+\section*{Supplementary Material}
+\addcontentsline{toc}{section}{Supplementary Material}
+
+\setcounter{subsection}{0}
+\setcounter{table}{0}
+\setcounter{figure}{0}
+\renewcommand{\thesubsection}{S\arabic{subsection}}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\providecommand{\theHsubsection}{}
+\providecommand{\theHtable}{}
+\providecommand{\theHfigure}{}
+\renewcommand{\theHsubsection}{supp.subsection.\arabic{subsection}}
+\renewcommand{\theHtable}{supp.table.\arabic{table}}
+\renewcommand{\theHfigure}{supp.figure.\arabic{figure}}
+
+\setcounter{algorithm}{0}
+
+\subsection{Datasets}
+% Dataset overview relocated from the main article.
+\begin{table}[!ht]
+\caption{Statistics of spatial transcriptomics datasets.}
+\label{tab:dataset_overview}
+\centering
+\setlength{\tabcolsep}{7.0pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}lllcccc@{}}
+\toprule
+\textbf{Dataset} & \textbf{Technology} & \textbf{Species} &
+\textbf{Sections} & \textbf{Spots/cells} & \textbf{Genes} &
+\textbf{Domains} \\
+\midrule
+DLPFC & 10x Visium & Human & 12 & 3460--4789 & 33\,538 & 5--7 \\
+Human Breast Cancer (HBC) & 10x Visium & Human & 1 & 3798 & 36\,601 & 20 \\
+Mouse Brain Anterior (MBA) & 10x Visium & Mouse & 1 & 2695 & 32\,285 & 52 \\
+MOSTA E9.5 E1S1 & Stereo-seq & Mouse embryo & 1 & 5913 & 25\,568 & 12 \\
+STARmap visual cortex & STARmap & Mouse & 1 & 1207 & 1020 & 7 \\
+Medial prefrontal cortex (mPFC) & STARmap & Mouse & 3 & 1049--1088 & 166 & 4 \\
+Hypothalamic preoptic region (HPR) & MERFISH & Mouse & 5 & 5488--5926 & 155 & 8 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% Keep supplementary sections S1--S4 together before the figure pages.
+\subsection{Optimization and inference procedure}
+\label{supsec:algorithm}
+ Algorithm~\ref{alg:hgbst}
+summarizes the complete inference procedure.
+
+\begin{algorithm}[H]
+\caption{HGB-ST optimization and spatial-domain inference}
+\label{alg:hgbst}
+\begin{algorithmic}[1]
+\Require Expression matrix $\mathbf{X}$, coordinates $\mathbf{S}$, domain number $K$, ball counts $\{M_\ell\}_{\ell=1}^{3}$, expression weight $\xi$, hierarchy weight $\lambda$, candidate number \HGBrevision{$k_{\mathrm{cand}}$}, temperature $\tau_p$, restart weight $r$, and diffusion steps $T$
+\Ensure Spot-domain labels $\widehat{\mathbf{y}}$
+\State $\mathbf{P}\gets\operatorname{PCA}(\mathbf{X})$
+\State Construct $\mathbf{A}$ from $\mathbf{S}$, set $\mathbf{D}\gets\operatorname{diag}(\mathbf{A}\mathbf{1})$, and compute $\mathbf{F}\gets\mathbf{D}^{-1}\mathbf{A}\mathbf{P}$
+\For{$\ell=1,2,3$}
+    \State Build $\mathcal{B}^{(\ell)}$ by connectivity-constrained Ward clustering of $\mathbf{v}_u=[\mathbf{c}_u,(\xi/\sqrt{d})\bar{\mathbf{f}}_u]$ into $M_\ell$ balls
+    \State Compute $\mathbf{Z}_b^{(\ell)}=|\mathcal{I}_b|^{-1}\sum_{i\in\mathcal{I}_b}\mathbf{F}_i$ for every ball $b$
+    \State Apply $K$-means and Eq.~\eqref{eq:student_assignment} to obtain $\mathbf{Q}^{(\ell)}$
+\EndFor
+\State $\mathcal{L}_c\gets\{\ell\in\{2,3\}:M_\ell\geq K\}$ and $m\gets|\mathcal{L}_c|$
+\ForAll{$\ell\in\mathcal{L}_c$}
+    \State Align $\mathbf{Q}^{(\ell)}$ to $\mathbf{Q}^{(1)}$ by the Hungarian algorithm and construct $\mathbf{H}^{(\ell)}$
+\EndFor
+\If{$m>0$}
+    \State Fuse the aligned posteriors using Eq.~\eqref{eq:hierarchical_fusion} to obtain $\mathbf{P}^{(1)}$
+\Else
+    \State $\mathbf{P}^{(1)}\gets\mathbf{Q}^{(1)}$
+\EndIf
+\State \HGBrevision{For each spot $i$, select the $k_{\mathrm{cand}}$ nearest L1 balls in standardized spatial coordinates as $\mathcal{C}_i$, replacing the farthest candidate with the containing ball if absent}
+\State \HGBrevision{Construct sparse $\mathbf{R}$ by applying a softmax to processed expression cosine similarities over $\mathcal{C}_i$ using Eqs.~\eqref{eq:spot_ball_score}--\eqref{eq:spot_ball_relation}}
+\State $\mathbf{P}^{\mathrm{spot}}(0)\gets\mathbf{R}\mathbf{P}^{(1)}$
+\For{$t=0,\ldots,T-1$}
+    \State $\mathbf{P}^{\mathrm{spot}}(t+1)\gets r\mathbf{P}^{\mathrm{spot}}(0)+(1-r)\mathbf{D}^{-1}\mathbf{A}\mathbf{P}^{\mathrm{spot}}(t)$
+\EndFor
+\State \Return $\widehat{y}_i\gets\operatorname*{arg\,max}_{k}[\mathbf{P}^{\mathrm{spot}}(T)]_{ik}$ for all spots
+\end{algorithmic}
+\end{algorithm}
+
+% BEGIN ALL-METHOD SUPPLEMENTARY PROTOCOL
+%\noindent\HGBrevision{\textbf{Repeated-run comparison protocol.} For the four external datasets, we independently run each of the eleven methods 10 times with fixed inputs and method-specific hyperparameters. Resolution parameters remain fixed at their recorded values; occupied cluster counts may vary across runs. The HGB-ST full-model statistics in Tables~\ref{tab:hbc_mba_summary} and~\ref{tab:mosta_starmap_summary} are identical to Table~\ref{tab:supp_ablation}. UTAG, BANKSY, and MENDER use the recorded compatible benchmark implementations; SpaGCN and GraphST use the recorded sparse adaptations. Neural models are retrained independently for each run: SpaGCN uses its 80-epoch cap and fixed stopping rule, STAGATE uses 1000 epochs, and GraphST uses 150, 180, 120, and 240 epochs on HBC, MBA, MOSTA, and STARmap, respectively. Native mclust EEE decoding is performed within each run. An invalid default fit triggers a retry with the same random state, domain number, and EEE model using full-data hierarchical initialization; the first valid fit is accepted without annotation-based selection. Invalid MBA BASS mclust initializers trigger its prescribed native $k$-means fallback before sampling. An invalid DR-SC neighborhood-search bracket is expanded geometrically while retaining its native target median degree of 4--6. BASS reported that $\beta$ did not converge within the 2000 burn-in iterations in 18 of the 40 runs; all valid 5000-sample outputs were retained. BayesSpace uses 15 principal components, 2000 MCMC iterations, 400 burn-in iterations, and thinning interval 100. MOSTA uses its native ST square-lattice model; STARmap uses a symmetric spatial six-nearest-neighbor graph adaptation. The sample standard deviations describe algorithmic variability conditional on the fixed inputs. Biological reproducibility and MCMC convergence require separate assessments.}
+% END ALL-METHOD SUPPLEMENTARY PROTOCOL
+
+% BEGIN INLINED: supplementary_marker_extension.tex
+% Current-model marker/SVG extension, selected 2026-09-05.
+% Eight panels in four figures; no cross-section recurrence analyses.
+
+\subsection{Molecular Characterization of Inferred Spatial Domains}
+\label{supsec:additional_markers}
+
+We further examine the molecular characteristics of HGB-ST-derived spatial
+domains on mPFC STARmap BZ5, HPR MERFISH section 0.04, MOSTA E9.5 E1S1,
+and mouse brain anterior (MBA). For each dataset, representative
+domain-associated genes are selected and their spatial expression patterns
+are examined to assess whether the inferred domains are supported by
+distinct transcriptional signatures.
+\HGBrevision{Marker genes are identified by two-sided Welch's $t$-tests comparing each domain with the remaining spots using log-transformed expression. Benjamini--Hochberg (BH) correction is applied across genes within each domain. Markers require $q<0.05$, effect score $>0.25$, within-domain detection fraction $\geq0.10$, and within-minus-outside detection difference $\geq0.05$. These analyses provide post-hoc molecular characterization.}
+
+\paragraph{Low-plex cortical and hypothalamic tissues.}
+In mPFC BZ5, representative genes show clear domain-associated expression
+patterns across the four cortical layers identified by HGB-ST
+(Supplementary Figure~\ref{fig:supp_markers_mpfc}). In particular, \textit{Bgn}, \textit{Cux2},
+\textit{Etv1}, and \textit{Syt6} are enriched in the domains aligned with
+L1, L2/3, L5, and L6, respectively. Their spatial distributions broadly
+follow the corresponding laminar organization, supporting the molecular
+coherence of the inferred cortical domains. Similarly, in HPR section 0.04,
+\textit{Calcr}, \textit{Necab1}, \textit{Cyr61}, and \textit{Ermn} exhibit
+localized expression patterns associated with the \HGBrevision{medial preoptic nucleus (MPN)}-, \HGBrevision{paraventricular nucleus of the thalamus (PVT)}-, \HGBrevision{third ventricle (V3)}-, and
+\HGBrevision{columns of the fornix (fx)}-aligned domains, respectively (Supplementary Figure~\ref{fig:supp_markers_hpr}). Despite the
+limited gene panels of these imaging-based assays, the identified domains
+retain distinguishable molecular signatures.
+
+\paragraph{Embryonic and fine-grained forebrain tissues.}
+On MOSTA E9.5 E1S1, representative genes display spatial expression patterns
+consistent with several major embryonic compartments (Supplementary
+Figure~\ref{fig:supp_markers_mosta}). For example, \textit{Myl3}, \textit{Dmrt2}, \textit{Shh}, and
+\textit{Postn} are associated with the heart-, dermomyotome-, notochord-,
+and connective-tissue-aligned domains, respectively. On MBA, representative
+markers from eight selected domains further illustrate the molecular
+specificity of the fine-grained partition (Supplementary Figure~\ref{fig:supp_markers_mba}).
+\textit{Drd2} and \textit{S100a5} characterize the \HGBrevision{caudate-putamen (CPu)}- and
+\HGBrevision{main olfactory bulb glomerular-layer annotation (MOB::Gl\_1)}-aligned domains, whereas \textit{Gltp} and \textit{Ecrg4}
+highlight the smaller \HGBrevision{fimbria (Fim)}- and \HGBrevision{lateral ventricle (LV)}-aligned regions. Together, these analyses
+show that HGB-ST-derived domains are supported by spatially localized and
+domain-associated transcriptional patterns across diverse tissues and
+measurement platforms.
+% END INLINED: supplementary_marker_extension.tex
+
+
+% BEGIN INLINED: supplementary_ablation_revised.tex
+% Source: ../../../results/ablation_validation_20260831_py314/variant_summary.csv
+% Means and sample standard deviations verified against the 150 selected per-run records.
+\subsection{Ablation study}
+\label{supsec:ablation}
+\HGBrevision{We compare the full HGB-ST model with two simplified variants, \emph{spot clustering} and \emph{spatial-only balls}. %All three variants use the same data preprocessing, prescribed number of domains $K$, paired runs with matched randomization, $K$-means settings, and final spot-posterior diffusion settings. 
+Specifically, the \textbf{spot-clustering} variant applies $K$-means directly to the processed spot features, jointly removing ball construction, ball-level feature averaging, cross-level fusion, and spot--ball transfer. This comparison therefore evaluates the combined contribution of the hierarchical ball-based representation and its associated cross-level operations relative to direct spot-level clustering.}
+\HGBrevision{The \textbf{spatial-only-ball} variant sets the expression weight in hierarchy construction to $\xi=0$, retaining the same target ball counts and all other settings of the full model. Expression features are still used for ball representations, clustering, and spot--ball associations. Thus, ``spatial-only'' refers specifically to the criterion used for ball construction, and this comparison isolates the effect of expression information in hierarchy construction.}
+\HGBrevision{Table~\ref{tab:supp_ablation} shows that the full model has higher mean scores in most comparisons, with clear gains over direct spot clustering on MOSTA, MBA, and STARmap. The effects depend on the dataset and metric: the spatial-only variant has slightly higher NMI on HBC than the full model, while direct spot clustering and the full model have nearly identical ARI on DLPFC 151673.}
+
+\begin{table}[!ht]
+\caption{Ablation results across five datasets. \HGBrevision{Values are means $\pm$ sample standard deviations from 10 independent runs. Full-model results for the four external datasets are the same as the HGB-ST entries in Tables~\ref{tab:hbc_mba_summary} and~\ref{tab:mosta_starmap_summary}.} }
+\label{tab:supp_ablation}
+\centering
+\small
+\setlength{\tabcolsep}{25pt}
+\renewcommand{\arraystretch}{1.10}
+\begin{tabular}{@{}llccc@{}}
+\toprule
+\textbf{Dataset} & \textbf{Metric} &
+\textbf{Spot Clustering}&
+\textbf{Spatial-only balls} & \textbf{Full HGB-ST} \\
+\midrule
+DLPFC 151673 & ARI & \HGBrevision{0.624 {\tiny$\pm$ 0.000}} & \HGBrevision{0.623 {\tiny$\pm$ 0.005}} & \HGBrevision{\textbf{0.625 {\tiny\boldmath$\pm$ 0.004}}} \\
+ & NMI & \HGBrevision{0.729 {\tiny$\pm$ 0.000}} & \HGBrevision{0.727 {\tiny$\pm$ 0.004}} & \HGBrevision{\textbf{0.731 {\tiny\boldmath$\pm$ 0.002}}} \\
+\addlinespace[3pt]
+HBC & ARI & \HGBrevision{0.575 {\tiny$\pm$ 0.018}} & \HGBrevision{0.576 {\tiny$\pm$ 0.028}} & \HGBrevision{\textbf{0.597 {\tiny\boldmath$\pm$ 0.032}}} \\
+ & NMI & \HGBrevision{0.689 {\tiny$\pm$ 0.006}} & \HGBrevision{\textbf{0.707 {\tiny\boldmath$\pm$ 0.010}}} & \HGBrevision{0.706 {\tiny$\pm$ 0.010}} \\
+\addlinespace[3pt]
+MOSTA & ARI & \HGBrevision{0.318 {\tiny$\pm$ 0.017}} & \HGBrevision{0.314 {\tiny$\pm$ 0.013}} & \HGBrevision{\textbf{0.334 {\tiny\boldmath$\pm$ 0.016}}} \\
+ & NMI & \HGBrevision{0.546 {\tiny$\pm$ 0.013}} & \HGBrevision{0.548 {\tiny$\pm$ 0.009}} & \HGBrevision{\textbf{0.564 {\tiny\boldmath$\pm$ 0.010}}} \\
+\addlinespace[3pt]
+MBA & ARI & \HGBrevision{0.389 {\tiny$\pm$ 0.015}} & \HGBrevision{0.425 {\tiny$\pm$ 0.032}} & \HGBrevision{\textbf{0.436 {\tiny\boldmath$\pm$ 0.024}}} \\
+ & NMI & \HGBrevision{0.731 {\tiny$\pm$ 0.004}} & \HGBrevision{0.733 {\tiny$\pm$ 0.005}} & \HGBrevision{\textbf{0.740 {\tiny\boldmath$\pm$ 0.005}}} \\
+\addlinespace[3pt]
+STARmap & ARI & \HGBrevision{0.481 {\tiny$\pm$ 0.003}} & \HGBrevision{0.588 {\tiny$\pm$ 0.015}} & \HGBrevision{\textbf{0.596 {\tiny\boldmath$\pm$ 0.022}}} \\
+ & NMI & \HGBrevision{0.499 {\tiny$\pm$ 0.006}} & \HGBrevision{0.686 {\tiny$\pm$ 0.008}} & \HGBrevision{\textbf{0.693 {\tiny\boldmath$\pm$ 0.017}}} \\
+
+\bottomrule
+\end{tabular}
+\end{table}
+% END INLINED: supplementary_ablation_revised.tex
+
+
+\clearpage
+% Supplementary figures follow the complete S1--S4 text, in numerical order.
+% Results and supplementary figure branches are expanded below.
+% BEGIN INLINED: results_submission.tex
+
+\begin{figure*}[!h]
+\centering
+\begin{minipage}{\textwidth}
+\raggedright\textbf{(a)}\par\vspace{-2pt}
+\centering
+\includegraphics[width=0.96\linewidth]{figures/baseline_10seed_unified_20261208/spatial/hbc_histology_all_methods.pdf}
+\end{minipage}
+\vspace{1pt}
+
+\begin{minipage}{\textwidth}
+\raggedright\textbf{(b)}\par\vspace{-2pt}
+\centering
+\includegraphics[width=0.96\linewidth]{figures/baseline_10seed_unified_20261208/spatial/mouse_brain_anterior_histology_all_methods.pdf}
+\end{minipage}
+\vspace{1pt}
+
+\begin{minipage}{\textwidth}
+\raggedright\textbf{(c)}\par\vspace{-2pt}
+\centering
+\includegraphics[width=0.76\linewidth]{figures/revision_unified_20261208/biology_representation/hbc_spatial_marker_examples.pdf}
+\end{minipage}
+\caption{Visualization validation on MBA and HBC. (\textbf{a})
+Identified spatial-domain comparison on Human Breast Cancer. (\textbf{b}) Identified spatial-domain comparison on Mouse Brain Anterior. (\textbf{c}) \HGBrevision{Spatial expression of marker-SVGs in HBC.}}
+\label{fig:complex_visium_integrated}
+\label{fig:hbc_histology_all_methods}
+\label{fig:mba_histology_all_methods}
+\label{fig:hbc_spatial_markers}
+\figalttext[Integrated HBC and MBA spatial validation]{Three vertically stacked
+panels. Panel a compares the twenty-region HBC reference with HGB-ST and ten
+baselines over histology. Panel b gives the corresponding comparison for the
+52-class MBA reference. Panel c maps six representative marker-SVG genes over
+the HBC section.}
+\end{figure*}
+
+
+
+\begin{figure*}[!t]
+\setcounter{figure}{1}
+\renewcommand{\theHfigure}{supp.figure.2}
+\centering
+\begin{minipage}{\textwidth}
+\raggedright\textbf{(a)}\par\vspace{-2pt}
+\centering
+\includegraphics[width=0.98\linewidth]{figures/baseline_10seed_unified_20261208/spatial/mosta_e95_e1s1_spatial_comparison_portrait.pdf}
+\end{minipage}
+\vspace{1pt}
+
+\begin{minipage}{\textwidth}
+\raggedright\textbf{(b)}\par\vspace{-2pt}
+\centering
+\includegraphics[width=0.98\linewidth]{figures/baseline_10seed_unified_20261208/spatial/starmap_visual_cortex_spatial_comparison.pdf}
+\end{minipage}
+\caption{Spatial-domain comparisons beyond Visium. (\textbf{a}) MOSTA E9.5 E1S1 Stereo-seq embryo ($K=12$). (\textbf{b}) STARmap visual cortex ($K=7$).}
+\label{fig:external_nonvisium_spatial}
+\figalttext[Spatial comparisons on MOSTA and STARmap]{Two vertically stacked
+panels. Panel a compares the MOSTA reference annotation with HGB-ST and the
+applicable baselines. Panel b provides the corresponding comparison for the
+STARmap visual cortex. Each panel includes a categorical class legend.}
+\end{figure*}
+
+
+
+% Keep the two short, complementary multi-section comparisons on one page.
+\begin{figure*}[p]
+\renewcommand{\theHfigure}{supp.figure.\arabic{figure}}
+\centering
+\includegraphics[width=0.93\textwidth]{figures/revision_unified_20261208/spatial/mpfc_all_sections_spatial_comparison.pdf}
+\caption{Spatial comparison across all three mPFC STARmap sections. Columns
+show sections BZ5, BZ9, and BZ14, and rows show the reference annotation,
+HGB-ST, MENDER, and BASS. ARI and NMI are reported above each predicted map.}
+\label{fig:mpfc_all_sections_spatial}
+\figalttext[Spatial comparison across all mPFC sections]{A four-by-three grid
+compares the reference annotation, HGB-ST, MENDER, and BASS on mPFC STARmap
+sections BZ5, BZ9, and BZ14. Each prediction panel reports ARI and NMI, and a
+shared legend identifies cortical layers L1, L2/3, L5, and L6.}
+\par\vspace{10pt}
+\renewcommand{\theHfigure}{supp.figure.\arabic{figure}}
+\centering
+\includegraphics[width=0.93\textwidth]{figures/revision_unified_20261208/spatial/hpr_all_sections_spatial_comparison.pdf}
+\caption{Spatial comparison across all five HPR MERFISH sections. Columns
+show Bregma positions 0.04, 0.09, 0.14, 0.19, and 0.24, and rows show the
+reference annotation, HGB-ST, MENDER, and GraphST. ARI and NMI are reported
+above each predicted map.}
+\label{fig:hpr_all_sections_spatial}
+\figalttext[Spatial comparison across all HPR sections]{A four-by-five grid
+compares the reference annotation, HGB-ST, MENDER, and GraphST across five
+serial HPR MERFISH sections from Bregma 0.04 to 0.24. Each prediction panel
+reports ARI and NMI, and a shared legend identifies eight anatomical classes.}
+\end{figure*}
+
+
+
+% The former Figure S6 (archived DLPFC/STARmap marker heatmaps) was removed.
+% Continue automatic numbering from S4; do not reintroduce the former S5 gap.
+% END INLINED: results_submission.tex
+
+\clearpage
+% BEGIN INLINED: supplementary_representation_umap.tex
+% Relocated from the main text on 2026-09-05; figure asset and caption unchanged.
+\begin{figure*}[p]
+\centering
+\includegraphics[width=0.90\textwidth]{figures/revision_unified_20261208/biology_representation/formula3_representation_umap.pdf}
+\caption{Representation geometry across five spatial-transcriptomics
+\HGBrevision{sections}. \HGBrevision{The two DLPFC rows use the shared 40-component, two-step preprocessing profile.}}
+\label{fig:formula3_representation_umap}
+\end{figure*}
+\clearpage
+% END INLINED: supplementary_representation_umap.tex
+
+
+% BEGIN INLINED: supplementary_marker_figures.tex
+% Two marker figures per page, with unchanged figure numbers and captions.
+\renewcommand{\theHfigure}{supp.marker.\arabic{figure}}
+
+\begin{figure*}[p]
+\centering
+\includegraphics[width=0.96\textwidth]{figures/revision_figure_font_black_20261210/mpfc_supplementary_marker_svg.pdf}
+\caption{Molecular characterization of mPFC STARmap BZ5.
+	(a) Domain-associated marker genes across the four HGB-ST domains.
+	(b) Spatial expression of representative genes \textit{Bgn}, \textit{Cux2},
+	\textit{Etv1}, and \textit{Syt6}. }
+\label{fig:supp_markers_mpfc}
+\par\vspace{9pt}
+\centering
+\includegraphics[width=0.96\textwidth]{figures/revision_figure_font_black_20261210/hpr_supplementary_marker_svg.pdf}
+\caption{Molecular characterization of HPR MERFISH section 0.04.
+	(a) Domain-associated marker genes across the eight HGB-ST domains.
+	(b) Spatial expression of representative genes \textit{Calcr},
+	\textit{Necab1}, \textit{Cyr61}, and \textit{Ermn}.}
+\label{fig:supp_markers_hpr}
+\end{figure*}
+\clearpage
+
+\begin{figure*}[p]
+\centering
+\includegraphics[width=0.96\textwidth]{figures/revision_figure_font_black_20261210/mosta_supplementary_marker_svg.pdf}
+\caption{Molecular characterization of MOSTA E9.5 E1S1.
+	(a) Domain-associated marker genes across the 12 HGB-ST domains.
+	(b) Spatial expression of \textit{Myl3}, \textit{Dmrt2}, \textit{Shh},
+	and \textit{Postn}, associated with heart, dermomyotome, notochord, and
+	connective tissue, respectively.}
+\label{fig:supp_markers_mosta}
+\par\vspace{9pt}
+\centering
+\includegraphics[width=0.96\textwidth]{figures/revision_figure_font_black_20261210/mba_supplementary_marker_svg.pdf}
+\caption{Molecular characterization of mouse brain anterior.
+	(a) Domain-associated marker genes for eight representative HGB-ST domains.
+	(b) Spatial expression of \textit{Drd2}, \textit{S100a5}, \textit{Gltp},
+	and \textit{Ecrg4}.}
+\label{fig:supp_markers_mba}
+\end{figure*}
+\clearpage
+% END INLINED: supplementary_marker_figures.tex
+
+
+\endgroup
+% END INLINED: supplementary_revised.tex
+
+
+\end{document}

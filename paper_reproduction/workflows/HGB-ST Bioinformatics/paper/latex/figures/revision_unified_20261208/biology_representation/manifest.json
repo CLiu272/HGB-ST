@@ -1,0 +1,759 @@
+{
+  "purpose": "canonical-run consistency of all included biology/representation assets",
+  "original_manuscript_and_results_untouched": true,
+  "revision_blue": "changed plot titles only; categorical and expression colors retain their meaning",
+  "assets": {
+    "mpfc_marker_svg": {
+      "status": "verified exact canonical partition; figure bytes unchanged",
+      "original_asset": "HGB-ST Bioinformatics/paper/latex/figures/biological_validation/marker_extension/mpfc_supplementary_marker_svg.pdf",
+      "original_asset_sha256": "aa4c95bd50bdd5c97c4bd87528f149355601c277b11a70cee09d23f93de424e7",
+      "output": "HGB-ST Bioinformatics/paper/latex/figures/revision_unified_20261208/biology_representation/mpfc_supplementary_marker_svg.pdf",
+      "changed_labels_blue": [],
+      "partition": {
+        "run_directory": "results/simple_hierarchical_fusion_full_benchmark_20260822/seed0/mPFC/BZ5",
+        "model": "direct means; closed-form fusion; lambda=0.025",
+        "source_files": {
+          "run_config.yaml": {
+            "path": "results/simple_hierarchical_fusion_full_benchmark_20260822/seed0/mPFC/BZ5/run_config.yaml",
+            "sha256": "322b21e61815ee22c391201b925c00f1944fb5450f769f78c8ceb445c5aa3df4"
+          },
+          "spot_clusters.csv": {
+            "path": "results/simple_hierarchical_fusion_full_benchmark_20260822/seed0/mPFC/BZ5/spot_clusters.csv",
+            "sha256": "23c7029ebf557041ac46b28768b457dc8cbfd913c316e07f7747f2f0eeb75a54"
+          },
+          "metrics.json": {
+            "path": "results/simple_hierarchical_fusion_full_benchmark_20260822/seed0/mPFC/BZ5/metrics.json",
+            "sha256": "9072035d606dd770176650c726f74b962b60604806a110e809d77172a5c7fa6a"
+          }
+        }
+      },
+      "selection_manifest": "results/marker_supplement_selection_20260905/selection_manifest.json",
+      "statistics_sha256": "42d660124250af9519e04bb58ce6ad923a5ce463e90c3db95aae3b03062bb1ca",
+      "spatial_genes": [
+        "Bgn",
+        "Cux2",
+        "Etv1",
+        "Syt6"
+      ],
+      "heatmap_genes": [
+        "Bgn",
+        "Mylk",
+        "Cux2",
+        "Synpr",
+        "Etv1",
+        "Adcyap1",
+        "Syt6",
+        "Sla"
+      ],
+      "output_sha256": "aa4c95bd50bdd5c97c4bd87528f149355601c277b11a70cee09d23f93de424e7"
+    },
+    "hpr_marker_svg": {
+      "status": "verified exact canonical partition; figure bytes unchanged",
+      "original_asset": "HGB-ST Bioinformatics/paper/latex/figures/biological_validation/marker_extension/hpr_supplementary_marker_svg.pdf",
+      "original_asset_sha256": "48ecd23cf93fd1874425ce41daff6a301973ae30ed0bf046f206cf30d2f43500",
+      "output": "HGB-ST Bioinformatics/paper/latex/figures/revision_unified_20261208/biology_representation/hpr_supplementary_marker_svg.pdf",
+      "changed_labels_blue": [],
+      "partition": {
+        "run_directory": "results/simple_hierarchical_fusion_full_benchmark_20260822/seed0/HPR/MERFISH_0.04",
+        "model": "direct means; closed-form fusion; lambda=0.025",
+        "source_files": {
+          "run_config.yaml": {
+            "path": "results/simple_hierarchical_fusion_full_benchmark_20260822/seed0/HPR/MERFISH_0.04/run_config.yaml",
+            "sha256": "457ba28f30cb82b0efad2696a30f786f89086b9492b0f79d39c58ea6fa8692e9"
+          },
+          "spot_clusters.csv": {
+            "path": "results/simple_hierarchical_fusion_full_benchmark_20260822/seed0/HPR/MERFISH_0.04/spot_clusters.csv",
+            "sha256": "ad63c50bc22f24971cc8eb0181f7225c6a927b96e9e98db37f9e918cab65cc79"
+          },
+          "metrics.json": {
+            "path": "results/simple_hierarchical_fusion_full_benchmark_20260822/seed0/HPR/MERFISH_0.04/metrics.json",
+            "sha256": "35ddba96a28a4e4e61b60dcd46bf10e77e2b346fc8e7fbc95fffd3357350e6aa"
+          }
+        }
+      },
+      "selection_manifest": "results/marker_supplement_selection_20260905/selection_manifest.json",
+      "statistics_sha256": "f56dc6c2f281acffe0aba8b0cf704361122e6326884798215f2d855333166e02",
+      "spatial_genes": [
+        "Calcr",
+        "Necab1",
+        "Cyr61",
+        "Ermn"
+      ],
+      "heatmap_genes": [
+        "Gda",
+        "Scgn",
+        "Syt2",
+        "Ttyh2",
+        "Calcr",
+        "Esr1",
+        "Pgr",
+        "Sln",
+        "Slc18a2",
+        "Oprk1",
+        "Necab1",
+        "Ntng1",
+        "Cyr61",
+        "Cd24a",
+        "Ermn",
+        "Ebf3"
+      ],
+      "output_sha256": "48ecd23cf93fd1874425ce41daff6a301973ae30ed0bf046f206cf30d2f43500"
+    },
+    "mosta_marker_svg": {
+      "status": "verified exact canonical partition; figure bytes unchanged",
+      "original_asset": "HGB-ST Bioinformatics/paper/latex/figures/biological_validation/marker_extension/mosta_supplementary_marker_svg.pdf",
+      "original_asset_sha256": "0721b1c9ccdd0384bc2861227efdb2761ce61657af20d573351f8fef542950ed",
+      "output": "HGB-ST Bioinformatics/paper/latex/figures/revision_unified_20261208/biology_representation/mosta_supplementary_marker_svg.pdf",
+      "changed_labels_blue": [],
+      "partition": {
+        "run_directory": "results/simple_hierarchical_fusion_full_benchmark_20260822/seed0/MOSTA/MOSTA_E9.5_E1S1",
+        "model": "direct means; closed-form fusion; lambda=0.025",
+        "source_files": {
+          "run_config.yaml": {
+            "path": "results/simple_hierarchical_fusion_full_benchmark_20260822/seed0/MOSTA/MOSTA_E9.5_E1S1/run_config.yaml",
+            "sha256": "dc0e88027a18fbfac3814f10d4fda5bc1b7cd86dc859b77f3dac7eee35d7151b"
+          },
+          "spot_clusters.csv": {
+            "path": "results/simple_hierarchical_fusion_full_benchmark_20260822/seed0/MOSTA/MOSTA_E9.5_E1S1/spot_clusters.csv",
+            "sha256": "7bc9e217bd00fedb70c61f0cddc2d1eac4836948b1972faed4bfb4953a8d5765"
+          },
+          "metrics.json": {
+            "path": "results/simple_hierarchical_fusion_full_benchmark_20260822/seed0/MOSTA/MOSTA_E9.5_E1S1/metrics.json",
+            "sha256": "0bac3a4a72a500239c5a991d614c92da914e8563b7d9a0e1ded1bd3a303dcacc"
+          }
+        }
+      },
+      "selection_manifest": "results/marker_supplement_selection_20260905/selection_manifest.json",
+      "statistics_sha256": "f7cd44c4f9f35d0630e07b44994ee3eaeda9ba084298d2003dad180af1cd0bc0",
+      "spatial_genes": [
+        "Myl3",
+        "Dmrt2",
+        "Shh",
+        "Postn"
+      ],
+      "heatmap_genes": [
+        "Foxf1",
+        "Osr1",
+        "Hoxb3os",
+        "Msx3",
+        "Alx3",
+        "Crym",
+        "Camk1d",
+        "Pantr1",
+        "Postn",
+        "Hbb-bs",
+        "Dmrt2",
+        "Mylpf",
+        "Myl3",
+        "Csrp3",
+        "Flrt2",
+        "Tbx18",
+        "Shh",
+        "Foxa2",
+        "Pax1",
+        "Arg1",
+        "Id4",
+        "Lhx2",
+        "En2",
+        "Pcp4l1"
+      ],
+      "output_sha256": "0721b1c9ccdd0384bc2861227efdb2761ce61657af20d573351f8fef542950ed"
+    },
+    "mba_marker_svg": {
+      "status": "verified exact canonical partition; figure bytes unchanged",
+      "original_asset": "HGB-ST Bioinformatics/paper/latex/figures/biological_validation/marker_extension/mba_supplementary_marker_svg.pdf",
+      "original_asset_sha256": "67b77bc3adc78bdc3a4276553f7ec34fd49adef849855e88f67c1293c6b6a26e",
+      "output": "HGB-ST Bioinformatics/paper/latex/figures/revision_unified_20261208/biology_representation/mba_supplementary_marker_svg.pdf",
+      "changed_labels_blue": [],
+      "partition": {
+        "run_directory": "results/simple_hierarchical_fusion_full_benchmark_20260822/seed0/MBA/Mouse_Brain_Anterior_K52",
+        "model": "direct means; closed-form fusion; lambda=0.025",
+        "source_files": {
+          "run_config.yaml": {
+            "path": "results/simple_hierarchical_fusion_full_benchmark_20260822/seed0/MBA/Mouse_Brain_Anterior_K52/run_config.yaml",
+            "sha256": "99489396ad3ef7d4d6efc49ca3928c2de72535029b0c34197ed1afac0a6a4262"
+          },
+          "spot_clusters.csv": {
+            "path": "results/simple_hierarchical_fusion_full_benchmark_20260822/seed0/MBA/Mouse_Brain_Anterior_K52/spot_clusters.csv",
+            "sha256": "457603088f8e059836ba293bd2519faef3180c3f7c8983218c403b860261c98b"
+          },
+          "metrics.json": {
+            "path": "results/simple_hierarchical_fusion_full_benchmark_20260822/seed0/MBA/Mouse_Brain_Anterior_K52/metrics.json",
+            "sha256": "fcd18e7488e274dff6c9a5e4cd4bd1d2c4c684eba68c31202b58560e9b90e2cd"
+          }
+        }
+      },
+      "selection_manifest": "results/marker_supplement_selection_20260905/selection_manifest.json",
+      "statistics_sha256": "40345a1c517dfc153469d7b6408c4181cea95ea6fcc2f48723ae7e60aff1a8a8",
+      "spatial_genes": [
+        "Drd2",
+        "S100a5",
+        "Gltp",
+        "Ecrg4"
+      ],
+      "heatmap_genes": [
+        "Ddit4l",
+        "Cpne9",
+        "Fezf2",
+        "Myl4",
+        "Drd2",
+        "Lrrc10b",
+        "Gpr6",
+        "Drd1",
+        "S100a5",
+        "Omp",
+        "Lgr6",
+        "Shisa8",
+        "Gltp",
+        "Opalin",
+        "Ecrg4",
+        "Kl"
+      ],
+      "output_sha256": "67b77bc3adc78bdc3a4276553f7ec34fd49adef849855e88f67c1293c6b6a26e"
+    },
+    "dlpfc_marker_svg": {
+      "status": "verified final_shared_config 40PC/diffusion2; figure bytes unchanged",
+      "original_asset": "HGB-ST Bioinformatics/paper/latex/figures/dlpfc/dlpfc_151673_current_marker_svg.pdf",
+      "original_asset_sha256": "23d622b4818902a5a4a56f4923d00680accca1dc8c2687612c0aab17465557b6",
+      "output": "HGB-ST Bioinformatics/paper/latex/figures/revision_unified_20261208/biology_representation/dlpfc_151673_current_marker_svg.pdf",
+      "changed_labels_blue": [],
+      "partition": {
+        "run_directory": "results/dlpfc_shared_parameter_tuning_20260823/final_shared_config/151673",
+        "model": "direct means; closed-form fusion; lambda=0.025",
+        "source_files": {
+          "run_config.yaml": {
+            "path": "results/dlpfc_shared_parameter_tuning_20260823/final_shared_config/151673/run_config.yaml",
+            "sha256": "dbef3bdc87af766a8aaa96f97995aceabb890c39530c245f08ea4287e4edcbf5"
+          },
+          "spot_clusters.csv": {
+            "path": "results/dlpfc_shared_parameter_tuning_20260823/final_shared_config/151673/spot_clusters.csv",
+            "sha256": "f8ade830962e881b5127d305207d1761161c9837fd162ad0e64bd769a5c08ead"
+          },
+          "metrics.json": {
+            "path": "results/dlpfc_shared_parameter_tuning_20260823/final_shared_config/151673/metrics.json",
+            "sha256": "5356929d27868ecc403e1773c421d215f13a31fa3a9063835a5ff40bbfe8f4d2"
+          }
+        }
+      },
+      "selection_manifest": "results/dlpfc_shared_parameter_tuning_20260823/dlpfc_marker_svg_figure_manifest.csv",
+      "statistics": "results/dlpfc_shared_parameter_tuning_20260823/biological_validation/DLPFC_151673/domain_markers_top200.csv",
+      "statistics_sha256": "7860ed685d3d48a066897710aea024fc4ad3057b54c3b2ab585410f71c473d72",
+      "max_displayed_marker_mean_error": 1.4165637685081833e-07,
+      "output_sha256": "23d622b4818902a5a4a56f4923d00680accca1dc8c2687612c0aab17465557b6"
+    },
+    "framework": {
+      "status": "schematic retained; no numerical benchmark or inference-result claims",
+      "original_asset": "HGB-ST Bioinformatics/paper/latex/framework.jpg",
+      "original_asset_sha256": "3188ebb5625881b95d4a5c4dd9b8d5215bd733f8157b34a89b1dfc18b7819f19",
+      "authoring_source": "framework.drawio",
+      "changed_labels_blue": [],
+      "note": "Illustrative pipeline/downstream examples are not presented as the canonical benchmark maps."
+    },
+    "hbc_spatial_marker_examples": {
+      "status": "recomputed marker/SVG statistics on canonical 20-domain prediction; six selected domains",
+      "original_asset": "HGB-ST Bioinformatics/paper/latex/figures/biological_validation/hbc_spatial_marker_examples.pdf",
+      "original_partition_problem": "previous selection used GWEP features_m0025_n05",
+      "output": "HGB-ST Bioinformatics/paper/latex/figures/revision_unified_20261208/biology_representation/hbc_spatial_marker_examples.pdf",
+      "partition": {
+        "run_directory": "results/simple_hierarchical_fusion_full_benchmark_20260822/seed0/HBC/Human_Breast_Cancer",
+        "model": "direct means; closed-form fusion; lambda=0.025",
+        "source_files": {
+          "run_config.yaml": {
+            "path": "results/simple_hierarchical_fusion_full_benchmark_20260822/seed0/HBC/Human_Breast_Cancer/run_config.yaml",
+            "sha256": "4c293cc5a97cd564202ff7fbf1a6a9f4f481951fb5995e354c040c17b04dfa8e"
+          },
+          "spot_clusters.csv": {
+            "path": "results/simple_hierarchical_fusion_full_benchmark_20260822/seed0/HBC/Human_Breast_Cancer/spot_clusters.csv",
+            "sha256": "2582a2df1c5120629803f6a4e2aceeba3281380b08dcd3b15240787e12a0ea73"
+          },
+          "metrics.json": {
+            "path": "results/simple_hierarchical_fusion_full_benchmark_20260822/seed0/HBC/Human_Breast_Cancer/metrics.json",
+            "sha256": "bc2278a06d640e19d068e1729c4289dea2c2b0fcf9e740458ce64311d30387c6"
+          }
+        }
+      },
+      "provenance": {
+        "family": "HBC",
+        "section": "Human_Breast_Cancer",
+        "prediction_path": "C:\\Users\\pavel\\Desktop\\当前研究\\HGB-ST\\results\\simple_hierarchical_fusion_full_benchmark_20260822\\seed0\\HBC\\Human_Breast_Cancer\\spot_clusters.csv",
+        "prediction_sha256": "2582a2df1c5120629803f6a4e2aceeba3281380b08dcd3b15240787e12a0ea73",
+        "input_path": "E:\\研究数据\\生信数据集\\STDatasets\\STCData\\STCData\\Human_Breast_Cancer",
+        "expression_path": "E:\\研究数据\\生信数据集\\STDatasets\\STCData\\STCData\\Human_Breast_Cancer\\filtered_feature_bc_matrix.h5",
+        "expression_layer": "matrix",
+        "expression_kind": "counts",
+        "normalization": "library-size 10000 then log1p; before gene filtering",
+        "n_spots": 3798,
+        "n_input_features": 36601,
+        "n_unique_symbols": 36591,
+        "n_genes_tested": 18357,
+        "min_detected_spots": 19,
+        "n_clusters": 20,
+        "marker_test": "two-sided Welch on log expression; BH over all tested cluster-gene pairs",
+        "spatial_test": "Moran I; symmetric binary 6NN; one-sided normal approximation; BH over tested genes",
+        "model_representation": "mean",
+        "hierarchy_weight": 0.025,
+        "note": "Reference names only annotate frozen clusters post hoc; statistics use predicted clusters; no independent/selection-adjusted validation."
+      },
+      "selection_rule": "one effect-size-ranked passing marker per numeric cluster; first six qualifying clusters; unique genes",
+      "thresholds": "Welch two-sided; BH over all cluster-gene pairs <.05; log2FC>.25; pct_in>=.1; pct_difference>=.05; Moran I>.1 and gene-wise BH<.05",
+      "expression_scaling": "gene-specific raw log1p(10000*count/library) ranges; no spatial expression smoothing or clipping",
+      "selected_domains": [
+        {
+          "cluster": 0,
+          "annotation": "IDC_3",
+          "gene": "CD79A",
+          "ranking_score": 1.301208356162685,
+          "log2fc": 2.6534920280471628,
+          "pct_difference": 0.4903758301924537,
+          "moran_i": 0.27235322638272913,
+          "q_bh": 2.8152229251665473e-24,
+          "n_spots": 161,
+          "majority_reference": "Tumor_edge_3",
+          "majority_fraction": 0.3105590062111801
+        },
+        {
+          "cluster": 1,
+          "annotation": "Tumor_edge_2",
+          "gene": "PCSK1N",
+          "ranking_score": 0.16604797530414775,
+          "log2fc": 1.4347429557019131,
+          "pct_difference": 0.11573360555230106,
+          "moran_i": 0.12570420079590947,
+          "q_bh": 2.8824118883066013e-11,
+          "n_spots": 137,
+          "majority_reference": "Tumor_edge_2",
+          "majority_fraction": 0.9343065693430657
+        },
+        {
+          "cluster": 2,
+          "annotation": "IDC_1",
+          "gene": "SAA1",
+          "ranking_score": 0.7798468616962801,
+          "log2fc": 2.257649972878002,
+          "pct_difference": 0.3454241671937075,
+          "moran_i": 0.3139140252546841,
+          "q_bh": 2.015156424605541e-12,
+          "n_spots": 145,
+          "majority_reference": "IDC_1",
+          "majority_fraction": 0.31724137931034485
+        },
+        {
+          "cluster": 3,
+          "annotation": "Tumor_edge_1",
+          "gene": "IGHG2",
+          "ranking_score": 0.7040779070082905,
+          "log2fc": 2.0915255472892693,
+          "pct_difference": 0.336633663366347,
+          "moran_i": 0.40968061370503084,
+          "q_bh": 1.7436632624066434e-21,
+          "n_spots": 162,
+          "majority_reference": "Tumor_edge_1",
+          "majority_fraction": 0.5925925925925926
+        },
+        {
+          "cluster": 4,
+          "annotation": "Tumor_edge_6",
+          "gene": "MGST1",
+          "ranking_score": 0.874469684719218,
+          "log2fc": 1.9578660619763655,
+          "pct_difference": 0.446644283642409,
+          "moran_i": 0.2835807528238727,
+          "q_bh": 6.860166964252129e-42,
+          "n_spots": 217,
+          "majority_reference": "IDC_5",
+          "majority_fraction": 0.9400921658986175
+        },
+        {
+          "cluster": 5,
+          "annotation": "IDC_2",
+          "gene": "SLITRK6",
+          "ranking_score": 1.8927969425905016,
+          "log2fc": 3.124110182538558,
+          "pct_difference": 0.6058675373134477,
+          "moran_i": 0.6134486057224329,
+          "q_bh": 1.5141115171125003e-232,
+          "n_spots": 448,
+          "majority_reference": "IDC_2",
+          "majority_fraction": 0.8482142857142857
+        }
+      ],
+      "per_gene_scales": [
+        {
+          "gene": "CD79A",
+          "cluster": 0,
+          "vmin": 0.0,
+          "vmax": 3.2198229152051847
+        },
+        {
+          "gene": "PCSK1N",
+          "cluster": 1,
+          "vmin": 0.0,
+          "vmax": 2.1116865538110616
+        },
+        {
+          "gene": "SAA1",
+          "cluster": 2,
+          "vmin": 0.0,
+          "vmax": 3.27172655249775
+        },
+        {
+          "gene": "IGHG2",
+          "cluster": 3,
+          "vmin": 0.0,
+          "vmax": 5.398169450524552
+        },
+        {
+          "gene": "MGST1",
+          "cluster": 4,
+          "vmin": 0.0,
+          "vmax": 2.5759114255222153
+        },
+        {
+          "gene": "SLITRK6",
+          "cluster": 5,
+          "vmin": 0.0,
+          "vmax": 2.377244512011689
+        }
+      ],
+      "changed_labels_blue": [
+        "CD79A",
+        "PCSK1N",
+        "SAA1",
+        "IGHG2",
+        "MGST1",
+        "SLITRK6",
+        "Human Breast Cancer: spatial expression of domain-associated markers"
+      ],
+      "elapsed_seconds": 44.7320716381073,
+      "interpretation": "post-hoc localized expression; reference names assigned only after inference; not independent validation",
+      "output_sha256": "d6ece3ad7cd60e56e104840f78992b51add247aa8823ec8a5e3f0d8dfe2d4f3d"
+    },
+    "l1_granular_ball_cross_dataset": {
+      "status": "DLPFC panel regenerated from final_shared_config; other three panels retained as original PDF objects",
+      "original_asset": "HGB-ST Bioinformatics/paper/latex/figures/model_analysis/l1_granular_ball_cross_dataset.pdf",
+      "original_asset_sha256": "882f29f55f2e3638d5ff268275d52ccc409451d917e07040b5a61b83b121070e",
+      "output": "HGB-ST Bioinformatics/paper/latex/figures/revision_unified_20261208/biology_representation/l1_granular_ball_cross_dataset.pdf",
+      "changed_labels_blue": [
+        "DLPFC 151673"
+      ],
+      "unchanged_external_panel_max_render_channel_delta": 1,
+      "partitions": [
+        {
+          "run_directory": "results/dlpfc_shared_parameter_tuning_20260823/final_shared_config/151673",
+          "model": "direct means; closed-form fusion; lambda=0.025",
+          "source_files": {
+            "run_config.yaml": {
+              "path": "results/dlpfc_shared_parameter_tuning_20260823/final_shared_config/151673/run_config.yaml",
+              "sha256": "dbef3bdc87af766a8aaa96f97995aceabb890c39530c245f08ea4287e4edcbf5"
+            },
+            "spot_clusters.csv": {
+              "path": "results/dlpfc_shared_parameter_tuning_20260823/final_shared_config/151673/spot_clusters.csv",
+              "sha256": "f8ade830962e881b5127d305207d1761161c9837fd162ad0e64bd769a5c08ead"
+            },
+            "metrics.json": {
+              "path": "results/dlpfc_shared_parameter_tuning_20260823/final_shared_config/151673/metrics.json",
+              "sha256": "5356929d27868ecc403e1773c421d215f13a31fa3a9063835a5ff40bbfe8f4d2"
+            },
+            "hierarchy.json": {
+              "path": "results/dlpfc_shared_parameter_tuning_20260823/final_shared_config/151673/hierarchy.json",
+              "sha256": "51704d544d285924556584a2faf6ecc0366a41664f033e746a48c4903a601318"
+            },
+            "level_1_ball_representation.npy": {
+              "path": "results/dlpfc_shared_parameter_tuning_20260823/final_shared_config/151673/level_1_ball_representation.npy",
+              "sha256": "1b0636a8ef224685ea5764f1b1cfe4687581c517f607c2c69d5e343496dddc72"
+            }
+          }
+        },
+        {
+          "run_directory": "results/simple_hierarchical_fusion_full_benchmark_20260822/seed0/HBC/Human_Breast_Cancer",
+          "model": "direct means; closed-form fusion; lambda=0.025",
+          "source_files": {
+            "run_config.yaml": {
+              "path": "results/simple_hierarchical_fusion_full_benchmark_20260822/seed0/HBC/Human_Breast_Cancer/run_config.yaml",
+              "sha256": "4c293cc5a97cd564202ff7fbf1a6a9f4f481951fb5995e354c040c17b04dfa8e"
+            },
+            "spot_clusters.csv": {
+              "path": "results/simple_hierarchical_fusion_full_benchmark_20260822/seed0/HBC/Human_Breast_Cancer/spot_clusters.csv",
+              "sha256": "2582a2df1c5120629803f6a4e2aceeba3281380b08dcd3b15240787e12a0ea73"
+            },
+            "metrics.json": {
+              "path": "results/simple_hierarchical_fusion_full_benchmark_20260822/seed0/HBC/Human_Breast_Cancer/metrics.json",
+              "sha256": "bc2278a06d640e19d068e1729c4289dea2c2b0fcf9e740458ce64311d30387c6"
+            },
+            "hierarchy.json": {
+              "path": "results/simple_hierarchical_fusion_full_benchmark_20260822/seed0/HBC/Human_Breast_Cancer/hierarchy.json",
+              "sha256": "2bb69a03405f8bedb7ea6c47cbdd4ac4b9e062f5a291d0428d7b38cee06563f7"
+            }
+          }
+        },
+        {
+          "run_directory": "results/simple_hierarchical_fusion_full_benchmark_20260822/seed0/MBA/Mouse_Brain_Anterior_K52",
+          "model": "direct means; closed-form fusion; lambda=0.025",
+          "source_files": {
+            "run_config.yaml": {
+              "path": "results/simple_hierarchical_fusion_full_benchmark_20260822/seed0/MBA/Mouse_Brain_Anterior_K52/run_config.yaml",
+              "sha256": "99489396ad3ef7d4d6efc49ca3928c2de72535029b0c34197ed1afac0a6a4262"
+            },
+            "spot_clusters.csv": {
+              "path": "results/simple_hierarchical_fusion_full_benchmark_20260822/seed0/MBA/Mouse_Brain_Anterior_K52/spot_clusters.csv",
+              "sha256": "457603088f8e059836ba293bd2519faef3180c3f7c8983218c403b860261c98b"
+            },
+            "metrics.json": {
+              "path": "results/simple_hierarchical_fusion_full_benchmark_20260822/seed0/MBA/Mouse_Brain_Anterior_K52/metrics.json",
+              "sha256": "fcd18e7488e274dff6c9a5e4cd4bd1d2c4c684eba68c31202b58560e9b90e2cd"
+            },
+            "hierarchy.json": {
+              "path": "results/simple_hierarchical_fusion_full_benchmark_20260822/seed0/MBA/Mouse_Brain_Anterior_K52/hierarchy.json",
+              "sha256": "91cbdf6d41e2d93d7d197fc646e70e8147f126dea943a836100833bcf8036908"
+            }
+          }
+        },
+        {
+          "run_directory": "results/simple_hierarchical_fusion_full_benchmark_20260822/seed0/HPR/MERFISH_0.04",
+          "model": "direct means; closed-form fusion; lambda=0.025",
+          "source_files": {
+            "run_config.yaml": {
+              "path": "results/simple_hierarchical_fusion_full_benchmark_20260822/seed0/HPR/MERFISH_0.04/run_config.yaml",
+              "sha256": "457ba28f30cb82b0efad2696a30f786f89086b9492b0f79d39c58ea6fa8692e9"
+            },
+            "spot_clusters.csv": {
+              "path": "results/simple_hierarchical_fusion_full_benchmark_20260822/seed0/HPR/MERFISH_0.04/spot_clusters.csv",
+              "sha256": "ad63c50bc22f24971cc8eb0181f7225c6a927b96e9e98db37f9e918cab65cc79"
+            },
+            "metrics.json": {
+              "path": "results/simple_hierarchical_fusion_full_benchmark_20260822/seed0/HPR/MERFISH_0.04/metrics.json",
+              "sha256": "35ddba96a28a4e4e61b60dcd46bf10e77e2b346fc8e7fbc95fffd3357350e6aa"
+            },
+            "hierarchy.json": {
+              "path": "results/simple_hierarchical_fusion_full_benchmark_20260822/seed0/HPR/MERFISH_0.04/hierarchy.json",
+              "sha256": "8347679ae562e4aa26b9d1270d918047e685978af8fe57dcb59e0fdf1af12cfd"
+            }
+          }
+        }
+      ],
+      "color_semantics": "reference spot annotations and majority-reference ball fills; not final HGB-ST domain colors",
+      "orientation": "original spatial coordinate convention retained; no rotation/recoloring of external panels",
+      "output_sha256": "0ceb6c55257ff818a94862aa77023d788c3e20e469c18490a0b785e780928930"
+    },
+    "formula3_representation_umap": {
+      "status": "two DLPFC rows recomputed using final_shared_config; three external rows retained as original PDF objects",
+      "original_asset": "HGB-ST Bioinformatics/paper/latex/figures/model_analysis/formula3_representation_umap.pdf",
+      "original_asset_sha256": "2a5fc632cda1f56f41406d767365c289a1cc0cbc67d2909caa7338d8dbfff63b",
+      "output": "HGB-ST Bioinformatics/paper/latex/figures/revision_unified_20261208/biology_representation/formula3_representation_umap.pdf",
+      "changed_labels_blue": [
+        "DLPFC 151508",
+        "DLPFC 151670"
+      ],
+      "unchanged_external_row_max_render_channel_delta": 1,
+      "changed_rows": [
+        {
+          "section": "151508",
+          "partition": {
+            "run_directory": "results/dlpfc_shared_parameter_tuning_20260823/final_shared_config/151508",
+            "model": "direct means; closed-form fusion; lambda=0.025",
+            "source_files": {
+              "run_config.yaml": {
+                "path": "results/dlpfc_shared_parameter_tuning_20260823/final_shared_config/151508/run_config.yaml",
+                "sha256": "aa66eb6ecea4b97c156851103d9e4237a2438de2168eee0a401cc7a733e20322"
+              },
+              "spot_clusters.csv": {
+                "path": "results/dlpfc_shared_parameter_tuning_20260823/final_shared_config/151508/spot_clusters.csv",
+                "sha256": "79a0d9c2885745738ae7c3bfc1e410cc315978dab034d2dbd7f4093f297fd66d"
+              },
+              "metrics.json": {
+                "path": "results/dlpfc_shared_parameter_tuning_20260823/final_shared_config/151508/metrics.json",
+                "sha256": "a802ea68388e7bbeedb55dd163a1de42102fc30491f08ab6ccfa6dbe884fe531"
+              },
+              "hierarchy.json": {
+                "path": "results/dlpfc_shared_parameter_tuning_20260823/final_shared_config/151508/hierarchy.json",
+                "sha256": "97826b0c31867803204c32cc3b275df3d9ba1232760b5598edb26a8e27759cbd"
+              },
+              "level_1_ball_representation.npy": {
+                "path": "results/dlpfc_shared_parameter_tuning_20260823/final_shared_config/151508/level_1_ball_representation.npy",
+                "sha256": "6957444f5f9e593b86fcbfcf5855ae997064d8926859b0dfc5c641dfe833ac49"
+              }
+            }
+          },
+          "reconstruction": {
+            "dataset": "151508",
+            "display_name": "DLPFC 151508",
+            "family": "DLPFC",
+            "result_dir": "C:\\Users\\pavel\\Desktop\\当前研究\\HGB-ST\\results\\dlpfc_shared_parameter_tuning_20260823\\final_shared_config\\151508",
+            "n_spots": 4381,
+            "n_L1_balls": 300,
+            "n_reference_labels": 7,
+            "diffusion_steps": 2,
+            "formula3_mode": "mean",
+            "formula3_input": "features",
+            "P_spot_macro_10nn_purity": 0.4015993266269579,
+            "F_spot_macro_10nn_purity": 0.8825421314098626,
+            "meanP_ball_macro_10nn_purity": 0.6434849725333961,
+            "Z_ball_macro_10nn_purity": 0.6873245734289776,
+            "meanP_ball_cosine_silhouette": 0.07583402097225189,
+            "Z_ball_cosine_silhouette": 0.10418090969324112,
+            "median_ball_reference_purity": 1.0,
+            "median_formula3_rerun_cosine": 0.9999999948894625,
+            "mean_formula3_rerun_abs_error": 9.32063048821874e-05,
+            "max_formula3_rerun_abs_error": 0.021120399236679077,
+            "F_minus_P_spot_purity": 0.4809428047829047,
+            "Z_minus_meanP_ball_purity": 0.043839600895581476,
+            "selection_score": 0.5247824056784862
+          },
+          "elapsed_seconds": 31.286035299301147
+        },
+        {
+          "section": "151670",
+          "partition": {
+            "run_directory": "results/dlpfc_shared_parameter_tuning_20260823/final_shared_config/151670",
+            "model": "direct means; closed-form fusion; lambda=0.025",
+            "source_files": {
+              "run_config.yaml": {
+                "path": "results/dlpfc_shared_parameter_tuning_20260823/final_shared_config/151670/run_config.yaml",
+                "sha256": "24a67cb9c372266a1bbc5aac75596e195e05efed47adefaca82d7995e94d219b"
+              },
+              "spot_clusters.csv": {
+                "path": "results/dlpfc_shared_parameter_tuning_20260823/final_shared_config/151670/spot_clusters.csv",
+                "sha256": "33f3c0ffc8fa80d6224aa2772699f81b8d883ffd6978ec873551ab22bf809204"
+              },
+              "metrics.json": {
+                "path": "results/dlpfc_shared_parameter_tuning_20260823/final_shared_config/151670/metrics.json",
+                "sha256": "7d74be2caf64559741351a66fa25ce46b33a3ba59bf892ba0c153738013c0b5e"
+              },
+              "hierarchy.json": {
+                "path": "results/dlpfc_shared_parameter_tuning_20260823/final_shared_config/151670/hierarchy.json",
+                "sha256": "ffa9f7f753a8d3bbebc014361c3c826463ec701da95f1d426dbc5710c38d7a40"
+              },
+              "level_1_ball_representation.npy": {
+                "path": "results/dlpfc_shared_parameter_tuning_20260823/final_shared_config/151670/level_1_ball_representation.npy",
+                "sha256": "d007b41add93fead2901bffe8de3cff107110097bc9c1e67637ddb340efb9b0e"
+              }
+            }
+          },
+          "reconstruction": {
+            "dataset": "151670",
+            "display_name": "DLPFC 151670",
+            "family": "DLPFC",
+            "result_dir": "C:\\Users\\pavel\\Desktop\\当前研究\\HGB-ST\\results\\dlpfc_shared_parameter_tuning_20260823\\final_shared_config\\151670",
+            "n_spots": 3484,
+            "n_L1_balls": 300,
+            "n_reference_labels": 5,
+            "diffusion_steps": 2,
+            "formula3_mode": "mean",
+            "formula3_input": "features",
+            "P_spot_macro_10nn_purity": 0.49571162828231696,
+            "F_spot_macro_10nn_purity": 0.8825717505208097,
+            "meanP_ball_macro_10nn_purity": 0.7138381562881562,
+            "Z_ball_macro_10nn_purity": 0.7530523606023606,
+            "meanP_ball_cosine_silhouette": 0.06806421279907227,
+            "Z_ball_cosine_silhouette": 0.10990984737873077,
+            "median_ball_reference_purity": 1.0,
+            "median_formula3_rerun_cosine": 0.9999999944925257,
+            "mean_formula3_rerun_abs_error": 0.00043956280569545925,
+            "max_formula3_rerun_abs_error": 0.052405983209609985,
+            "F_minus_P_spot_purity": 0.38686012223849275,
+            "Z_minus_meanP_ball_purity": 0.039214204314204415,
+            "selection_score": 0.42607432655269717
+          },
+          "elapsed_seconds": 18.082897663116455
+        }
+      ],
+      "unchanged_rows": [
+        {
+          "run_directory": "results/simple_hierarchical_fusion_full_benchmark_20260822/seed0/HBC/Human_Breast_Cancer",
+          "model": "direct means; closed-form fusion; lambda=0.025",
+          "source_files": {
+            "run_config.yaml": {
+              "path": "results/simple_hierarchical_fusion_full_benchmark_20260822/seed0/HBC/Human_Breast_Cancer/run_config.yaml",
+              "sha256": "4c293cc5a97cd564202ff7fbf1a6a9f4f481951fb5995e354c040c17b04dfa8e"
+            },
+            "spot_clusters.csv": {
+              "path": "results/simple_hierarchical_fusion_full_benchmark_20260822/seed0/HBC/Human_Breast_Cancer/spot_clusters.csv",
+              "sha256": "2582a2df1c5120629803f6a4e2aceeba3281380b08dcd3b15240787e12a0ea73"
+            },
+            "metrics.json": {
+              "path": "results/simple_hierarchical_fusion_full_benchmark_20260822/seed0/HBC/Human_Breast_Cancer/metrics.json",
+              "sha256": "bc2278a06d640e19d068e1729c4289dea2c2b0fcf9e740458ce64311d30387c6"
+            },
+            "level_1_ball_representation.npy": {
+              "path": "results/simple_hierarchical_fusion_full_benchmark_20260822/seed0/HBC/Human_Breast_Cancer/level_1_ball_representation.npy",
+              "sha256": "b347e97ce1891748c754a4303a182c183ef7afab4a7832666ce8d25ca64b5546"
+            }
+          }
+        },
+        {
+          "run_directory": "results/simple_hierarchical_fusion_full_benchmark_20260822/seed0/MBA/Mouse_Brain_Anterior_K52",
+          "model": "direct means; closed-form fusion; lambda=0.025",
+          "source_files": {
+            "run_config.yaml": {
+              "path": "results/simple_hierarchical_fusion_full_benchmark_20260822/seed0/MBA/Mouse_Brain_Anterior_K52/run_config.yaml",
+              "sha256": "99489396ad3ef7d4d6efc49ca3928c2de72535029b0c34197ed1afac0a6a4262"
+            },
+            "spot_clusters.csv": {
+              "path": "results/simple_hierarchical_fusion_full_benchmark_20260822/seed0/MBA/Mouse_Brain_Anterior_K52/spot_clusters.csv",
+              "sha256": "457603088f8e059836ba293bd2519faef3180c3f7c8983218c403b860261c98b"
+            },
+            "metrics.json": {
+              "path": "results/simple_hierarchical_fusion_full_benchmark_20260822/seed0/MBA/Mouse_Brain_Anterior_K52/metrics.json",
+              "sha256": "fcd18e7488e274dff6c9a5e4cd4bd1d2c4c684eba68c31202b58560e9b90e2cd"
+            },
+            "level_1_ball_representation.npy": {
+              "path": "results/simple_hierarchical_fusion_full_benchmark_20260822/seed0/MBA/Mouse_Brain_Anterior_K52/level_1_ball_representation.npy",
+              "sha256": "ed8cedbb7e904889ab2952147eab207c500dfbfd34b0101b7b4c6536c5cf1598"
+            }
+          }
+        },
+        {
+          "run_directory": "results/simple_hierarchical_fusion_full_benchmark_20260822/seed0/MOSTA/MOSTA_E9.5_E1S1",
+          "model": "direct means; closed-form fusion; lambda=0.025",
+          "source_files": {
+            "run_config.yaml": {
+              "path": "results/simple_hierarchical_fusion_full_benchmark_20260822/seed0/MOSTA/MOSTA_E9.5_E1S1/run_config.yaml",
+              "sha256": "dc0e88027a18fbfac3814f10d4fda5bc1b7cd86dc859b77f3dac7eee35d7151b"
+            },
+            "spot_clusters.csv": {
+              "path": "results/simple_hierarchical_fusion_full_benchmark_20260822/seed0/MOSTA/MOSTA_E9.5_E1S1/spot_clusters.csv",
+              "sha256": "7bc9e217bd00fedb70c61f0cddc2d1eac4836948b1972faed4bfb4953a8d5765"
+            },
+            "metrics.json": {
+              "path": "results/simple_hierarchical_fusion_full_benchmark_20260822/seed0/MOSTA/MOSTA_E9.5_E1S1/metrics.json",
+              "sha256": "0bac3a4a72a500239c5a991d614c92da914e8563b7d9a0e1ded1bd3a303dcacc"
+            },
+            "level_1_ball_representation.npy": {
+              "path": "results/simple_hierarchical_fusion_full_benchmark_20260822/seed0/MOSTA/MOSTA_E9.5_E1S1/level_1_ball_representation.npy",
+              "sha256": "aa7eb07292b9f58f9d7496ff48eaf9755d5895a8ea66c3e6ebc9cfd3b705ad5b"
+            }
+          }
+        }
+      ],
+      "display_selection": "same five sections as original figure; no new annotation-based sample selection",
+      "umap": {
+        "n_neighbors": 15,
+        "min_dist": 0.25,
+        "metric": "euclidean",
+        "random_state": 42,
+        "standardization": "separate per-representation feature-wise z score"
+      },
+      "color_semantics": "reference spot annotations; majority reference within each saved L1 ball",
+      "interpretation": "P/F contain spots, Z contains balls; independent UMAP axes; not a same-unit accuracy comparison",
+      "output_sha256": "a64692a2d2cff113171c3c9a1d10baa58b2489b0fb99fcab25e564643d119a80"
+    }
+  },
+  "canonical_inventory": {
+    "path": "results/revision_unified_20261208/canonical_runs.json",
+    "sha256": "fb7bcad82a7f41a92eaa92250bbd12f4bb6fcb59b9dbf1af55fc8788a0d6d0cb"
+  },
+  "script": {
+    "path": "benchmarks/revision_consistency_20261208/biology_representation_figures.py",
+    "sha256": "14ea319c075e05f1076326736a32ff9b5976de8a7137378a6712b05a1b11ad3a"
+  },
+  "verification": {
+    "all_eight_assets_present": true,
+    "changed_titles_exact_pure_blue": true,
+    "changed_title_copyable_text_matches": true,
+    "visual_previews_checked": [
+      "hbc_spatial_marker_examples",
+      "l1_granular_ball_cross_dataset",
+      "formula3_representation_umap"
+    ]
+  }
+}

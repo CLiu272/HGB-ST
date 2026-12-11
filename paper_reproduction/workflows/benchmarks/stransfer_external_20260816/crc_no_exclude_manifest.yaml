@@ -1,0 +1,46 @@
+frozen_source: HGB-ST Bioinformatics/source/frozen_HGB-ST_GWEP_before_round1
+base_config: HGB-ST Bioinformatics/source/frozen_HGB-ST_GWEP_before_round1/HGB_ST/config.yaml
+
+profiles:
+  crc_visium_biological:
+    preprocessing:
+      n_components: 50
+      max_input_genes: 3000
+      spatial_neighbors: 6
+      diffusion_steps: 1
+      normalize_counts: auto
+    ball_representation:
+      input: features
+      message_weight: 0.04
+      neighbor_weight: 0.25
+    hierarchical_consensus:
+      base_top_down_weight: 0.005
+      max_top_down_weight: 0.05
+    clustering:
+      n_clusters: 5
+      spatial_feature_weight: 0.20
+    propagation:
+      n_candidates: 5
+      temperature: 0.20
+      diffusion_iterations: 6
+      restart_probability: 0.25
+
+datasets:
+  - name: CRC_s6_rep1_no_exclude
+    cohort: CRC_Visium_biological_regions
+    profile: crc_visium_biological
+    path: data/stransfer_external/CRC/processed/CRC_s6_rep1_no_exclude.h5ad
+    label_key: ground_truth
+    overrides:
+      hierarchy:
+        target_counts: [180, 90, 45]
+
+  - name: CRC_s6_rep2_no_exclude
+    cohort: CRC_Visium_biological_regions
+    profile: crc_visium_biological
+    path: data/stransfer_external/CRC/processed/CRC_s6_rep2_no_exclude.h5ad
+    label_key: ground_truth
+    overrides:
+      hierarchy:
+        target_counts: [140, 70, 35]
+

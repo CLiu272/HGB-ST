@@ -1,0 +1,25 @@
+datasets:
+  - name: Human_Breast_Cancer
+    path: 'E:/研究数据/生信数据集/STDatasets/STCData/STCData/Human_Breast_Cancer'
+    label_key: ground_truth
+    platform: Visium
+    graphst_datatype: 10X
+
+  - name: MOSTA_E9.5_E1S1
+    path: 'E:/研究数据/生信数据集/STDatasets/STCData/STCData/E9.5_E1S1.MOSTA.h5ad'
+    label_key: annotation
+    platform: Other_SRT
+    graphst_datatype: Stereo
+
+  - name: STARmap_visual_cortex
+    path: 'E:/研究数据/生信数据集/STDatasets/STCData/STCData/STARmap_mouse_visual_cortex/STARmap_20180505_BY3_1k.h5ad'
+    label_key: label
+    platform: Other_SRT
+    graphst_datatype: Stereo
+
+  - name: Mouse_Brain_Anterior
+    path: 'E:/研究数据/生信数据集/STDatasets/STCData/STCData/Mouse_Brain_Anterior'
+    label_key: ground_truth_1
+    platform: Visium
+    graphst_datatype: 10X
+

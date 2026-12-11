@@ -1,0 +1,23 @@
+{
+  "method": "BANKSY",
+  "dataset": "Mouse_Brain_Anterior",
+  "platform": "Visium",
+  "seed": 0,
+  "n_spots": 2695,
+  "target_k": 52,
+  "predicted_k": 52,
+  "ARI": 0.3599236256452279,
+  "NMI": 0.6731918969748356,
+  "AMI": 0.6275329444648183,
+  "spatial_coherence": 0.559121830550402,
+  "runtime_seconds": 0.4926339999999989,
+  "backend": "BANKSY-compatible m0 scaled-Gaussian representation + provisional KMeans",
+  "official_package_completed": false,
+  "official_package_status": "timeout_over_300_seconds_on_HBC",
+  "final_cluster_backend": "native R mclust EEE",
+  "pca_solver": "randomized",
+  "lambda": 0.2,
+  "k_geom": 6,
+  "max_m": 0,
+  "pca_dims": 20
+}

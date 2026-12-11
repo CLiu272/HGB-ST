@@ -1,0 +1,144 @@
+frozen_source: HGB-ST Bioinformatics/source/frozen_HGB-ST_GWEP_before_round1
+base_config: HGB-ST Bioinformatics/source/frozen_HGB-ST_GWEP_before_round1/HGB_ST/config.yaml
+
+profiles:
+  mpfc_starmap:
+    preprocessing:
+      n_components: 50
+      max_input_genes: 166
+      spatial_neighbors: 6
+      diffusion_steps: 0
+      normalize_counts: auto
+    hierarchy:
+      target_counts: [160, 80, 40]
+    ball_representation:
+      input: pca
+      message_weight: 0.10
+      neighbor_weight: 0.25
+    hierarchical_consensus:
+      base_top_down_weight: 0.001
+      max_top_down_weight: 0.025
+    clustering:
+      n_clusters: 4
+      spatial_feature_weight: 0.0
+    propagation:
+      n_candidates: 5
+      temperature: 0.35
+      diffusion_iterations: 8
+      restart_probability: 0.25
+
+  hpr_merfish:
+    preprocessing:
+      n_components: 50
+      max_input_genes: 155
+      spatial_neighbors: 6
+      diffusion_steps: 0
+      normalize_counts: auto
+    hierarchy:
+      target_counts: [450, 225, 110]
+    ball_representation:
+      input: pca
+      message_weight: 0.10
+      neighbor_weight: 0.25
+    hierarchical_consensus:
+      base_top_down_weight: 0.005
+      max_top_down_weight: 0.05
+    clustering:
+      n_clusters: 8
+      spatial_feature_weight: 0.20
+    propagation:
+      n_candidates: 5
+      temperature: 0.25
+      diffusion_iterations: 6
+      restart_probability: 0.25
+
+  crc_visium:
+    preprocessing:
+      n_components: 50
+      max_input_genes: 3000
+      spatial_neighbors: 6
+      diffusion_steps: 1
+      normalize_counts: auto
+    ball_representation:
+      input: features
+      message_weight: 0.04
+      neighbor_weight: 0.25
+    hierarchical_consensus:
+      base_top_down_weight: 0.005
+      max_top_down_weight: 0.05
+    clustering:
+      n_clusters: 6
+      spatial_feature_weight: 0.20
+    propagation:
+      n_candidates: 5
+      temperature: 0.20
+      diffusion_iterations: 6
+      restart_probability: 0.25
+
+datasets:
+  - name: BZ5
+    cohort: mPFC
+    profile: mpfc_starmap
+    path: data/stransfer_external/mPFC/20180417_BZ5_control.h5ad
+    label_key: region
+
+  - name: BZ9
+    cohort: mPFC
+    profile: mpfc_starmap
+    path: data/stransfer_external/mPFC/20180419_BZ9_control.h5ad
+    label_key: region
+
+  - name: BZ14
+    cohort: mPFC
+    profile: mpfc_starmap
+    path: data/stransfer_external/mPFC/20180424_BZ14_control.h5ad
+    label_key: region
+
+  - name: MERFISH_0.04
+    cohort: HPR
+    profile: hpr_merfish
+    path: data/stransfer_external/HPR/MERFISH_0.04.h5ad
+    label_key: domain
+
+  - name: MERFISH_0.09
+    cohort: HPR
+    profile: hpr_merfish
+    path: data/stransfer_external/HPR/MERFISH_0.09.h5ad
+    label_key: domain
+
+  - name: MERFISH_0.14
+    cohort: HPR
+    profile: hpr_merfish
+    path: data/stransfer_external/HPR/MERFISH_0.14.h5ad
+    label_key: domain
+
+  - name: MERFISH_0.19
+    cohort: HPR
+    profile: hpr_merfish
+    path: data/stransfer_external/HPR/MERFISH_0.19.h5ad
+    label_key: domain
+
+  - name: MERFISH_0.24
+    cohort: HPR
+    profile: hpr_merfish
+    path: data/stransfer_external/HPR/MERFISH_0.24.h5ad
+    label_key: domain
+
+  - name: CRC_s6_rep1
+    cohort: CRC_Visium
+    profile: crc_visium
+    path: data/stransfer_external/CRC/processed/CRC_s6_rep1.h5ad
+    label_key: ground_truth
+    overrides:
+      hierarchy:
+        target_counts: [200, 100, 50]
+
+  - name: CRC_s6_rep2
+    cohort: CRC_Visium
+    profile: crc_visium
+    path: data/stransfer_external/CRC/processed/CRC_s6_rep2.h5ad
+    label_key: ground_truth
+    overrides:
+      hierarchy:
+        target_counts: [160, 80, 40]
+

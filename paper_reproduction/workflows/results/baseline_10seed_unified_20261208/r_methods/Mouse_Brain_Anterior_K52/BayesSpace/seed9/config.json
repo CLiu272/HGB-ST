@@ -1,0 +1,43 @@
+{
+  "method": "BayesSpace",
+  "dataset": "Mouse_Brain_Anterior_K52",
+  "seed": 9,
+  "input_dir": "results/mouse_brain_anterior_52_20260812/r_inputs/Mouse_Brain_Anterior",
+  "input_files": {
+    "metadata.csv": {
+      "path": "results/mouse_brain_anterior_52_20260812/r_inputs/Mouse_Brain_Anterior/metadata.csv",
+      "sha256": "9c791f8026fd200d87660236218f7e9fb51bc94c8ed4fd110a8a3d8ce3c3c8e2"
+    },
+    "pca50.csv.gz": {
+      "path": "results/mouse_brain_anterior_52_20260812/r_inputs/Mouse_Brain_Anterior/pca50.csv.gz",
+      "sha256": "d4d8a9c3aa2b489e3bc07dc49613f6a0e81468efcb9a1a4206b16f5055666d13"
+    }
+  },
+  "profile": {
+    "dimensions": 15,
+    "model": "t",
+    "precision": "equal",
+    "nrep": 2000,
+    "burn_in": 400,
+    "thin": 100,
+    "initialization": "mclust EEE",
+    "mode": "native_Visium",
+    "platform_selector": "Visium",
+    "gamma": 3,
+    "save_chain": false
+  },
+  "output_dir": "results/baseline_10seed_unified_20261208/r_methods/Mouse_Brain_Anterior_K52/BayesSpace/seed9",
+  "shared_preprocessing": "Frozen original external-benchmark PCA/expression; not recomputed per seed or selected by labels",
+  "seed_position": "before method package loading, as original script",
+  "original_profile_script": {
+    "path": "benchmarks/mouse_brain_52_20260812/run_r_method_k52.R",
+    "sha256": "8b953cf694eb3970b05791bb45118607ee480ff37a76230a20b1383a69f96898"
+  },
+  "runner": {
+    "path": "benchmarks/baseline_10seed_unified_20261208/r_run.R",
+    "sha256": "9d2a1ec5d2b5ddf0cf0f38f2043a7bb772753323791c2694877c78b1317ddc6d"
+  },
+  "legacy_seed0": null,
+  "threads_per_process": 1,
+  "requested_repetitions": 10
+}

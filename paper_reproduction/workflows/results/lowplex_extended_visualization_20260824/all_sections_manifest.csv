@@ -1,0 +1,33 @@
+cohort,dataset,section_label,method,ARI,NMI,n_observations,prediction_file,hungarian_alignment_for_color_display_only
+mPFC,BZ5,BZ5,Reference,,,1049,data/stransfer_external/mPFC/20180417_BZ5_control.h5ad,False
+mPFC,BZ5,BZ5,HGB-ST,0.8750133417520644,0.8494153567692607,1049,results/simple_hierarchical_fusion_full_benchmark_20260822/seed0/mPFC/BZ5/spot_clusters.csv,True
+mPFC,BZ5,BZ5,MENDER,0.7260687418773957,0.7373385169373605,1049,results/stransfer_external_20260816/baselines_seed0/predictions/MENDER/BZ5.csv,True
+mPFC,BZ5,BZ5,BASS,0.7598063458925975,0.7009048688819801,1049,results/stransfer_external_20260816/baselines_seed0/r_native_results/predictions/BASS/BZ5.csv,True
+mPFC,BZ9,BZ9,Reference,,,1053,data/stransfer_external/mPFC/20180419_BZ9_control.h5ad,False
+mPFC,BZ9,BZ9,HGB-ST,0.5305992355348472,0.6129877369212061,1053,results/simple_hierarchical_fusion_full_benchmark_20260822/seed0/mPFC/BZ9/spot_clusters.csv,True
+mPFC,BZ9,BZ9,MENDER,0.4728601940523717,0.5830303053798055,1053,results/stransfer_external_20260816/baselines_seed0/predictions/MENDER/BZ9.csv,True
+mPFC,BZ9,BZ9,BASS,0.4851499451034254,0.4535195695041589,1053,results/stransfer_external_20260816/baselines_seed0/r_native_results/predictions/BASS/BZ9.csv,True
+mPFC,BZ14,BZ14,Reference,,,1088,data/stransfer_external/mPFC/20180424_BZ14_control.h5ad,False
+mPFC,BZ14,BZ14,HGB-ST,0.8426831726032104,0.7742620884365752,1088,results/simple_hierarchical_fusion_full_benchmark_20260822/seed0/mPFC/BZ14/spot_clusters.csv,True
+mPFC,BZ14,BZ14,MENDER,0.7284053623752963,0.6999981536902248,1088,results/stransfer_external_20260816/baselines_seed0/predictions/MENDER/BZ14.csv,True
+mPFC,BZ14,BZ14,BASS,0.6794557934118856,0.6103485358872044,1088,results/stransfer_external_20260816/baselines_seed0/r_native_results/predictions/BASS/BZ14.csv,True
+HPR,MERFISH_0.04,Bregma 0.04,Reference,,,5488,data/stransfer_external/HPR/MERFISH_0.04.h5ad,False
+HPR,MERFISH_0.04,Bregma 0.04,HGB-ST,0.5108763786368535,0.5938726566548425,5488,results/simple_hierarchical_fusion_full_benchmark_20260822/seed0/HPR/MERFISH_0.04/spot_clusters.csv,True
+HPR,MERFISH_0.04,Bregma 0.04,MENDER,0.4028510593806558,0.5369466962009246,5488,results/stransfer_external_20260816/baselines_seed0/predictions/MENDER/MERFISH_0.04.csv,True
+HPR,MERFISH_0.04,Bregma 0.04,GraphST,0.3166694044001349,0.4924457898303767,5488,results/stransfer_external_20260816/baselines_seed0/native_mclust_results/predictions/GraphST/MERFISH_0.04.csv,True
+HPR,MERFISH_0.09,Bregma 0.09,Reference,,,5557,data/stransfer_external/HPR/MERFISH_0.09.h5ad,False
+HPR,MERFISH_0.09,Bregma 0.09,HGB-ST,0.4720681097685398,0.5751585883684164,5557,results/simple_hierarchical_fusion_full_benchmark_20260822/seed0/HPR/MERFISH_0.09/spot_clusters.csv,True
+HPR,MERFISH_0.09,Bregma 0.09,MENDER,0.5482420406748348,0.5964545569101041,5557,results/stransfer_external_20260816/baselines_seed0/predictions/MENDER/MERFISH_0.09.csv,True
+HPR,MERFISH_0.09,Bregma 0.09,GraphST,0.4480231539096821,0.5555227895879256,5557,results/stransfer_external_20260816/baselines_seed0/native_mclust_results/predictions/GraphST/MERFISH_0.09.csv,True
+HPR,MERFISH_0.14,Bregma 0.14,Reference,,,5926,data/stransfer_external/HPR/MERFISH_0.14.h5ad,False
+HPR,MERFISH_0.14,Bregma 0.14,HGB-ST,0.4438443946493239,0.5456673306890499,5926,results/simple_hierarchical_fusion_full_benchmark_20260822/seed0/HPR/MERFISH_0.14/spot_clusters.csv,True
+HPR,MERFISH_0.14,Bregma 0.14,MENDER,0.5509186368461582,0.595306635809209,5926,results/stransfer_external_20260816/baselines_seed0/predictions/MENDER/MERFISH_0.14.csv,True
+HPR,MERFISH_0.14,Bregma 0.14,GraphST,0.4416339556521186,0.5461540780318944,5926,results/stransfer_external_20260816/baselines_seed0/native_mclust_results/predictions/GraphST/MERFISH_0.14.csv,True
+HPR,MERFISH_0.19,Bregma 0.19,Reference,,,5803,data/stransfer_external/HPR/MERFISH_0.19.h5ad,False
+HPR,MERFISH_0.19,Bregma 0.19,HGB-ST,0.6252206717320371,0.6678163765406303,5803,results/simple_hierarchical_fusion_full_benchmark_20260822/seed0/HPR/MERFISH_0.19/spot_clusters.csv,True
+HPR,MERFISH_0.19,Bregma 0.19,MENDER,0.4208684210761759,0.5631311195045422,5803,results/stransfer_external_20260816/baselines_seed0/predictions/MENDER/MERFISH_0.19.csv,True
+HPR,MERFISH_0.19,Bregma 0.19,GraphST,0.5726720553024557,0.6465989778544318,5803,results/stransfer_external_20260816/baselines_seed0/native_mclust_results/predictions/GraphST/MERFISH_0.19.csv,True
+HPR,MERFISH_0.24,Bregma 0.24,Reference,,,5543,data/stransfer_external/HPR/MERFISH_0.24.h5ad,False
+HPR,MERFISH_0.24,Bregma 0.24,HGB-ST,0.470266273796991,0.6171058177736247,5543,results/simple_hierarchical_fusion_full_benchmark_20260822/seed0/HPR/MERFISH_0.24/spot_clusters.csv,True
+HPR,MERFISH_0.24,Bregma 0.24,MENDER,0.4924183403359301,0.6341963617877887,5543,results/stransfer_external_20260816/baselines_seed0/predictions/MENDER/MERFISH_0.24.csv,True
+HPR,MERFISH_0.24,Bregma 0.24,GraphST,0.3778857155703843,0.5806167979195598,5543,results/stransfer_external_20260816/baselines_seed0/native_mclust_results/predictions/GraphST/MERFISH_0.24.csv,True

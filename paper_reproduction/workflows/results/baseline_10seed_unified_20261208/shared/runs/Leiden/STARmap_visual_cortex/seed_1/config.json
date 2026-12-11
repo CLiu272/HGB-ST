@@ -1,0 +1,41 @@
+{
+  "profile": {
+    "dataset": "STARmap_visual_cortex",
+    "source_dataset": "STARmap_visual_cortex",
+    "method": "Leiden",
+    "implementation": "Leiden",
+    "parameters": {
+      "expression_graph_neighbors": 15,
+      "leiden_iterations": 2,
+      "resolution": 0.9442232322980095
+    },
+    "original_parameter_record": "results/external_official_benchmark_20260811/predictions/Leiden/STARmap_visual_cortex.json",
+    "original_parameter_record_sha256": "85d97a570ff2a48c0918c234b7437dc5e60022c594bef06de9789547d0e953d7",
+    "original_seed0_prediction": "results/external_official_benchmark_20260811/predictions/Leiden/STARmap_visual_cortex.csv",
+    "original_seed0_prediction_sha256": "ec94f17fa83801f30e81bf230a71a47295a6a3157af07e112cdf53b4343cc1a2",
+    "input_cache": "results/baseline_10seed_unified_20261208/shared/inputs/STARmap_visual_cortex/frozen_input.npz",
+    "input_cache_sha256": "da274152f33999afb249447655500e592008b5845fd38a44457cc4e35f027c1e",
+    "shared_preprocessing_seed": 0,
+    "algorithm_seeds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "resolution_protocol": "Original seed-0-selected resolution frozen; no target-K resolution search for the new seeds.",
+    "target_K_protocol": "Known K is an input; actual predicted K is recorded without forced merging/splitting.",
+    "seed_usage": "Leiden and method-specific PCA/context generation use the algorithm seed; BANKSY native mclust uses that same seed.",
+    "python": "3.9.13 (main, Aug 25 2022, 23:51:50) [MSC v.1916 64 bit (AMD64)]",
+    "numpy": "1.24.4",
+    "scipy": "1.13.1",
+    "sklearn": "1.5.2",
+    "igraph": "1.0.0"
+  },
+  "algorithm_seed": 1
+}

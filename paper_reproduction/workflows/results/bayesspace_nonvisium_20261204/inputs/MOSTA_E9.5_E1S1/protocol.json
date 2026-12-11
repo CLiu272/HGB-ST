@@ -1,0 +1,37 @@
+{
+  "display_name": "BayesSpace (native ST square lattice)",
+  "mode": "native_ST",
+  "adjacency_rule": "Native ST four-neighbor square lattice on the actual integer coordinates; no rebinning.",
+  "platform_selector": "ST",
+  "gamma": 2,
+  "target_k": 12,
+  "n_spots": 5913,
+  "graph": {
+    "n_spots": 5913,
+    "undirected_edges": 11583,
+    "degree_min": 2,
+    "degree_median": 4.0,
+    "degree_mean": 3.9178082191780823,
+    "degree_max": 4,
+    "degree_distribution": {
+      "2": 138,
+      "3": 210,
+      "4": 5565
+    },
+    "isolated_spots": 0,
+    "connected_components": 1,
+    "component_sizes": [
+      5913
+    ],
+    "edge_length_max": 1.0,
+    "edge_length_median": 1.0,
+    "zero_based_indices": true,
+    "symmetric": true,
+    "self_edges": false
+  },
+  "source_sha256": {
+    "metadata.csv": "5c7c1e5a02ead13f3b5afd063c90807f357e63808504772d14265e90db79630d",
+    "pca50.csv.gz": "402cfbbbf79c5d4dc213a5fa2470b6e29186c6302ca99dc23aeec2bcb3af7cbc"
+  },
+  "label_leakage": "Coordinates only for graph; no reference membership used by the sampler."
+}

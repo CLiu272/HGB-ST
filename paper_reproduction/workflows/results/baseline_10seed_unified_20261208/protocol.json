@@ -1,0 +1,63 @@
+{
+  "datasets": [
+    "Human_Breast_Cancer",
+    "Mouse_Brain_Anterior_K52",
+    "MOSTA_E9.5_E1S1",
+    "STARmap_visual_cortex"
+  ],
+  "baseline_methods": [
+    "Leiden",
+    "UTAG",
+    "BANKSY",
+    "BayesSpace",
+    "SpaGCN",
+    "STAGATE",
+    "GraphST",
+    "MENDER",
+    "BASS",
+    "DR-SC"
+  ],
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "statistic": "arithmetic mean and sample standard deviation (ddof=1)",
+  "display_scale": "original unmultiplied ARI/NMI",
+  "display_decimals": 3,
+  "profiles": "frozen method-specific input/preprocessing/hyperparameters; no per-seed parameter search",
+  "representative_figures": "actual seed-0 prediction from the matching method and profile",
+  "existing_seed0_reuse": "only with verified exact input/profile provenance; never manufactured replicas",
+  "neural_repeats": "full retraining per seed, not decoder-only variation",
+  "BayesSpace_nonVisium": "MOSTA native ST topology; STARmap symmetric kNN6 graph adaptation, explicitly labelled",
+  "incomplete_cells": "do not publish as n=10 until all ten valid results exist",
+  "final_baseline_runs": 400,
+  "final_all_method_runs_with_existing_HGB_ST": 440,
+  "actual_current_environment_baseline_seed0": "All 40 baseline seed-0 predictions are current-environment fits; the 12 native R fits replace legacy seed-0 records, which remain reference-only.",
+  "preprocessing_scope": "Baseline method-specific archived fixed inputs use common PCA seed 0 where applicable; HGB-ST fixed preprocessing uses seed 42. Algorithm seeds 0--9 vary independently of these fixed inputs.",
+  "clustering_scope": "Resolution parameters remain at recorded seed-0 settings. Observed occupied cluster counts can differ; no annotation-guided per-seed resolution search or forced cluster splitting/merging is applied.",
+  "same_seed_numerical_validity_policies": {
+    "mclust_EEE": "Invalid native default decoding is retried with the same seed, G and EEE covariance model using full-data hierarchical initialization. Applied to STAGATE MBA seeds 2, 3 and 7; no score-based selection.",
+    "BASS_initialization": "Validate actual MBA K52 initializers before native sampling; an invalid mclust initializer restores the pre-call RNG and uses the prescribed native k-means fallback. Applied to MBA seed 8; accepted initialization paths and RNG were verified identical for all other MBA seeds.",
+    "DRSC_adjacency": "Try native automatic geometry first. Only an invalid sampled upper bracket triggers deterministic geometric expansion; rerun with the same seed and native target median degree 4--6. Applied to STARmap seed 7; 39 unaffected graph/RNG paths and recovered RNG consumption independently checked. This is a disclosed robustness amendment to the search bound."
+  },
+  "printed_sampler_diagnostics": "18 of 40 accepted BASS runs printed Potts-beta nonconvergence during the fixed 2000-iteration burn-in. All valid 5000-sample outputs and diagnostic logs remain included; ten-seed SD does not establish MCMC convergence.",
+  "HGB_ST_record_retention": "Existing 40 full-model repeat metrics match S2 exactly. Four external seed-0 prediction vectors are retained; nonzero-seed HGB-ST prediction vectors were not retained in the original experiment. Frozen profiles and original metric audits are retained.",
+  "verification": {
+    "baseline_predictions": 400,
+    "HGB_ST_seed0_predictions": 4,
+    "saved_prediction_scores_independently_verified": 404,
+    "all_440_config_hashes_present": true,
+    "R_current_environment_audit": "r_methods/audit_current_environment.json",
+    "R_native_printed_diagnostics": "r_methods/warnings_current_environment.json",
+    "neural_audit": "neural/verification.json",
+    "shared_audit": "shared/independent_verification.json"
+  }
+}

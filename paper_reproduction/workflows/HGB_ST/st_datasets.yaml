@@ -1,0 +1,28 @@
+datasets:
+  # Raw Visium directory: loader reads filtered_feature_bc_matrix.h5,
+  # metadata.tsv and spatial coordinates without Scanpy materialization.
+  - name: Human_Breast_Cancer
+    path: 'E:/研究数据/生信数据集/STDatasets/STCData/STCData/Human_Breast_Cancer'
+    label_key: ground_truth
+    n_clusters: auto
+    target_counts: [300, 150, 75]
+
+  - name: MOSTA_E9.5_E1S1
+    path: 'E:/研究数据/生信数据集/STDatasets/STCData/STCData/E9.5_E1S1.MOSTA.h5ad'
+    label_key: annotation
+    n_clusters: auto
+    target_counts: [400, 200, 100]
+
+  - name: STARmap_visual_cortex
+    path: 'E:/研究数据/生信数据集/STDatasets/STCData/STCData/STARmap_mouse_visual_cortex/STARmap_20180505_BY3_1k.h5ad'
+    label_key: label
+    n_clusters: auto
+    target_counts: [120, 60, 30]
+
+  # A second raw Visium directory. The ten-region annotation is used here;
+  # finer 23/42/52-region annotations remain available in the same metadata.
+  - name: Mouse_Brain_Anterior
+    path: 'E:/研究数据/生信数据集/STDatasets/STCData/STCData/Mouse_Brain_Anterior'
+    label_key: ground_truth_1
+    n_clusters: auto
+    target_counts: [250, 125, 60]

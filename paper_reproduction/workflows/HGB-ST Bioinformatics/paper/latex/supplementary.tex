@@ -1,0 +1,100 @@
+\clearpage
+% Keep the main article two-column; use one column for the supplementary material.
+\onecolumn
+\begingroup
+\raggedbottom
+
+\section*{Supplementary Material}
+\addcontentsline{toc}{section}{Supplementary Material}
+
+\setcounter{subsection}{0}
+\setcounter{table}{0}
+\setcounter{figure}{0}
+\renewcommand{\thesubsection}{S\arabic{subsection}}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\providecommand{\theHsubsection}{}
+\providecommand{\theHtable}{}
+\providecommand{\theHfigure}{}
+\renewcommand{\theHsubsection}{supp.subsection.\arabic{subsection}}
+\renewcommand{\theHtable}{supp.table.\arabic{table}}
+\renewcommand{\theHfigure}{supp.figure.\arabic{figure}}
+
+\setcounter{algorithm}{0}
+
+\subsection{Datasets}
+% Dataset overview relocated from the main article.
+\begin{table}[!ht]
+\caption{Statistics of spatial transcriptomics datasets.}
+\label{tab:dataset_overview}
+\centering
+\setlength{\tabcolsep}{7.0pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}lllcccc@{}}
+\toprule
+\textbf{Dataset} & \textbf{Technology} & \textbf{Species} &
+\textbf{Sections} & \textbf{Spots/cells} & \textbf{Genes} &
+\textbf{Domains} \\
+\midrule
+DLPFC & 10x Visium & Human & 12 & 3460--4789 & 33\,538 & 5--7 \\
+Human Breast Cancer (HBC) & 10x Visium & Human & 1 & 3798 & 36\,601 & 20 \\
+Mouse Brain Anterior (MBA) & 10x Visium & Mouse & 1 & 2695 & 32\,285 & 52 \\
+MOSTA E9.5 E1S1 & Stereo-seq & Mouse embryo & 1 & 5913 & 25\,568 & 12 \\
+STARmap visual cortex & STARmap & Mouse & 1 & 1207 & 1020 & 7 \\
+Medial prefrontal cortex (mPFC) & STARmap & Mouse & 3 & 1049--1088 & 166 & 4 \\
+Hypothalamic preoptic region (HPR) & MERFISH & Mouse & 5 & 5488--5926 & 155 & 8 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% Keep supplementary sections S1--S4 together before the figure pages.
+\subsection{Optimization and inference procedure}
+\label{supsec:algorithm}
+ Algorithm~\ref{alg:hgbst}
+summarizes the complete inference procedure.
+
+\begin{algorithm}[H]
+\caption{HGB-ST optimization and spatial-domain inference}
+\label{alg:hgbst}
+\begin{algorithmic}[1]
+\Require Expression matrix $\mathbf{X}$, coordinates $\mathbf{S}$, domain number $K$, ball counts $\{M_\ell\}_{\ell=1}^{3}$, expression weight $\xi$, hierarchy weight $\lambda$, candidate number $M$, temperature $\tau_p$, restart weight $r$, and diffusion steps $T$
+\Ensure Spot-domain labels $\widehat{\mathbf{y}}$
+\State $\mathbf{P}\gets\operatorname{PCA}(\mathbf{X})$
+\State Construct $\mathbf{A}$ from $\mathbf{S}$, set $\mathbf{D}\gets\operatorname{diag}(\mathbf{A}\mathbf{1})$, and compute $\mathbf{F}\gets\mathbf{D}^{-1}\mathbf{A}\mathbf{P}$
+\For{$\ell=1,2,3$}
+    \State Build $\mathcal{B}^{(\ell)}$ by connectivity-constrained Ward clustering of $\mathbf{v}_u=[\mathbf{c}_u,(\xi/\sqrt{d})\bar{\mathbf{f}}_u]$ into $M_\ell$ balls
+    \State Compute $\mathbf{Z}_b^{(\ell)}=|\mathcal{I}_b|^{-1}\sum_{i\in\mathcal{I}_b}\mathbf{F}_i$ for every ball $b$
+    \State Apply $K$-means and Eq.~\eqref{eq:student_assignment} to obtain $\mathbf{Q}^{(\ell)}$
+\EndFor
+\State $\mathcal{L}_c\gets\{\ell\in\{2,3\}:M_\ell\geq K\}$ and $m\gets|\mathcal{L}_c|$
+\ForAll{$\ell\in\mathcal{L}_c$}
+    \State Align $\mathbf{Q}^{(\ell)}$ to $\mathbf{Q}^{(1)}$ by the Hungarian algorithm and construct $\mathbf{H}^{(\ell)}$
+\EndFor
+\If{$m>0$}
+    \State Fuse the aligned posteriors using Eq.~\eqref{eq:hierarchical_fusion} to obtain $\mathbf{P}^{(1)}$
+\Else
+    \State $\mathbf{P}^{(1)}\gets\mathbf{Q}^{(1)}$
+\EndIf
+\State Construct sparse $\mathbf{R}$ from the $M$ nearest L1 balls using Eqs.~\eqref{eq:spot_ball_score}--\eqref{eq:spot_ball_relation}
+\State $\mathbf{P}^{\mathrm{spot}}(0)\gets\mathbf{R}\mathbf{P}^{(1)}$
+\For{$t=0,\ldots,T-1$}
+    \State $\mathbf{P}^{\mathrm{spot}}(t+1)\gets r\mathbf{P}^{\mathrm{spot}}(0)+(1-r)\mathbf{D}^{-1}\mathbf{A}\mathbf{P}^{\mathrm{spot}}(t)$
+\EndFor
+\State \Return $\widehat{y}_i\gets\operatorname*{arg\,max}_{k}[\mathbf{P}^{\mathrm{spot}}(T)]_{ik}$ for all spots
+\end{algorithmic}
+\end{algorithm}
+
+\input{supplementary_marker_extension}
+
+\input{supplementary_ablation}
+
+\clearpage
+% Supplementary figures follow the complete S1--S4 text, in numerical order.
+\def\HGBSupplementaryMode{1}
+\input{results_submission}
+\clearpage
+\input{supplementary_representation_umap}
+
+\input{supplementary_marker_figures}
+
+\endgroup

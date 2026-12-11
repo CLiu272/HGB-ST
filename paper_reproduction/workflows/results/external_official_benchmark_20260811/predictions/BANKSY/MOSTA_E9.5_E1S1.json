@@ -1,0 +1,23 @@
+{
+  "method": "BANKSY",
+  "dataset": "MOSTA_E9.5_E1S1",
+  "platform": "Other_SRT",
+  "seed": 0,
+  "n_spots": 5913,
+  "target_k": 12,
+  "predicted_k": 12,
+  "ARI": 0.2578025812156389,
+  "NMI": 0.44856294891206794,
+  "AMI": 0.44601401099173493,
+  "spatial_coherence": 0.6962906589999436,
+  "runtime_seconds": 0.8377705000020796,
+  "backend": "BANKSY-compatible m0 scaled-Gaussian representation + provisional KMeans",
+  "official_package_completed": false,
+  "official_package_status": "timeout_over_300_seconds_on_HBC",
+  "final_cluster_backend": "native R mclust EEE",
+  "pca_solver": "randomized",
+  "lambda": 0.2,
+  "k_geom": 6,
+  "max_m": 0,
+  "pca_dims": 20
+}

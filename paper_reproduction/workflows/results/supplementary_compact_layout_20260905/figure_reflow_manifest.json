@@ -1,0 +1,65 @@
+[
+  {
+    "key": "mpfc",
+    "source": "C:\\Users\\pavel\\Desktop\\\u5f53\u524d\u7814\u7a76\\HGB-ST\\results\\marker_supplement_selection_20260905\\mpfc_supplementary_marker_svg.pdf",
+    "source_sha256": "a40c0f7a7f0d26b8d314f51514784e96e1edc8a8c8e7a133eaec334c44ca7b76",
+    "output": "C:\\Users\\pavel\\Desktop\\\u5f53\u524d\u7814\u7a76\\HGB-ST\\HGB-ST Bioinformatics\\paper\\latex\\figures\\biological_validation\\marker_extension\\mpfc_supplementary_marker_svg.pdf",
+    "spatial_layout": "2x2",
+    "uniform_spatial_scale": 1.6997966048794113,
+    "heatmap_scale": 1.0019036413791584,
+    "output_size_pt": [
+      600,
+      750
+    ]
+  },
+  {
+    "key": "hpr",
+    "source": "C:\\Users\\pavel\\Desktop\\\u5f53\u524d\u7814\u7a76\\HGB-ST\\results\\marker_supplement_selection_20260905\\hpr_supplementary_marker_svg.pdf",
+    "source_sha256": "06782bcc5bcf55ead20ba1873306a061a02069ab36dc98676f4fda0a198b4240",
+    "output": "C:\\Users\\pavel\\Desktop\\\u5f53\u524d\u7814\u7a76\\HGB-ST\\HGB-ST Bioinformatics\\paper\\latex\\figures\\biological_validation\\marker_extension\\hpr_supplementary_marker_svg.pdf",
+    "spatial_layout": "2x2",
+    "uniform_spatial_scale": 1.5139557820674143,
+    "heatmap_scale": 1.025169333771333,
+    "output_size_pt": [
+      600,
+      750
+    ]
+  },
+  {
+    "key": "mosta",
+    "source": "C:\\Users\\pavel\\Desktop\\\u5f53\u524d\u7814\u7a76\\HGB-ST\\results\\marker_supplement_selection_20260905\\mosta_supplementary_marker_svg.pdf",
+    "source_sha256": "ebb6deb74e5d50a981a540cf435cb0a3cb854f6239da67a85109767571f4cb34",
+    "output": "C:\\Users\\pavel\\Desktop\\\u5f53\u524d\u7814\u7a76\\HGB-ST\\HGB-ST Bioinformatics\\paper\\latex\\figures\\biological_validation\\marker_extension\\mosta_supplementary_marker_svg.pdf",
+    "spatial_layout": "2x2",
+    "uniform_spatial_scale": 1.5068686420885187,
+    "heatmap_scale": 1.0252223640811742,
+    "output_size_pt": [
+      600,
+      750
+    ]
+  },
+  {
+    "key": "mba",
+    "source": "C:\\Users\\pavel\\Desktop\\\u5f53\u524d\u7814\u7a76\\HGB-ST\\results\\marker_supplement_selection_20260905\\mba_supplementary_marker_svg.pdf",
+    "source_sha256": "64f21d2ffab7953e75eb4eb06d1cf1297d148fe6e82663bb7d0230514c5d183e",
+    "output": "C:\\Users\\pavel\\Desktop\\\u5f53\u524d\u7814\u7a76\\HGB-ST\\HGB-ST Bioinformatics\\paper\\latex\\figures\\biological_validation\\marker_extension\\mba_supplementary_marker_svg.pdf",
+    "spatial_layout": "2x2",
+    "uniform_spatial_scale": 1.515582050168802,
+    "heatmap_scale": 1.0217189061130498,
+    "output_size_pt": [
+      600,
+      750
+    ]
+  },
+  {
+    "key": "mosta_comparison",
+    "source": "C:\\Users\\pavel\\Desktop\\\u5f53\u524d\u7814\u7a76\\HGB-ST\\HGB-ST Bioinformatics\\paper\\latex\\figures\\spatial_comparisons\\mosta_e95_e1s1_spatial_comparison.pdf",
+    "source_sha256": "81e6d3dfaa03133f72b99d82c9fb5161a1d8d4f94657d7820e18a85481cef2e3",
+    "output": "C:\\Users\\pavel\\Desktop\\\u5f53\u524d\u7814\u7a76\\HGB-ST\\HGB-ST Bioinformatics\\paper\\latex\\figures\\spatial_comparisons\\mosta_e95_e1s1_spatial_comparison_portrait.pdf",
+    "layout": "3x4",
+    "output_size_pt": [
+      827.2,
+      717.2
+    ]
+  }
+]

@@ -1,0 +1,552 @@
+{
+  "status": "passed",
+  "created_UTC": "2026-12-10T02:03:15.711019+00:00",
+  "scope": "Only sixteen existing blue Times Italic spatial-gene title colors changed to black in new PDF copies.",
+  "titles_changed": 16,
+  "font_size_baseline_position_names_and_case_preserved": true,
+  "old_blue_assets_and_original_figures_unchanged": true,
+  "manuscript_and_other_figures_not_written": true,
+  "no_experiments_or_replotting": true,
+  "figures": [
+    {
+      "key": "mpfc",
+      "source": "HGB-ST Bioinformatics/paper/latex/figures/revision_comment_2_3_20261209/mpfc_supplementary_marker_svg.pdf",
+      "source_sha256": "8e3da35ea1aacc71b4f9da2f0b1c62907481f463774f774c81f81bcc08c7b6af",
+      "output": "HGB-ST Bioinformatics/paper/latex/figures/revision_figure_font_black_20261210/mpfc_supplementary_marker_svg.pdf",
+      "output_sha256": "2489a33e65c7c0e233ca72a9ffb1328ad36eddbe645a8655da13fe4dbac5e7b1",
+      "titles": [
+        {
+          "gene": "Bgn",
+          "font": "TimesNewRomanPS-ItalicMT",
+          "font_flags": 6,
+          "fontsize_pt": 8.5,
+          "origin": [
+            69.66531372070312,
+            228.30213928222656
+          ],
+          "bbox": [
+            69.66531372070312,
+            220.7286376953125,
+            83.35031127929688,
+            230.1381378173828
+          ],
+          "before_color_hex": "0000ff",
+          "after_color_hex": "000000",
+          "font_size_position_and_text_identical": true
+        },
+        {
+          "gene": "Cux2",
+          "font": "TimesNewRomanPS-ItalicMT",
+          "font_flags": 6,
+          "fontsize_pt": 8.5,
+          "origin": [
+            217.17855834960938,
+            228.31776428222656
+          ],
+          "bbox": [
+            217.17855834960938,
+            220.7442626953125,
+            235.1050567626953,
+            230.1537628173828
+          ],
+          "before_color_hex": "0000ff",
+          "after_color_hex": "000000",
+          "font_size_position_and_text_identical": true
+        },
+        {
+          "gene": "Etv1",
+          "font": "TimesNewRomanPS-ItalicMT",
+          "font_flags": 6,
+          "fontsize_pt": 8.5,
+          "origin": [
+            368.0043029785156,
+            228.31776428222656
+          ],
+          "bbox": [
+            368.0043029785156,
+            220.7442626953125,
+            383.5592956542969,
+            230.1537628173828
+          ],
+          "before_color_hex": "0000ff",
+          "after_color_hex": "000000",
+          "font_size_position_and_text_identical": true
+        },
+        {
+          "gene": "Syt6",
+          "font": "TimesNewRomanPS-ItalicMT",
+          "font_flags": 6,
+          "fontsize_pt": 8.5,
+          "origin": [
+            518.0986328125,
+            228.30213928222656
+          ],
+          "bbox": [
+            518.0986328125,
+            220.7286376953125,
+            532.7186279296875,
+            230.1381378173828
+          ],
+          "before_color_hex": "0000ff",
+          "after_color_hex": "000000",
+          "font_size_position_and_text_identical": true
+        }
+      ],
+      "stream_edits": [
+        {
+          "xref": 55,
+          "before_decoded_sha256": "1f929be6387d7ef5875dd1b917bc1ae1922207d83f4ef162b450ee08d4ff1499",
+          "after_decoded_sha256": "515e9e9a0a72529352570bf5a5be1eb116ecdc530f6b301a4e7c951b4c8df276",
+          "only_stroke_and_fill_blue_changed_to_black": true
+        },
+        {
+          "xref": 56,
+          "before_decoded_sha256": "dde7a14ee9957c8cd759b0e3926eec780f1e19aaef816c86a006963dd10fa868",
+          "after_decoded_sha256": "193245f5a101f2d23c70680565d0eda2fc3adf7c5a040e5b39899b36b694543b",
+          "only_stroke_and_fill_blue_changed_to_black": true
+        },
+        {
+          "xref": 57,
+          "before_decoded_sha256": "7354246ac9dd7df85495ecb2a0c3cc25471df97349d5a5ec2f063083edf7268d",
+          "after_decoded_sha256": "111c21f987c48d674d87a2620b4d279e9e0a7124302d1f9d6eba0db2186ece5d",
+          "only_stroke_and_fill_blue_changed_to_black": true
+        },
+        {
+          "xref": 58,
+          "before_decoded_sha256": "f04418976abd8d5bf0909a0f6f001166b90d8b8789a4d71ededea02fed3b5709",
+          "after_decoded_sha256": "bf7b6522a0a8c350abe9e368784636f7107fe4752df6cd6a33e45f04dc9ef0de",
+          "only_stroke_and_fill_blue_changed_to_black": true
+        }
+      ],
+      "unmodified_original_streams": 29,
+      "all_other_decoded_and_raw_stream_bytes_identical": true,
+      "all_text_words_unchanged": true,
+      "all_other_text_style_and_positions_identical": true,
+      "image_and_graphics_streams_unchanged": true,
+      "page_dimensions_and_rotation_unchanged": true,
+      "original_source_unchanged": true,
+      "pixel_proof": {
+        "renderer": "Poppler pdftoppm -r300 -cropbox",
+        "image_dimensions_px": [
+          2496,
+          1438
+        ],
+        "mask": "Target title bounding boxes padded 1pt, matching the original italic-title validation; covers italic glyph overhang and antialiasing",
+        "padding_pt": 1.0,
+        "changed_pixels_outside_unpadded_title_bboxes": 4,
+        "changed_pixels_total": 2404,
+        "changed_pixels_outside_target_titles": 0,
+        "all_outside_pixels_identical": true,
+        "before_png": "HGB-ST Bioinformatics/paper/latex/figures/revision_figure_font_black_20261210/qa/mpfc_blue_before.png",
+        "before_png_sha256": "9f7dadd000bb2edd5d1121ad1e35fcff8c96478d79a2ce62f1b7bcfadd53e74e",
+        "after_png": "HGB-ST Bioinformatics/paper/latex/figures/revision_figure_font_black_20261210/qa/mpfc_black_after.png",
+        "after_png_sha256": "e1463420b6a23160340b64972042566b61ad5ecd4a5d378020c9f62e7a690ea5"
+      }
+    },
+    {
+      "key": "hpr",
+      "source": "HGB-ST Bioinformatics/paper/latex/figures/revision_comment_2_3_20261209/hpr_supplementary_marker_svg.pdf",
+      "source_sha256": "f8f77750bb23e1217088cf3fa2c5ba6701148c31fbeccbecc96c7389f29f469e",
+      "output": "HGB-ST Bioinformatics/paper/latex/figures/revision_figure_font_black_20261210/hpr_supplementary_marker_svg.pdf",
+      "output_sha256": "676847d98f86fc9b847e8d41cbbbff36b0d705a6754db710f49867071d38cab8",
+      "titles": [
+        {
+          "gene": "Calcr",
+          "font": "TimesNewRomanPS-ItalicMT",
+          "font_flags": 6,
+          "fontsize_pt": 8.5,
+          "origin": [
+            66.8348159790039,
+            218.83534240722656
+          ],
+          "bbox": [
+            66.8348159790039,
+            211.2618408203125,
+            86.17232513427734,
+            220.6713409423828
+          ],
+          "before_color_hex": "0000ff",
+          "after_color_hex": "000000",
+          "font_size_position_and_text_identical": true
+        },
+        {
+          "gene": "Necab1",
+          "font": "TimesNewRomanPS-ItalicMT",
+          "font_flags": 6,
+          "fontsize_pt": 8.5,
+          "origin": [
+            213.15931701660156,
+            218.83534240722656
+          ],
+          "bbox": [
+            213.15931701660156,
+            211.2618408203125,
+            239.101318359375,
+            220.6713409423828
+          ],
+          "before_color_hex": "0000ff",
+          "after_color_hex": "000000",
+          "font_size_position_and_text_identical": true
+        },
+        {
+          "gene": "Cyr61",
+          "font": "TimesNewRomanPS-ItalicMT",
+          "font_flags": 6,
+          "fontsize_pt": 8.5,
+          "origin": [
+            365.1605224609375,
+            218.81971740722656
+          ],
+          "bbox": [
+            365.1605224609375,
+            211.2462158203125,
+            386.3935241699219,
+            220.6557159423828
+          ],
+          "before_color_hex": "0000ff",
+          "after_color_hex": "000000",
+          "font_size_position_and_text_identical": true
+        },
+        {
+          "gene": "Ermn",
+          "font": "TimesNewRomanPS-ItalicMT",
+          "font_flags": 6,
+          "fontsize_pt": 8.5,
+          "origin": [
+            515.977783203125,
+            218.83534240722656
+          ],
+          "bbox": [
+            515.977783203125,
+            211.2618408203125,
+            534.8563232421875,
+            220.6713409423828
+          ],
+          "before_color_hex": "0000ff",
+          "after_color_hex": "000000",
+          "font_size_position_and_text_identical": true
+        }
+      ],
+      "stream_edits": [
+        {
+          "xref": 53,
+          "before_decoded_sha256": "d9d2368597a44f801b2c730af02d3bfa8202dcd6115d4a9a06f287f650cf76ad",
+          "after_decoded_sha256": "cff34bf8e88bcb9ed030473041ade351b1d3de024d36e784c0fa083318b93d7d",
+          "only_stroke_and_fill_blue_changed_to_black": true
+        },
+        {
+          "xref": 54,
+          "before_decoded_sha256": "c97512faed30331d81ddc95d1bb12ca4614b4ea1638ba14db4b824af336f13c7",
+          "after_decoded_sha256": "124a65739a6ee3efa0ac1dd5b9b928911cf939208a6c19c8799a3ebc3a34daad",
+          "only_stroke_and_fill_blue_changed_to_black": true
+        },
+        {
+          "xref": 55,
+          "before_decoded_sha256": "a6ad6878191dcc15c7b3601914400bf4fd5b081b4e8535317515e5236014204f",
+          "after_decoded_sha256": "14e344d943daecfac6def91e51b3b53d470bd4e2e1bcf7819aeac5c304d00413",
+          "only_stroke_and_fill_blue_changed_to_black": true
+        },
+        {
+          "xref": 56,
+          "before_decoded_sha256": "fb053d655b6749c7e1869fd27c959779218eae016aefc10c635cf347db0030d7",
+          "after_decoded_sha256": "d4e0efa7a0a4300ddd4a0c7f38fb3a97859e621b4e7e9fc1b5651d8c4256d5f4",
+          "only_stroke_and_fill_blue_changed_to_black": true
+        }
+      ],
+      "unmodified_original_streams": 27,
+      "all_other_decoded_and_raw_stream_bytes_identical": true,
+      "all_text_words_unchanged": true,
+      "all_other_text_style_and_positions_identical": true,
+      "image_and_graphics_streams_unchanged": true,
+      "page_dimensions_and_rotation_unchanged": true,
+      "original_source_unchanged": true,
+      "pixel_proof": {
+        "renderer": "Poppler pdftoppm -r300 -cropbox",
+        "image_dimensions_px": [
+          2439,
+          1529
+        ],
+        "mask": "Target title bounding boxes padded 1pt, matching the original italic-title validation; covers italic glyph overhang and antialiasing",
+        "padding_pt": 1.0,
+        "changed_pixels_outside_unpadded_title_bboxes": 2,
+        "changed_pixels_total": 3018,
+        "changed_pixels_outside_target_titles": 0,
+        "all_outside_pixels_identical": true,
+        "before_png": "HGB-ST Bioinformatics/paper/latex/figures/revision_figure_font_black_20261210/qa/hpr_blue_before.png",
+        "before_png_sha256": "d6fa190ed617c948963901aae9b188422597eb0850f509b9573513855fd5edd4",
+        "after_png": "HGB-ST Bioinformatics/paper/latex/figures/revision_figure_font_black_20261210/qa/hpr_black_after.png",
+        "after_png_sha256": "13523a4ed28f1fa35ed1bfbaa978e994d2cc7ba44c71925fb2d611667b646d26"
+      }
+    },
+    {
+      "key": "mosta",
+      "source": "HGB-ST Bioinformatics/paper/latex/figures/revision_comment_2_3_20261209/mosta_supplementary_marker_svg.pdf",
+      "source_sha256": "2af8a2c0630080dc0aa13d78ef8eb288d177be53a27f2cf417d08f7cc5ceab98",
+      "output": "HGB-ST Bioinformatics/paper/latex/figures/revision_figure_font_black_20261210/mosta_supplementary_marker_svg.pdf",
+      "output_sha256": "bfb26c5d197a5dead8b55dbb4a13241110ab60efc4d65d02f0084a3f9a2f7e7b",
+      "titles": [
+        {
+          "gene": "Myl3",
+          "font": "TimesNewRomanPS-ItalicMT",
+          "font_flags": 6,
+          "fontsize_pt": 8.5,
+          "origin": [
+            67.7825698852539,
+            221.3190460205078
+          ],
+          "bbox": [
+            67.7825698852539,
+            213.74554443359375,
+            85.23307037353516,
+            223.15504455566406
+          ],
+          "before_color_hex": "0000ff",
+          "after_color_hex": "000000",
+          "font_size_position_and_text_identical": true
+        },
+        {
+          "gene": "Dmrt2",
+          "font": "TimesNewRomanPS-ItalicMT",
+          "font_flags": 6,
+          "fontsize_pt": 8.5,
+          "origin": [
+            215.05349731445312,
+            221.3346710205078
+          ],
+          "bbox": [
+            215.05349731445312,
+            213.76116943359375,
+            237.23849487304688,
+            223.17066955566406
+          ],
+          "before_color_hex": "0000ff",
+          "after_color_hex": "000000",
+          "font_size_position_and_text_identical": true
+        },
+        {
+          "gene": "Shh",
+          "font": "TimesNewRomanPS-ItalicMT",
+          "font_flags": 6,
+          "fontsize_pt": 8.5,
+          "origin": [
+            369.3978271484375,
+            221.3346710205078
+          ],
+          "bbox": [
+            369.3978271484375,
+            213.76116943359375,
+            382.1478271484375,
+            223.17066955566406
+          ],
+          "before_color_hex": "0000ff",
+          "after_color_hex": "000000",
+          "font_size_position_and_text_identical": true
+        },
+        {
+          "gene": "Postn",
+          "font": "TimesNewRomanPS-ItalicMT",
+          "font_flags": 6,
+          "fontsize_pt": 8.5,
+          "origin": [
+            515.732666015625,
+            221.3346710205078
+          ],
+          "bbox": [
+            515.732666015625,
+            213.76116943359375,
+            535.0786743164062,
+            223.17066955566406
+          ],
+          "before_color_hex": "0000ff",
+          "after_color_hex": "000000",
+          "font_size_position_and_text_identical": true
+        }
+      ],
+      "stream_edits": [
+        {
+          "xref": 53,
+          "before_decoded_sha256": "da66c31944346c9f5ab7298dcbb7306625a0572ca9f73632d8f94a132aab542b",
+          "after_decoded_sha256": "cd43d461826a343e0dd660314dcec570274e69748e2c003b329cc30185734409",
+          "only_stroke_and_fill_blue_changed_to_black": true
+        },
+        {
+          "xref": 54,
+          "before_decoded_sha256": "3d78bdf734f9f951d71a92c080ae0d97ee4d82df9a8af0889cacaeb117dea21b",
+          "after_decoded_sha256": "8bbac3948d1ee01aca4a183461cf67bad618895f16e858dd27f59fcae9fbec96",
+          "only_stroke_and_fill_blue_changed_to_black": true
+        },
+        {
+          "xref": 55,
+          "before_decoded_sha256": "a570b1c957999b8a832ea3e65e07973d1ecad879c0c9293c281d0e9c0804f4f2",
+          "after_decoded_sha256": "0ea8ce098d476415a867d58245b5022d17ee6373877ace13169c7882d60d01f3",
+          "only_stroke_and_fill_blue_changed_to_black": true
+        },
+        {
+          "xref": 56,
+          "before_decoded_sha256": "a010e0bdb49f31fff4a26004f1567fbd2a818b0a12066670a4e58a98a8ed6bd5",
+          "after_decoded_sha256": "16cc16bcfa455e134ceada4dea8b7092733fe0742b8c9186a41ac5ef6c19b90b",
+          "only_stroke_and_fill_blue_changed_to_black": true
+        }
+      ],
+      "unmodified_original_streams": 27,
+      "all_other_decoded_and_raw_stream_bytes_identical": true,
+      "all_text_words_unchanged": true,
+      "all_other_text_style_and_positions_identical": true,
+      "image_and_graphics_streams_unchanged": true,
+      "page_dimensions_and_rotation_unchanged": true,
+      "original_source_unchanged": true,
+      "pixel_proof": {
+        "renderer": "Poppler pdftoppm -r300 -cropbox",
+        "image_dimensions_px": [
+          2439,
+          1540
+        ],
+        "mask": "Target title bounding boxes padded 1pt, matching the original italic-title validation; covers italic glyph overhang and antialiasing",
+        "padding_pt": 1.0,
+        "changed_pixels_outside_unpadded_title_bboxes": 5,
+        "changed_pixels_total": 2835,
+        "changed_pixels_outside_target_titles": 0,
+        "all_outside_pixels_identical": true,
+        "before_png": "HGB-ST Bioinformatics/paper/latex/figures/revision_figure_font_black_20261210/qa/mosta_blue_before.png",
+        "before_png_sha256": "d652576037770c0e37bd0399a651dfddc5b757c35251e3bc8f7e9a24a8c132e4",
+        "after_png": "HGB-ST Bioinformatics/paper/latex/figures/revision_figure_font_black_20261210/qa/mosta_black_after.png",
+        "after_png_sha256": "f5df4d831646b4388e625001a898c008db956948ae05807130a307c05d2e5ffc"
+      }
+    },
+    {
+      "key": "mba",
+      "source": "HGB-ST Bioinformatics/paper/latex/figures/revision_comment_2_3_20261209/mba_supplementary_marker_svg.pdf",
+      "source_sha256": "15306ce49555268f87091a5e9e5e0daad32864ee424eda893fe27ff617bc9a1a",
+      "output": "HGB-ST Bioinformatics/paper/latex/figures/revision_figure_font_black_20261210/mba_supplementary_marker_svg.pdf",
+      "output_sha256": "4a6101bffd17c56bcb071a51a8513578caf4280483d54e0502b0650b0ef19dd5",
+      "titles": [
+        {
+          "gene": "Drd2",
+          "font": "TimesNewRomanPS-ItalicMT",
+          "font_flags": 6,
+          "fontsize_pt": 8.5,
+          "origin": [
+            67.53662872314453,
+            218.83531188964844
+          ],
+          "bbox": [
+            67.53662872314453,
+            211.26181030273438,
+            85.48013305664062,
+            220.6713104248047
+          ],
+          "before_color_hex": "0000ff",
+          "after_color_hex": "000000",
+          "font_size_position_and_text_identical": true
+        },
+        {
+          "gene": "S100a5",
+          "font": "TimesNewRomanPS-ItalicMT",
+          "font_flags": 6,
+          "fontsize_pt": 8.5,
+          "origin": [
+            213.38519287109375,
+            218.83531188964844
+          ],
+          "bbox": [
+            213.38519287109375,
+            211.26181030273438,
+            238.88519287109375,
+            220.6713104248047
+          ],
+          "before_color_hex": "0000ff",
+          "after_color_hex": "000000",
+          "font_size_position_and_text_identical": true
+        },
+        {
+          "gene": "Gltp",
+          "font": "TimesNewRomanPS-ItalicMT",
+          "font_flags": 6,
+          "fontsize_pt": 8.5,
+          "origin": [
+            368.2308349609375,
+            218.83531188964844
+          ],
+          "bbox": [
+            368.2308349609375,
+            211.26181030273438,
+            383.3268127441406,
+            220.6713104248047
+          ],
+          "before_color_hex": "0000ff",
+          "after_color_hex": "000000",
+          "font_size_position_and_text_identical": true
+        },
+        {
+          "gene": "Ecrg4",
+          "font": "TimesNewRomanPS-ItalicMT",
+          "font_flags": 6,
+          "fontsize_pt": 8.5,
+          "origin": [
+            515.0252685546875,
+            218.81968688964844
+          ],
+          "bbox": [
+            515.0252685546875,
+            211.24618530273438,
+            535.7822875976562,
+            220.6556854248047
+          ],
+          "before_color_hex": "0000ff",
+          "after_color_hex": "000000",
+          "font_size_position_and_text_identical": true
+        }
+      ],
+      "stream_edits": [
+        {
+          "xref": 53,
+          "before_decoded_sha256": "bc94ccee41b66f5f43842396b3e7ea8f7021da782a02ea965352df6baf79d3f7",
+          "after_decoded_sha256": "dc778bbadcf76906e4fcbc6acd6293ea2c0f42eda549f788fc73d8ce3e9edbcf",
+          "only_stroke_and_fill_blue_changed_to_black": true
+        },
+        {
+          "xref": 54,
+          "before_decoded_sha256": "9ee4bf954f34e6c81a25697ebbcbd168310432953319a494699bb505e1dbd8a9",
+          "after_decoded_sha256": "18fb7e9a845a17d836b68235474aea696a1d4336c250c18e5106d6ce8ff74e79",
+          "only_stroke_and_fill_blue_changed_to_black": true
+        },
+        {
+          "xref": 55,
+          "before_decoded_sha256": "864669f08e08dd6beeab3926f4bc9d166df040e505d9ee61016d2a2e34649f3c",
+          "after_decoded_sha256": "e2ff2958b8b0d45b039afdc7f55499763ba3f39546e09ca1fa0feede674b4635",
+          "only_stroke_and_fill_blue_changed_to_black": true
+        },
+        {
+          "xref": 56,
+          "before_decoded_sha256": "5a877e6139b0b7f4c6557bfa9a42456667a3192ca9e927f260cea64a02555e52",
+          "after_decoded_sha256": "87b2362848007bb56cc6d326f76221ef8da8f8e6c7d2ff84c632c816f1702acf",
+          "only_stroke_and_fill_blue_changed_to_black": true
+        }
+      ],
+      "unmodified_original_streams": 27,
+      "all_other_decoded_and_raw_stream_bytes_identical": true,
+      "all_text_words_unchanged": true,
+      "all_other_text_style_and_positions_identical": true,
+      "image_and_graphics_streams_unchanged": true,
+      "page_dimensions_and_rotation_unchanged": true,
+      "original_source_unchanged": true,
+      "pixel_proof": {
+        "renderer": "Poppler pdftoppm -r300 -cropbox",
+        "image_dimensions_px": [
+          2447,
+          1533
+        ],
+        "mask": "Target title bounding boxes padded 1pt, matching the original italic-title validation; covers italic glyph overhang and antialiasing",
+        "padding_pt": 1.0,
+        "changed_pixels_outside_unpadded_title_bboxes": 2,
+        "changed_pixels_total": 3147,
+        "changed_pixels_outside_target_titles": 0,
+        "all_outside_pixels_identical": true,
+        "before_png": "HGB-ST Bioinformatics/paper/latex/figures/revision_figure_font_black_20261210/qa/mba_blue_before.png",
+        "before_png_sha256": "95ecfac40740d6160b7ad1cf3fd22c183f86467f340345ccb9a33b1bfd66e3f2",
+        "after_png": "HGB-ST Bioinformatics/paper/latex/figures/revision_figure_font_black_20261210/qa/mba_black_after.png",
+        "after_png_sha256": "2da81d7cb8d628a1bb3a21b5f6601812cb07031b71aa6c836c57be61b0bcc1a7"
+      }
+    }
+  ]
+}

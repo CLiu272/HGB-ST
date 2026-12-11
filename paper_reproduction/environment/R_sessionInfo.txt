@@ -1,0 +1,82 @@
+R version 4.4.3 (2025-02-28 ucrt)
+Platform: x86_64-w64-mingw32/x64
+Running under: Windows 11 x64 (build 26300)
+
+Matrix products: default
+
+
+locale:
+[1] LC_COLLATE=English_United States.utf8 
+[2] LC_CTYPE=English_United States.utf8   
+[3] LC_MONETARY=English_United States.utf8
+[4] LC_NUMERIC=C                          
+[5] LC_TIME=English_United States.utf8    
+
+time zone: Asia/Shanghai
+tzcode source: internal
+
+attached base packages:
+[1] methods stats   utils   base   
+
+other attached packages:
+[1] jsonlite_2.0.0
+
+loaded via a namespace (and not attached):
+  [1] DBI_1.3.0                   bitops_1.0-9               
+  [3] gridExtra_2.3.1             sandwich_3.1-3             
+  [5] DirichletReg_0.7-2          rlang_1.3.0                
+  [7] magrittr_2.0.5              BayesSpace_1.16.0          
+  [9] scater_1.34.1               otel_0.2.0                 
+ [11] matrixStats_1.5.0           RSQLite_2.4.6              
+ [13] BASS_1.1.0.017              vctrs_0.7.3                
+ [15] pkgconfig_2.0.3             crayon_1.5.3               
+ [17] fastmap_1.2.0               dbplyr_2.6.0               
+ [19] XVector_0.46.0              scuttle_1.16.0             
+ [21] grDevices_4.4.3             tzdb_0.5.0                 
+ [23] UCSC.utils_1.2.0            ggbeeswarm_0.7.3           
+ [25] miscTools_0.6-30            purrr_1.2.2                
+ [27] bit_4.6.0                   bluster_1.16.0             
+ [29] zlibbioc_1.52.0             cachem_1.1.0               
+ [31] beachmat_2.22.0             graphics_4.4.3             
+ [33] GenomeInfoDb_1.42.3         blob_1.3.0                 
+ [35] rhdf5filters_1.18.1         DelayedArray_0.32.0        
+ [37] Rhdf5lib_1.28.0             BiocParallel_1.40.0        
+ [39] irlba_2.3.7                 parallel_4.4.3             
+ [41] cluster_2.1.8.2             R6_2.6.1                   
+ [43] RColorBrewer_1.1-3          limma_3.62.2               
+ [45] GenomicRanges_1.58.0        xgboost_3.2.1.1            
+ [47] Rcpp_1.1.2                  assertthat_0.2.1           
+ [49] SummarizedExperiment_1.36.0 zoo_1.8-15                 
+ [51] IRanges_2.40.1              Matrix_1.7-5               
+ [53] igraph_2.3.0                tidyselect_1.2.1           
+ [55] abind_1.4-8                 viridis_0.6.5              
+ [57] maxLik_1.5-2.2              codetools_0.2-20           
+ [59] curl_7.1.0                  lattice_0.22-9             
+ [61] tibble_3.3.1                Biobase_2.66.0             
+ [63] S7_0.2.2                    coda_0.19-4.1              
+ [65] CompQuadForm_1.4.4          BiocFileCache_2.14.0       
+ [67] mclust_6.1.3                pillar_1.11.1              
+ [69] filelock_1.0.3              MatrixGenerics_1.18.1      
+ [71] stats4_4.4.3                generics_0.1.4             
+ [73] RCurl_1.98-1.18             S4Vectors_0.44.0           
+ [75] ggplot2_4.0.3               scales_1.4.0               
+ [77] glue_1.8.1                  metapod_1.14.0             
+ [79] tools_4.4.3                 datasets_4.4.3             
+ [81] BiocNeighbors_2.0.1         data.table_1.18.2.1        
+ [83] ScaledMatrix_1.14.0         locfit_1.5-9.12            
+ [85] scran_1.34.0                rhdf5_2.50.2               
+ [87] grid_4.4.3                  tidyr_1.3.2                
+ [89] edgeR_4.4.2                 SingleCellExperiment_1.28.1
+ [91] GenomeInfoDbData_1.2.13     beeswarm_0.4.0             
+ [93] BiocSingular_1.22.0         vipor_0.4.7                
+ [95] Formula_1.2-6               cli_3.6.6                  
+ [97] rsvd_1.0.5                  S4Arrays_1.6.0             
+ [99] viridisLite_0.4.3           arrow_23.0.1.2             
+[101] dplyr_1.2.1                 gtable_0.3.6               
+[103] digest_0.6.39               BiocGenerics_0.52.0        
+[105] SparseArray_1.6.2           ggrepel_0.9.8              
+[107] dqrng_0.4.1                 rjson_0.2.23               
+[109] farver_2.1.2                memoise_2.0.1              
+[111] lifecycle_1.0.5             httr_1.4.8                 
+[113] statmod_1.5.1               MASS_7.3-65                
+[115] microbenchmark_1.5.0        bit64_4.8.0                

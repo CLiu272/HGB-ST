@@ -1,0 +1,50 @@
+{
+  "dataset": "Human_Breast_Cancer",
+  "source_dataset": "Human_Breast_Cancer",
+  "method": "BANKSY",
+  "implementation": "BANKSY-compatible (same manuscript implementation)",
+  "parameters": {
+    "lambda": 0.2,
+    "k_geom": 6,
+    "max_m": 0,
+    "pca_dims": 20,
+    "pca_solver": "randomized",
+    "cluster_backend": "native R mclust 6.1.3 EEE",
+    "mclust_model": "EEE",
+    "geometric_neighbors": "Original kneighbors(X=None,n_neighbors=7)[:,1:] rule retained exactly"
+  },
+  "original_parameter_record": "results/external_official_benchmark_20260811/predictions/BANKSY/Human_Breast_Cancer.json",
+  "original_parameter_record_sha256": "c669ea2bc23e075f3cac0e7b413cc43bc4305b2fb0458c4b0a897fde3eb6a883",
+  "original_seed0_prediction": "results/external_official_benchmark_20260811/native_mclust_results/predictions/BANKSY/Human_Breast_Cancer.csv",
+  "original_seed0_prediction_sha256": "0dc353ff58f7b8d45644c47d032467020917ea4b1e4750c84cf688354e5935f8",
+  "input_cache": "results/baseline_10seed_unified_20261208/shared/inputs/Human_Breast_Cancer/frozen_input.npz",
+  "input_cache_sha256": "10b7168921e016e09bf48e0b9ba9bf08ba4052169b87d281921053cec1f27452",
+  "shared_preprocessing_seed": 0,
+  "algorithm_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "resolution_protocol": "Original seed-0-selected resolution frozen; no target-K resolution search for the new seeds.",
+  "target_K_protocol": "Known K is an input; actual predicted K is recorded without forced merging/splitting.",
+  "seed_usage": "Leiden and method-specific PCA/context generation use the algorithm seed; BANKSY native mclust uses that same seed.",
+  "python": "3.9.13 (main, Aug 25 2022, 23:51:50) [MSC v.1916 64 bit (AMD64)]",
+  "numpy": "1.24.4",
+  "scipy": "1.13.1",
+  "sklearn": "1.5.2",
+  "igraph": "1.0.0",
+  "numerical_failure_policy": {
+    "default_attempt": "Native mclust EEE with the fixed embedding, configured G and algorithm seed.",
+    "validity": "Non-NULL fit, one finite classification per observation, and finite selected BIC; occupied K may be below configured G.",
+    "fallback_trigger": "Default fit invalid by the stated numerical criteria only.",
+    "fallback_attempt": "Reset the same seed and retry EEE with initialization=list(subset=seq_len(nrow(x))); retain installed hcModelName VVV and hcUse SVD defaults.",
+    "selection": "Accept the first valid fit; no annotation-based selection, alternate K, jitter, backend switch, or seed search."
+  }
+}

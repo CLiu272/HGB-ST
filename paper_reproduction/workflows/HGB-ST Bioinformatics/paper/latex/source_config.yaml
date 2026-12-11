@@ -1,0 +1,84 @@
+seed: 42
+device: auto
+torch_num_threads: 1
+output_dir: results/151673_hierarchical_no_gat
+
+pipeline:
+  # Current revision: no GAT, no trainable encoder, and no graph-weighted pooling.
+  mode: hierarchical_expression
+
+ball_representation:
+  mode: mean
+  # Every ball is represented by the direct mean of its member-spot features.
+  input: features
+
+hierarchical_consensus:
+  # L2/L3 are clustered independently, aligned through parent-child overlap,
+  # lifted to L1 through the ancestor maps, and averaged once.
+  enabled: true
+  hierarchy_weight: 0.025
+
+data:
+  path: 'E:/研究数据/单细胞-空转源码/Spatial-MGCN-master/Spatial-MGCN-master/generate_data/DLPFC/151673/Spatial_MGCN.h5ad'
+  label_key: ground
+  max_spots: null
+
+preprocessing:
+  # One shared DLPFC setting selected on six development sections and checked
+  # on the six alternating held-out sections.
+  n_components: 40
+  # Sparse count matrices are normalized while sparse, then only the most
+  # variable genes are materialized for PCA. This keeps large STDatasets safe.
+  max_input_genes: 3000
+  spatial_neighbors: 6
+  diffusion_steps: 2
+  normalize_counts: auto
+  pca_whiten_power: 1.0
+
+hierarchy:
+  # Target counts take precedence in this demo. These correspond to the fine,
+  # medium and coarse biological granularities.
+  # L2/L3 retain enough balls for stable independent 7-domain clustering.
+  # The earlier 300 -> 75 -> 20 hierarchy over-compressed L3 and degraded ARI.
+  target_counts: [300, 150, 75]
+  spatial_neighbors: 8
+  expression_weight: 0.03
+  merge_thresholds: [0.85, 0.90, 0.95]
+
+graph:
+  n_neighbors: 8
+  alpha: 0.7
+
+clustering:
+  n_clusters: 7
+  seed: 0
+  # Zero keeps the KMeans initialization while still returning DEC Student-t
+  # soft assignments. Increase this for experimental centroid refinement.
+  dec_iterations: 0
+  dec_learning_rate: 0.01
+  dec_spatial_weight: 0.05
+  potts_iterations: 0
+  use_ball_size_weights: false
+  # Equation (5) is expression-only: coordinates are not concatenated here.
+  spatial_feature_weight: 0.0
+propagation:
+  # Spatial KNN only defines the candidate set. Candidate probabilities use
+  # cosine(p_i, z_b) in the shared expression space, with no learned Z,
+  # MLP or boundary input.
+  # Selected for cross-dataset robustness after a development-only DLPFC
+  # sweep, an eight-slice holdout, and checks on HBC/MOSTA/STARmap.
+  n_candidates: 5
+  temperature: 0.20
+  diffusion_iterations: 6
+  restart_probability: 0.25
+  diffusion_mode: isotropic
+
+boundary:
+  mode: entropy
+
+visualization:
+  enabled: true
+  dpi: 160
+  # The provided Python 3.9/numba stack spends minutes compiling UMAP. Keep the
+  # deterministic PCA fallback on for the fast demo; set true on a modern env.
+  use_umap: false

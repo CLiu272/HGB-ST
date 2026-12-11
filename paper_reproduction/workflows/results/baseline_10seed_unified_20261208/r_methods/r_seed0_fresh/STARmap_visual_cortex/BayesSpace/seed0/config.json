@@ -1,0 +1,57 @@
+{
+  "method": "BayesSpace",
+  "dataset": "STARmap_visual_cortex",
+  "seed": 0,
+  "input_dir": "results/bayesspace_nonvisium_20261204/inputs/STARmap_visual_cortex",
+  "input_files": {
+    "metadata.csv": {
+      "path": "results/bayesspace_nonvisium_20261204/inputs/STARmap_visual_cortex/metadata.csv",
+      "sha256": "46a6f0781b9760f000671fd9b5630bcc5bb2c37fdab8a502009e749ad3d9a482"
+    },
+    "pca50.csv.gz": {
+      "path": "results/bayesspace_nonvisium_20261204/inputs/STARmap_visual_cortex/pca50.csv.gz",
+      "sha256": "87256bff7b04ff638bb2e270c18c40153f16c95e7ec5cb310ea55e1a215d1f6b"
+    },
+    "neighbors_zero_based.csv": {
+      "path": "results/bayesspace_nonvisium_20261204/inputs/STARmap_visual_cortex/neighbors_zero_based.csv",
+      "sha256": "99e6a730298bfddd6dcc6f1bb4abfa6a36b23c2ed4ae32daa4c15bddd1f0d206"
+    },
+    "protocol.json": {
+      "path": "results/bayesspace_nonvisium_20261204/inputs/STARmap_visual_cortex/protocol.json",
+      "sha256": "381318105b4ad6c33ef18f2d4bce994cf0987cf5a5df45defcb448ecd1e75e0b"
+    }
+  },
+  "profile": {
+    "dimensions": 15,
+    "model": "t",
+    "precision": "equal",
+    "nrep": 2000,
+    "burn_in": 400,
+    "thin": 100,
+    "initialization": "mclust EEE",
+    "mode": "spatial_graph_adaptation",
+    "platform_selector": "ST",
+    "gamma": 2,
+    "save_chain": true,
+    "graph": "Undirected union of Euclidean six-nearest-neighbor relations in the actual physical coordinates; binary edges, no radius cutoff."
+  },
+  "output_dir": "results/baseline_10seed_unified_20261208/r_methods/r_seed0_fresh/STARmap_visual_cortex/BayesSpace/seed0",
+  "shared_preprocessing": "Frozen original external-benchmark PCA/expression; not recomputed per seed or selected by labels",
+  "seed_position": "immediately before sampler",
+  "original_profile_script": {
+    "path": "benchmarks/bayesspace_nonvisium_20261204/run.R",
+    "sha256": "553801a9db7a1e928f191cb1ad65763c46e6faa73aafa73f1ed12b342145a646"
+  },
+  "runner": {
+    "path": "benchmarks/baseline_10seed_unified_20261208/r_run.R",
+    "sha256": "9d2a1ec5d2b5ddf0cf0f38f2043a7bb772753323791c2694877c78b1317ddc6d"
+  },
+  "legacy_seed0": {
+    "prediction": "results/bayesspace_nonvisium_20261204/runs/seed0/STARmap_visual_cortex.csv",
+    "details": "results/bayesspace_nonvisium_20261204/runs/seed0/STARmap_visual_cortex.json"
+  },
+  "threads_per_process": 1,
+  "requested_repetitions": 10,
+  "fresh_environment_seed0": true,
+  "legacy_config_reference": "results/baseline_10seed_unified_20261208/r_methods/STARmap_visual_cortex/BayesSpace/seed0/config.json"
+}

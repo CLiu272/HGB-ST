@@ -1,0 +1,41 @@
+{
+  "profile": {
+    "dataset": "Human_Breast_Cancer",
+    "source_dataset": "Human_Breast_Cancer",
+    "method": "Leiden",
+    "implementation": "Leiden",
+    "parameters": {
+      "expression_graph_neighbors": 15,
+      "leiden_iterations": 2,
+      "resolution": 2.6254816448209723
+    },
+    "original_parameter_record": "results/external_official_benchmark_20260811/predictions/Leiden/Human_Breast_Cancer.json",
+    "original_parameter_record_sha256": "c764c38cc54f6f866441f2a4b2bf71f2e274f400e54e29b7e9b0bbf7f05f2051",
+    "original_seed0_prediction": "results/external_official_benchmark_20260811/predictions/Leiden/Human_Breast_Cancer.csv",
+    "original_seed0_prediction_sha256": "6ea6bd2ba275532b1a716a249aeb58e26b8a7b4dc6c503a376227193207101c1",
+    "input_cache": "results/baseline_10seed_unified_20261208/shared/inputs/Human_Breast_Cancer/frozen_input.npz",
+    "input_cache_sha256": "10b7168921e016e09bf48e0b9ba9bf08ba4052169b87d281921053cec1f27452",
+    "shared_preprocessing_seed": 0,
+    "algorithm_seeds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "resolution_protocol": "Original seed-0-selected resolution frozen; no target-K resolution search for the new seeds.",
+    "target_K_protocol": "Known K is an input; actual predicted K is recorded without forced merging/splitting.",
+    "seed_usage": "Leiden and method-specific PCA/context generation use the algorithm seed; BANKSY native mclust uses that same seed.",
+    "python": "3.9.13 (main, Aug 25 2022, 23:51:50) [MSC v.1916 64 bit (AMD64)]",
+    "numpy": "1.24.4",
+    "scipy": "1.13.1",
+    "sklearn": "1.5.2",
+    "igraph": "1.0.0"
+  },
+  "algorithm_seed": 8
+}

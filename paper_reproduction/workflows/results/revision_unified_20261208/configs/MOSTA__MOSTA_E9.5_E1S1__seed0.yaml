@@ -1,0 +1,63 @@
+seed: 42
+device: auto
+torch_num_threads: 1
+output_dir: C:\Users\pavel\Desktop\当前研究\HGB-ST\results\simple_hierarchical_fusion_full_benchmark_20260822\seed0\MOSTA\MOSTA_E9.5_E1S1
+pipeline:
+  mode: hierarchical_expression
+ball_representation:
+  mode: mean
+  input: features
+  message_weight: 0.025
+  neighbor_weight: 0.25
+  temperature: 0.2
+  centrality_power: 1.0
+  child_size_power: 1.0
+hierarchical_consensus:
+  enabled: true
+  hierarchy_weight: 0.025
+data:
+  path: E:/研究数据/生信数据集/STDatasets/STCData/STCData/E9.5_E1S1.MOSTA.h5ad
+  label_key: annotation
+  max_spots: null
+preprocessing:
+  n_components: 50
+  max_input_genes: 3000
+  spatial_neighbors: 6
+  diffusion_steps: 2
+  normalize_counts: auto
+  pca_whiten_power: 1.0
+hierarchy:
+  target_counts:
+  - 400
+  - 200
+  - 100
+  spatial_neighbors: 8
+  expression_weight: 0.03
+  merge_thresholds:
+  - 0.85
+  - 0.9
+  - 0.95
+graph:
+  n_neighbors: 8
+  alpha: 0.7
+clustering:
+  n_clusters: auto
+  seed: 0
+  dec_iterations: 0
+  dec_learning_rate: 0.01
+  dec_spatial_weight: 0.05
+  use_ball_size_weights: false
+  spatial_feature_weight: 0.0
+  potts_iterations: 0
+propagation:
+  n_candidates: 5
+  temperature: 0.1
+  diffusion_iterations: 0
+  restart_probability: 0.3
+  diffusion_mode: isotropic
+visualization:
+  enabled: false
+  dpi: 160
+  use_umap: false
+boundary:
+  mode: entropy

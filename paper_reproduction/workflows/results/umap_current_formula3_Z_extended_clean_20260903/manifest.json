@@ -1,0 +1,53 @@
+{
+  "purpose": "review figure; not inserted into manuscript",
+  "formula3": "Z_b^(l) = |I_b^(l)|^{-1} sum_{i in I_b^(l)} F_i",
+  "saved_Z_source": "C:\\Users\\pavel\\Desktop\\当前研究\\HGB-ST\\results\\simple_hierarchical_fusion_full_benchmark_20260822\\seed0",
+  "selection": {
+    "max_selected": 5,
+    "eligible": "q>0 and ball_representation.mode=mean",
+    "diversity_rule": "HBC, MBA, MOSTA, best DLPFC overall, best DLPFC with <=5 classes",
+    "score": "(F-P spot macro 10-NN purity) + (Z-meanP fixed-ball macro 10-NN purity)"
+  },
+  "umap": {
+    "n_neighbors": 15,
+    "min_dist": 0.25,
+    "metric": "euclidean",
+    "random_state": 42,
+    "standardisation": "per-representation feature-wise z score"
+  },
+  "overview": "C:\\Users\\pavel\\Desktop\\当前研究\\HGB-ST\\results\\umap_current_formula3_Z_extended_clean_20260903\\selected_five_datasets_formula3_Z_umap_clean_labeled.png",
+  "overview_pdf": "C:\\Users\\pavel\\Desktop\\当前研究\\HGB-ST\\results\\umap_current_formula3_Z_extended_clean_20260903\\selected_five_datasets_formula3_Z_umap_clean_labeled.pdf",
+  "review_overview": "C:\\Users\\pavel\\Desktop\\当前研究\\HGB-ST\\results\\umap_current_formula3_Z_extended_clean_20260903\\review\\selected_five_datasets_formula3_Z_umap_clean_labeled_review.png",
+  "text_free_overview": "C:\\Users\\pavel\\Desktop\\当前研究\\HGB-ST\\results\\umap_current_formula3_Z_extended_clean_20260903\\selected_five_datasets_formula3_Z_umap_text_free.png",
+  "review_text_free_overview": "C:\\Users\\pavel\\Desktop\\当前研究\\HGB-ST\\results\\umap_current_formula3_Z_extended_clean_20260903\\review\\selected_five_datasets_formula3_Z_umap_text_free_review.png",
+  "individual": [
+    {
+      "dataset": "Human Breast Cancer",
+      "high_resolution": "C:\\Users\\pavel\\Desktop\\当前研究\\HGB-ST\\results\\umap_current_formula3_Z_extended_clean_20260903\\individual\\Human_Breast_Cancer_current_formula3_Z_umap.png",
+      "review": "C:\\Users\\pavel\\Desktop\\当前研究\\HGB-ST\\results\\umap_current_formula3_Z_extended_clean_20260903\\review\\Human_Breast_Cancer_current_formula3_Z_umap_review.png"
+    },
+    {
+      "dataset": "Mouse Brain Anterior",
+      "high_resolution": "C:\\Users\\pavel\\Desktop\\当前研究\\HGB-ST\\results\\umap_current_formula3_Z_extended_clean_20260903\\individual\\Mouse_Brain_Anterior_K52_current_formula3_Z_umap.png",
+      "review": "C:\\Users\\pavel\\Desktop\\当前研究\\HGB-ST\\results\\umap_current_formula3_Z_extended_clean_20260903\\review\\Mouse_Brain_Anterior_K52_current_formula3_Z_umap_review.png"
+    },
+    {
+      "dataset": "MOSTA E9.5 E1S1",
+      "high_resolution": "C:\\Users\\pavel\\Desktop\\当前研究\\HGB-ST\\results\\umap_current_formula3_Z_extended_clean_20260903\\individual\\MOSTA_E9.5_E1S1_current_formula3_Z_umap.png",
+      "review": "C:\\Users\\pavel\\Desktop\\当前研究\\HGB-ST\\results\\umap_current_formula3_Z_extended_clean_20260903\\review\\MOSTA_E9.5_E1S1_current_formula3_Z_umap_review.png"
+    },
+    {
+      "dataset": "DLPFC 151508",
+      "high_resolution": "C:\\Users\\pavel\\Desktop\\当前研究\\HGB-ST\\results\\umap_current_formula3_Z_extended_clean_20260903\\individual\\151508_current_formula3_Z_umap.png",
+      "review": "C:\\Users\\pavel\\Desktop\\当前研究\\HGB-ST\\results\\umap_current_formula3_Z_extended_clean_20260903\\review\\151508_current_formula3_Z_umap_review.png"
+    },
+    {
+      "dataset": "DLPFC 151670",
+      "high_resolution": "C:\\Users\\pavel\\Desktop\\当前研究\\HGB-ST\\results\\umap_current_formula3_Z_extended_clean_20260903\\individual\\151670_current_formula3_Z_umap.png",
+      "review": "C:\\Users\\pavel\\Desktop\\当前研究\\HGB-ST\\results\\umap_current_formula3_Z_extended_clean_20260903\\review\\151670_current_formula3_Z_umap_review.png"
+    }
+  ],
+  "screen_table": "C:\\Users\\pavel\\Desktop\\当前研究\\HGB-ST\\results\\umap_current_formula3_Z_extended_clean_20260903\\all_candidate_formula3_separability_screen.csv",
+  "selected_table": "C:\\Users\\pavel\\Desktop\\当前研究\\HGB-ST\\results\\umap_current_formula3_Z_extended_clean_20260903\\selected_formula3_umap_sections.csv",
+  "failures": []
+}

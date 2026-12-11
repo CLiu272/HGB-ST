@@ -1,0 +1,45 @@
+{
+  "method": "GraphST",
+  "dataset": "MOSTA_E9.5_E1S1",
+  "training_seed": 8,
+  "decoder_seed": 8,
+  "fixed_profile": {
+    "backend": "existing compute-bounded sparse encoder",
+    "device": "cpu",
+    "graph_neighbors": 3,
+    "hidden_dimensions": 64,
+    "output_embedding": "reconstructed PCA50 features",
+    "learning_rate": 0.001,
+    "reconstruction_weight": 10.0,
+    "contrastive_weight": 1.0,
+    "epochs_rule": "N<=1500:240; N<=3000:180; N<=4500:150; otherwise:120",
+    "decoder": "PCA20 then GaussianMixture tied covariance n_init10 max_iter500 reg_covar1e-6",
+    "refinement": "original 50NN majority; skip only if target K lost"
+  },
+  "input_profile": {
+    "dataset": "MOSTA_E9.5_E1S1",
+    "source_pca": "results/external_official_benchmark_20260811/r_inputs/MOSTA_E9.5_E1S1/pca50.csv.gz",
+    "source_metadata": "results/external_official_benchmark_20260811/r_inputs/MOSTA_E9.5_E1S1/metadata.csv",
+    "platform": "Other_SRT",
+    "graphst_datatype": "Stereo",
+    "target_k": 12,
+    "preprocessing": "archived shared PCA50; normalization auto; max_input_genes=3000; diffusion_steps=0; preprocessing seed=0; identical matrix for all training seeds",
+    "input_npz": "results/baseline_10seed_unified_20261208/neural/inputs/MOSTA_E9.5_E1S1.npz",
+    "pca_shape": [
+      5913,
+      50
+    ],
+    "pca_float32_sha256": "c5db636f6918ad9794ead9c16252950d3e746f99a539e30fe9cdaa1c8772fcdb",
+    "spatial_float32_sha256": "5e9431a44c50101c821136a438964e813ddbb6eb8601d5d0afcc14d046644b0a",
+    "source_sha256": {
+      "source_pca": "402cfbbbf79c5d4dc213a5fa2470b6e29186c6302ca99dc23aeec2bcb3af7cbc",
+      "source_metadata": "5c7c1e5a02ead13f3b5afd063c90807f357e63808504772d14265e90db79630d"
+    },
+    "input_npz_sha256": "8514f38f82e09def2b4a10165ab3161ddc2996e8d255f39535d1f6652228e292"
+  },
+  "cpu_threads": 4,
+  "python": "3.11.15 | packaged by Anaconda, Inc. | (main, Jun 11 2026, 15:12:53) [MSC v.1942 64 bit (AMD64)]",
+  "torch": "2.6.0+cu124",
+  "cuda": "12.4",
+  "device": "cpu"
+}
