@@ -3,6 +3,7 @@ message: "If you use HGB-ST, please cite this software and the associated manusc
 type: software
 title: "HGB-ST: Hierarchical Granular-Ball Inference for Spatial Domain Identification"
 version: 0.2.1
+doi: 10.5281/zenodo.25078365
 license: MIT
 authors:
   - family-names: Liu

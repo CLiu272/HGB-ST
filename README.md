@@ -43,6 +43,6 @@ The numerical verifier checks saved predictions, configurations, repeated-run su
 
 ## Citation and terms
 
-Software citation metadata is in `CITATION.cff`. This local version has no assigned archival DOI. The repository is https://github.com/CLiu272/HGB-ST.
+Software citation metadata is in `CITATION.cff`. Version 0.2.1 is archived on Zenodo at [10.5281/zenodo.25078365](https://doi.org/10.5281/zenodo.25078365). The archived snapshot corresponds to the [v0.2.1 tag](https://github.com/CLiu272/HGB-ST/tree/v0.2.1). The repository is https://github.com/CLiu272/HGB-ST.
 
 MIT applies to the author-owned HGB-ST code. Data and third-party components retain their own terms; see `LICENSE`, `THIRD_PARTY_NOTICES.md` and `paper_reproduction/data/README.md`.
